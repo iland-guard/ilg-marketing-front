@@ -1,6 +1,7 @@
 {
   "meta": {
-    "brand": "Sentra AI"
+    "brand": "{{brand}}",
+    "persona": "{{persona}}"
   },
   "nav": {
     "who": "QUEM SOMOS",
@@ -16,18 +17,18 @@
   },
   "hero": {
     "eyebrow": "SEMPRE VIGIANDO. NUNCA DORMINDO.",
-    "titleLine1": "Conheça a Maya.",
+    "titleLine1": "Conheça a $t(meta.persona).",
     "titleLine2": "Sua operadora",
     "titleLine3": "de segurança de IA pessoal.",
-    "body1": "A Maya vigia suas câmeras de segurança existentes 24 horas por dia, verifica ameaças potenciais, filtra alertas desnecessários e entra em contato apenas quando realmente importa.",
+    "body1": "A $t(meta.persona) vigia suas câmeras de segurança existentes 24 horas por dia, verifica ameaças potenciais, filtra alertas desnecessários e entra em contato apenas quando realmente importa.",
     "body2": "Para o seu negócio, casa ou propriedade privada.",
     "ctaTrial": "Comece grátis por 7 dias",
-    "ctaWatch": "Ver Maya em ação",
+    "ctaWatch": "Ver $t(meta.persona) em ação",
     "trusted": "Confiável para monitorar milhares de câmeras e propriedades.",
-    "playVideo": "Reproduzir vídeo demo da Maya",
+    "playVideo": "Reproduzir vídeo demo da $t(meta.persona)",
     "camerasTitle": "Câmeras existentes",
     "camerasDesc": "Não é necessária substituição total da infraestrutura.",
-    "alertAlt": "Alerta de segurança da Maya"
+    "alertAlt": "Alerta de segurança da $t(meta.persona)"
   },
   "problem": {
     "eyebrow": "O PROBLEMA",
@@ -35,42 +36,42 @@
     "p1": "A maioria das câmeras de segurança apenas grava o que acontece.",
     "p2": "Elas podem enviar notificações de movimento, mas nem sempre distinguem uma ameaça real de um alerta desnecessário.",
     "p3": "Quando alguém revisa a gravação, o evento já pode ter terminado.",
-    "mayaTitle": "O que a Maya faz enquanto você dorme",
+    "mayaTitle": "O que a $t(meta.persona) faz enquanto você dorme",
     "steps": [
       {
-        "title": "Maya vigia",
-        "description": "A Maya monitora continuamente as câmeras e áreas que você seleciona."
+        "title": "$t(meta.persona) vigia",
+        "description": "A $t(meta.persona) monitora continuamente as câmeras e áreas que você seleciona."
       },
       {
-        "title": "Maya detecta",
+        "title": "$t(meta.persona) detecta",
         "description": "Ela identifica pessoas, veículos e atividade incomum em tempo real."
       },
       {
-        "title": "Maya verifica",
+        "title": "$t(meta.persona) verifica",
         "description": "Ela analisa o evento e ajuda a distinguir atividade real de alertas desnecessários."
       },
       {
-        "title": "Maya notifica",
+        "title": "$t(meta.persona) notifica",
         "description": "Ela envia alertas claros no WhatsApp com imagem, câmera e informações do evento."
       },
       {
-        "title": "Maya liga",
-        "description": "Em eventos urgentes, a Maya pode ligar para você e seus contatos de emergência."
+        "title": "$t(meta.persona) liga",
+        "description": "Em eventos urgentes, a $t(meta.persona) pode ligar para você e seus contatos de emergência."
       },
       {
-        "title": "Maya responde",
+        "title": "$t(meta.persona) responde",
         "description": "Ela pode ativar sirenes ou dissuasão automaticamente ou com sua aprovação."
       },
       {
-        "title": "Maya continua vigiando",
-        "description": "A Maya acompanha o evento até a situação ser resolvida."
+        "title": "$t(meta.persona) continua vigiando",
+        "description": "A $t(meta.persona) acompanha o evento até a situação ser resolvida."
       }
     ]
   },
   "solution": {
     "eyebrow": "A SOLUÇÃO",
-    "title": "Sentra vigia, verifica e responde",
-    "body": "A Sentra AI age como uma operadora de segurança virtual para suas câmeras. Detecta, verifica e responde para que você não precise.",
+    "title": "{{brand}} vigia, verifica e responde",
+    "body": "A {{brand}} age como uma operadora de segurança virtual para suas câmeras. Detecta, verifica e responde para que você não precise.",
     "features": [
       {
         "title": "Monitoramento de IA 24/7",
@@ -101,9 +102,9 @@
     "worksTitle": "Simples. Inteligente. Sempre ligado.",
     "howItWorks": [
       "1. Conecte suas câmeras",
-      "2. Maya começa a vigiar",
-      "3. Maya verifica ameaças",
-      "4. Maya entra em contato"
+      "2. $t(meta.persona) começa a vigiar",
+      "3. $t(meta.persona) verifica ameaças",
+      "4. $t(meta.persona) entra em contato"
     ],
     "protectTitle": "Comece a proteger o que importa",
     "protectBody": "Transforme seu sistema de câmeras existente em uma operadora de segurança de IA sempre alerta.",
@@ -113,18 +114,18 @@
   "built": {
     "videoTitle": "VÍDEO E COMO FUNCIONA",
     "slides": [
-      "Como a Maya funciona",
-      "Maya em ação",
+      "Como a $t(meta.persona) funciona",
+      "$t(meta.persona) em ação",
       "Demo de alertas"
     ],
     "prev": "Anterior",
     "next": "Próximo",
     "goToSlide": "Ir para o slide {{n}}",
-    "compareBadge": "Monitoramento tradicional vs Sentra",
+    "compareBadge": "Monitoramento tradicional vs {{brand}}",
     "compareTitle": "Uma alternativa mais inteligente aos centros de monitoramento tradicionais",
-    "compareBody": "A Sentra substitui o monitoramento caro e dependente de pessoas por uma operadora de IA que vigia 24/7, reage instantaneamente e escala em cada local sem adicionar equipe.",
+    "compareBody": "A {{brand}} substitui o monitoramento caro e dependente de pessoas por uma operadora de IA que vigia 24/7, reage instantaneamente e escala em cada local sem adicionar equipe.",
     "colTraditional": "Monitoramento tradicional",
-    "colSentra": "Operadora Sentra AI",
+    "colSentra": "Operadora {{brand}}",
     "rows": [
       [
         "Mensalidades caras",
@@ -154,7 +155,7 @@
     "scheduleDemo": "Agendar uma demo",
     "categoryEyebrow": "NÃO É CCTV. NÃO É ANALYTICS.",
     "categoryTitle": "Uma profissional de segurança virtual.",
-    "categoryBody": "A Sentra AI não é mais um app de câmeras, painel ou ferramenta de analytics. É uma nova categoria: uma Operadora de Segurança de IA que vigia, verifica, alerta e responde — como um profissional treinado.",
+    "categoryBody": "A {{brand}} não é mais um app de câmeras, painel ou ferramenta de analytics. É uma nova categoria: uma Operadora de Segurança de IA que vigia, verifica, alerta e responde — como um profissional treinado.",
     "categories": [
       {
         "title": "Não é CCTV",
@@ -165,7 +166,7 @@
         "desc": "Apenas dados."
       },
       {
-        "title": "Sentra AI",
+        "title": "{{brand}}",
         "desc": "Proteção real."
       }
     ]
@@ -175,11 +176,11 @@
     "title": "Perguntas antes de começar?",
     "items": [
       {
-        "q": "Quais câmeras são compatíveis com a Sentra AI?",
-        "a": "A Sentra AI foi projetada para se conectar a sistemas de câmeras existentes e reduzir a necessidade de substituir toda a infraestrutura."
+        "q": "Quais câmeras são compatíveis com a {{brand}}?",
+        "a": "A {{brand}} foi projetada para se conectar a sistemas de câmeras existentes e reduzir a necessidade de substituir toda a infraestrutura."
       },
       {
-        "q": "Como a Sentra AI reduz falsos alarmes?",
+        "q": "Como a {{brand}} reduz falsos alarmes?",
         "a": "A IA verifica eventos antes do escalonamento, filtra alertas de movimento desnecessários e foca em ameaças reais."
       },
       {
@@ -187,7 +188,7 @@
         "a": "Quando um evento verificado é detectado, os alertas podem ser enviados instantaneamente via WhatsApp e chamadas automatizadas."
       },
       {
-        "q": "A Sentra AI pode ativar dissuasão?",
+        "q": "A {{brand}} pode ativar dissuasão?",
         "a": "Sim. Procedimentos de resposta podem incluir ativação de sirene e escalonamento automático."
       },
       {
@@ -214,7 +215,7 @@
     "formLabel": "Formulário de contato"
   },
   "download": {
-    "title": "Baixe o app Sentra AI",
+    "title": "Baixe o app {{brand}}",
     "subtitle": "Conecte | Controle | Receba alertas em tempo real",
     "googlePlay": "Disponível no Google Play",
     "appStore": "Baixar na App Store",
@@ -224,14 +225,21 @@
       "Cancele quando quiser",
       "Configuração fácil"
     ],
-    "phoneHomeAlt": "Tela inicial da Sentra AI",
-    "phoneCamerasAlt": "Tela de câmeras da Sentra AI"
+    "phoneHomeAlt": "Tela inicial da {{brand}}",
+    "phoneCamerasAlt": "Tela de câmeras da {{brand}}"
   },
   "footer": {
     "privacy": "Política de Privacidade",
-    "terms": "Termos de Uso",
+    "terms": "Termos de Uso e Pagamento",
+    "cancel": "Cancelar transação",
     "accessibility": "Declaração de Acessibilidade",
-    "tagline": "Sempre vigiando. Nunca dormindo.© 2026 Sentra AI. Todos os direitos reservados."
+    "tagline": "Sempre vigiando. Nunca dormindo.",
+    "copyright": "© {{year}} {{company}} ({{brand}}) · Todos os direitos reservados",
+    "registered": "Empresa registrada em Gibraltar, nº {{number}}",
+    "registeredOffice": "Sede registrada",
+    "officeAddress": "Endereço do escritório",
+    "phone": "Telefone",
+    "email": "E-mail"
   },
   "payments": {
     "eyebrow": "EM BREVE",
@@ -243,115 +251,190 @@
     "eyebrow": "JURÍDICO",
     "back": "Voltar ao início",
     "lastUpdated": "Última atualização: 3 de novembro de 2026",
-    "companyPlaceholder": "iLandGuard Ltd, Suite 5, 39 Irish Town, Gibraltar GX11 1AA",
     "contactEmail": "{{supportEmail}}"
   },
   "terms": {
-    "title": "Termos de Uso",
-    "intro": "Estes Termos regem o acesso ao site de marketing da Sentra AI, aplicativos e serviços de analítica de câmeras com IA, notificações opcionais, monitoramento humano opcional e assinaturas futuras.",
+    "title": "Termos de Uso e Pagamento",
+    "lastUpdated": "Última atualização: 9 de dezembro de 2026",
+    "intro": "Estes Termos regem o acesso ao site da {{brand}} ({{siteDomain}}), aplicativos e serviços de analítica de câmeras com IA, notificações opcionais, monitoramento humano opcional, assinaturas futuras e pagamentos feitos pelo site.",
     "sections": [
       {
-        "title": "1. Aceitação",
+        "id": "general",
+        "title": "1. Disposições gerais",
         "paragraphs": [
-          "Ao acessar ou usar a Sentra AI, você concorda com estes Termos e com a Política de Privacidade."
+          "O site {{siteDomain}} e os aplicativos da {{brand}} são operados pela {{companyName}}, empresa registrada em Gibraltar (nº da empresa {{companyNumber}}), que opera a {{brand}} (“a Empresa” ou “nós”)."
+        ],
+        "items": [
+          "Sede registrada (Gibraltar): {{registeredOffice}}",
+          "Endereço do escritório na República da Moldávia: {{officeAddress}}",
+          "Empresa afiliada na República da Moldávia: {{affiliateName}}, IDNO {{affiliateIdno}}, endereço legal: {{affiliateAddress}}",
+          "Telefone: {{phone}}",
+          "E-mail: {{email}}"
+        ],
+        "after": [
+          "Se você tiver um contrato de serviço ou orçamento assinado com a Empresa, ele prevalecerá sobre estes Termos em caso de conflito, a menos que estes Termos sejam mais favoráveis a um consumidor por força de disposição legal imperativa."
         ]
       },
       {
-        "title": "2. O serviço",
+        "title": "2. Aceitação",
         "paragraphs": [
-          "A Sentra AI fornece software e serviços que analisam câmeras conectadas, ajudam a detectar e verificar eventos, reduzem alertas desnecessários e podem notificar por mensagens e telefone.",
+          "Ao acessar ou usar a {{brand}}, você concorda com estes Termos e com a Política de Privacidade."
+        ]
+      },
+      {
+        "title": "3. O serviço",
+        "paragraphs": [
+          "A {{brand}} fornece software e serviços que analisam câmeras conectadas, ajudam a detectar e verificar eventos, reduzem alertas desnecessários e podem notificar por mensagens e telefone.",
           "Quando habilitado, uma equipe de monitoramento pode visualizar câmeras e eventos autorizados. Os recursos dependem do seu plano.",
-          "A Sentra é uma ferramenta de apoio à decisão e alerta. Não substitui serviços de emergência, polícia ou segurança física no local."
+          "A {{brand}} é uma ferramenta de apoio à decisão e alerta. Não substitui serviços de emergência, polícia ou segurança física no local."
         ]
       },
       {
-        "title": "3. Elegibilidade e contas",
+        "title": "4. Elegibilidade e contas",
         "paragraphs": [
           "Você deve poder celebrar contrato legalmente e fornecer informações precisas. Você é responsável pelas credenciais e pela atividade da conta."
         ]
       },
       {
-        "title": "4. Uso aceitável",
+        "title": "5. Uso aceitável",
         "paragraphs": [
           "Você só pode conectar câmeras e locais que esteja autorizado a monitorar, cumprindo leis de privacidade e gravação.",
           "Você não deve usar o serviço para assediar, vigiar ilegalmente, discriminar, violar direitos, tentar acesso não autorizado ou interferir na integridade do serviço."
         ]
       },
       {
-        "title": "5. Alertas e monitoramento",
+        "title": "6. Alertas e monitoramento",
         "paragraphs": [
           "Alertas por telefone/mensagens são opcionais e não garantidos. O monitoramento humano opcional não garante detectar cada incidente."
         ]
       },
       {
-        "title": "6. Assinaturas e pagamentos",
+        "id": "payment",
+        "title": "7. Assinaturas e pagamentos",
         "paragraphs": [
-          "Planos pagos serão oferecidos aos preços exibidos na compra. Ao assinar, você autoriza cobranças recorrentes até o cancelamento."
+          "Planos pagos serão oferecidos aos preços exibidos na compra. Ao assinar, você autoriza cobranças recorrentes até o cancelamento. Podem incidir impostos. O cancelamento e os reembolsos estão descritos na seção 8."
+        ],
+        "items": [
+          "O valor e a moeda exibidos antes de você seguir para o pagamento são o valor e a moeda que serão cobrados.",
+          "Os pagamentos são processados na página de pagamento segura do processador de pagamentos {{paymentProcessor}}. Os dados do seu cartão não chegam até nós e não são armazenados por nós.",
+          "Se o seu cartão for em outra moeda, seu banco ou emissor do cartão pode cobrar uma taxa de conversão ou de transação internacional. Essas taxas estão fora do nosso controle.",
+          "Ao pagar, você confirma que está autorizado a usar o cartão e que os dados informados estão corretos.",
+          "Após um pagamento bem-sucedido, você receberá um e-mail de confirmação com os detalhes da transação e um número de referência. A fatura ou o recibo é emitido separadamente, conforme exigido por lei.",
+          "Um pagamento recusado ou não concluído não é cobrado. Dúvidas sobre uma cobrança? Fale conosco primeiro e verificaremos imediatamente."
         ]
       },
       {
-        "title": "7. Propriedade intelectual",
-        "paragraphs": [
-          "Sentra AI, a marca Maya, software e conteúdo pertencem à Sentra ou licenciadores. Você mantém direitos sobre o conteúdo das câmeras e concede licença de processamento para prestar o serviço."
+        "id": "cancellation",
+        "title": "8. Cancelamento e reembolsos",
+        "subsections": [
+          {
+            "title": "8.1 Clientes pessoas físicas (consumidores) em Israel",
+            "paragraphs": [
+              "Conforme a Lei de Proteção ao Consumidor de Israel de 1981 e o Regulamento de Cancelamento de Transações de 2010:"
+            ],
+            "items": [
+              "Você pode cancelar uma transação feita pelo site, por telefone ou por qualquer outro meio a distância em até 14 dias. O prazo começa no dia da transação ou no dia em que você recebeu a confirmação da transação com as informações obrigatórias, o que ocorrer por último.",
+              "Para pessoas com deficiência, idosos (65 anos ou mais) e novos imigrantes (nos cinco anos seguintes à imigração), o prazo de cancelamento é de 4 meses, se a transação incluiu uma conversa com a Empresa, inclusive por comunicação eletrônica. Para esse pedido, solicitaremos um documento que comprove o direito.",
+              "O reembolso é feito em até 14 dias após o recebimento do aviso de cancelamento, no mesmo meio de pagamento. Do reembolso é descontada uma taxa de cancelamento de {{cancellationFeePercent}}% do preço da transação ou ₪{{cancellationFeeMaxIls}}, o que for menor. Na medida permitida por lei, também é descontado o pagamento pelo serviço efetivamente prestado até o cancelamento.",
+              "Em um serviço contínuo, você também pode cancelar a qualquer momento mediante aviso. O cancelamento entra em vigor em até 3 dias úteis, e você só é cobrado até lá."
+            ]
+          },
+          {
+            "title": "8.2 Clientes pessoas físicas na UE, no Reino Unido e em Gibraltar",
+            "items": [
+              "Você pode desistir do contrato de serviço em até 14 dias a partir da sua celebração, sem precisar justificar.",
+              "Se você pediu expressamente que começássemos a prestar o serviço antes do fim do prazo de desistência, pagará apenas a parte proporcional do serviço prestado até nos notificar do cancelamento. Se o serviço foi integralmente prestado a seu pedido expresso e você reconheceu que, nesse caso, perde o direito de desistência, não poderá mais cancelar.",
+              "O reembolso é feito em até 14 dias após o recebimento da sua notificação, no mesmo meio de pagamento e sem taxa.",
+              "Você pode usar este texto (opcional): “Pela presente comunico que desisto do contrato de prestação do seguinte serviço: ___, contratado em ___. Nome: ___, Endereço: ___, Data: ___.”"
+            ]
+          },
+          {
+            "title": "8.3 Clientes empresariais (empresas, autônomos e revendedores)",
+            "paragraphs": [
+              "O cancelamento e os reembolsos seguem o contrato ou o orçamento aprovado. Salvo disposição em contrário, o pagamento por um período de serviço que ainda não começou é reembolsado integralmente, e o pagamento por serviço já prestado não é reembolsado."
+            ]
+          },
+          {
+            "title": "8.4 Como cancelar",
+            "paragraphs": [
+              "Você pode cancelar por qualquer uma destas vias. Informe seu nome, telefone e o número de referência da confirmação de pagamento, ou a data e o valor da transação."
+            ],
+            "items": [
+              "Pelo formulário de cancelamento no site ({{siteDomain}}/cancel-transaction).",
+              "Por e-mail: {{email}}",
+              "Por telefone: {{phone}}",
+              "Por carta registrada: {{officeAddress}}"
+            ],
+            "after": [
+              "Confirmamos o recebimento de cada pedido de cancelamento."
+            ]
+          }
         ]
       },
       {
-        "title": "8. Isenções",
+        "title": "9. Propriedade intelectual",
+        "paragraphs": [
+          "{{brand}}, a marca $t(meta.persona), software e conteúdo pertencem à Empresa ou a licenciadores. Você mantém direitos sobre o conteúdo das câmeras e concede licença de processamento para prestar o serviço."
+        ]
+      },
+      {
+        "title": "10. Isenções",
         "paragraphs": [
           "O SERVIÇO É FORNECIDO “NO ESTADO EM QUE SE ENCONTRA” E “CONFORME DISPONÍVEL”. NA MÁXIMA EXTENSÃO PERMITIDA POR LEI, REJEITAMOS GARANTIAS IMPLÍCITAS."
         ]
       },
       {
-        "title": "9. Limitação de responsabilidade",
+        "title": "11. Limitação de responsabilidade",
         "paragraphs": [
-          "NA MÁXIMA EXTENSÃO PERMITIDA POR LEI, A SENTRA NÃO SERÁ RESPONSÁVEL POR DANOS INDIRETOS OU CONSEQUENCIAIS. NOSSA RESPONSABILIDADE AGREGADA NÃO EXCEDERÁ OS VALORES PAGOS NOS DOZE (12) MESES ANTERIORES."
+          "NA MÁXIMA EXTENSÃO PERMITIDA POR LEI, A EMPRESA NÃO SERÁ RESPONSÁVEL POR DANOS INDIRETOS OU CONSEQUENCIAIS. NOSSA RESPONSABILIDADE AGREGADA NÃO EXCEDERÁ OS VALORES PAGOS NOS DOZE (12) MESES ANTERIORES."
         ]
       },
       {
-        "title": "10. Indenização",
+        "title": "12. Indenização",
         "paragraphs": [
-          "Você indenizará a Sentra contra reivindicações decorrentes da implantação de suas câmeras, gravação ilegal ou violação destes Termos."
+          "Você indenizará a Empresa contra reivindicações decorrentes da implantação de suas câmeras, gravação ilegal ou violação destes Termos."
         ]
       },
       {
-        "title": "11. Suspensão e rescisão",
+        "title": "13. Suspensão e rescisão",
         "paragraphs": [
           "Podemos suspender ou encerrar o acesso por violação, risco de segurança, falta de pagamento ou exigências legais."
         ]
       },
       {
-        "title": "12. Lei aplicável",
+        "title": "14. Lei aplicável",
         "paragraphs": [
           "Estes Termos são regidos pelas leis aplicáveis a {{company}}, sem prejuízo de proteções obrigatórias locais."
         ]
       },
       {
-        "title": "13. Alterações",
+        "title": "15. Alterações",
         "paragraphs": [
-          "Podemos atualizar estes Termos. O uso contínuo após a publicação constitui aceitação quando a lei permitir."
+          "Podemos atualizar estes Termos. O uso contínuo após a publicação constitui aceitação quando a lei permitir.",
+          "Uma alteração nos Termos não se aplica a uma transação já realizada."
         ]
       },
       {
-        "title": "14. Contato",
+        "title": "16. Contato",
         "paragraphs": [
-          "Dúvidas: {{email}}."
+          "Dúvidas sobre estes Termos, um pagamento ou um cancelamento: {{email}} ou {{phone}}."
         ]
       },
       {
-        "title": "15. Termos de SMS",
+        "title": "17. Termos de SMS",
         "paragraphs": [
-          "1. Programa: a iLandGuard Ltd, operadora do Sentra AI, envia códigos de verificação de uso único por SMS para o número de celular que você informa ao se cadastrar ou fazer login no aplicativo Sentra AI.",
+          "1. Programa: a {{companyName}}, operadora do {{brand}}, envia códigos de verificação de uso único por SMS para o número de celular que você informa ao se cadastrar ou fazer login no aplicativo {{brand}}.",
           "2. Frequência de mensagens: uma mensagem por solicitação.",
           "3. Podem ser cobradas tarifas de mensagens e dados. Consulte sua operadora de telefonia móvel sobre o seu plano.",
-          "4. Para parar de receber mensagens, responda STOP. Para obter ajuda, responda HELP ou envie um e-mail para support@sentraai.ai. Se você cancelar, entre em contato com o suporte para mudar sua conta para login por e-mail.",
+          "4. Para parar de receber mensagens, responda STOP. Para obter ajuda, responda HELP ou envie um e-mail para {{email}}. Se você cancelar, entre em contato com o suporte para mudar sua conta para login por e-mail.",
           "5. As operadoras não se responsabilizam por mensagens atrasadas ou não entregues.",
-          "6. Privacidade: consulte nossa Política de Privacidade em https://www.sentraai.ai/privacy-policy"
+          "6. Privacidade: consulte nossa Política de Privacidade em https://www.{{siteDomain}}/privacy-policy"
         ]
       },
       {
-        "title": "16. Uso do site",
+        "title": "18. Uso do site",
         "paragraphs": [
-          "Este site informa sobre produtos e serviços Sentra AI, solicitações de demo, downloads e (quando disponível) compra de assinatura.",
+          "Este site informa sobre produtos e serviços {{brand}}, solicitações de demo, downloads e (quando disponível) compra de assinatura.",
           "Use o site de forma legal e respeitosa. Não envie spam, malware ou conteúdo abusivo.",
           "Não tente sondar, sobrecarregar ou interromper o site.",
           "Marcas, logos, textos, gráficos, vídeos e software são protegidos. É proibida exploração comercial sem permissão escrita prévia.",
@@ -362,8 +445,25 @@
       }
     ]
   },
+  "cancel": {
+    "title": "Cancelar transação",
+    "lede": "Quer cancelar uma transação ou um serviço? Preencha o formulário e confirmaremos que recebemos sua solicitação.",
+    "otherWays": "Você também pode cancelar por e-mail em <mail>{{email}}</mail>, por telefone no <tel>{{phone}}</tel> ou por carta ao nosso escritório: <ltr>{{officeAddress}}</ltr>.",
+    "termsNote": "Quem pode cancelar, até quando e como o reembolso é calculado: veja os <terms>Termos de Uso e Pagamento</terms>, seção “Cancelamento e reembolsos”.",
+    "formTitle": "Solicitação de cancelamento",
+    "name": "Nome completo",
+    "email": "E-mail",
+    "phone": "Número de telefone",
+    "details": "Qual transação cancelar? (número de referência da confirmação de pagamento, data e valor)",
+    "privacyNote": "Os dados são usados apenas para tratar a solicitação de cancelamento, conforme descrito na <privacy>Política de Privacidade</privacy>.",
+    "send": "Enviar solicitação de cancelamento",
+    "sent": "Recebemos sua solicitação de cancelamento. Confirmaremos o recebimento em breve.",
+    "error": "Algo deu errado. Tente novamente ou fale conosco por e-mail ou telefone.",
+    "nameRequired": "Informe seu nome completo.",
+    "detailsRequired": "Informe qual transação deseja cancelar."
+  },
   "accessibility": {
     "title": "Declaração de Acessibilidade",
-    "body": "A Sentra AI busca tornar este site utilizável pelo maior número possível de pessoas. Priorizamos HTML semântico, navegação por teclado e contraste legível. Contate {{email}} se encontrar uma barreira de acessibilidade."
+    "body": "A {{brand}} busca tornar este site utilizável pelo maior número possível de pessoas. Priorizamos HTML semântico, navegação por teclado e contraste legível. Contate {{email}} se encontrar uma barreira de acessibilidade."
   }
 }

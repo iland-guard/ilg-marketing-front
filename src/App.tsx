@@ -10,6 +10,7 @@ import { LangLayout } from './components/LangLayout'
 import { HomePage } from './pages/HomePage'
 import { PaymentsPage } from './pages/PaymentsPage'
 import { AccessibilityPage, TermsPage } from './pages/LegalPages'
+import { CancelTransactionPage } from './pages/CancelTransactionPage'
 import {
   DeleteAccountPage,
   PrivacyPage,
@@ -67,7 +68,7 @@ function MovedPage({ to }: { to: string }) {
 export default function App() {
   return (
     <BrowserRouter>
-      <div className="min-h-screen bg-[#050a14] text-white">
+      <div className="min-h-screen bg-sentra-bg text-white">
         <main>
           <Routes>
             <Route path="/" element={<RootRedirect />} />
@@ -89,6 +90,10 @@ export default function App() {
               element={<LangRedirect path="/delete-account" />}
             />
             <Route path="/support" element={<LangRedirect path="/support" />} />
+            <Route
+              path="/cancel-transaction"
+              element={<LangRedirect path="/cancel-transaction" />}
+            />
             <Route path="/:lang" element={<LangLayout />}>
               <Route index element={<HomePage />} />
               <Route path="payments" element={<PaymentsPage />} />
@@ -97,6 +102,10 @@ export default function App() {
               <Route path="accessibility" element={<AccessibilityPage />} />
               <Route path="delete-account" element={<DeleteAccountPage />} />
               <Route path="support" element={<SupportPage />} />
+              <Route
+                path="cancel-transaction"
+                element={<CancelTransactionPage />}
+              />
               <Route
                 path="app-privacy-policy"
                 element={<MovedPage to="/privacy-policy" />}

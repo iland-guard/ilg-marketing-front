@@ -4,11 +4,11 @@
     "translationNotice": "Esta página es una traducción que se proporciona para su comodidad. En caso de discrepancia, prevalecerá la <enLink>versión en inglés</enLink>."
   },
   "appPrivacy": {
-    "badge": "Sentra AI",
+    "badge": "{{brand}}",
     "title": "Política de privacidad",
-    "lede": "Esta política explica cómo se recopila, utiliza, comparte y protege la información cuando los clientes utilizan la aplicación Sentra AI para la gestión de alertas de cámaras y de sistemas de seguridad, y cuando los visitantes utilizan nuestro sitio web.",
+    "lede": "Esta política explica cómo se recopila, utiliza, comparte y protege la información cuando los clientes utilizan la aplicación {{brand}} para la gestión de alertas de cámaras y de sistemas de seguridad, y cuando los visitantes utilizan nuestro sitio web.",
     "lastUpdated": "Última actualización: 3 de noviembre de 2026",
-    "notice": "Esta Política de privacidad describe cómo Sentra AI trata la información cuando usted utiliza la aplicación y nuestro sitio web. Para obtener instrucciones sobre la eliminación de la cuenta, consulte la página <deleteLink>Solicitud de eliminación de cuenta</deleteLink>.",
+    "notice": "Esta Política de privacidad describe cómo {{brand}} trata la información cuando usted utiliza la aplicación y nuestro sitio web. Para obtener instrucciones sobre la eliminación de la cuenta, consulte la página <deleteLink>Solicitud de eliminación de cuenta</deleteLink>.",
     "categoriesLabel": "Resumen de categorías de datos",
     "categories": [
       "Cuenta",
@@ -33,10 +33,10 @@
         "title": "Introducción",
         "blocks": [
           {
-            "p": "Sentra AI ofrece una aplicación móvil destinada a los clientes para gestionar sistemas de alertas de NVR y cámaras conectados. La aplicación permite a los clientes iniciar sesión con una dirección de correo electrónico o un número de teléfono móvil, ver las cámaras NVR conectadas, gestionar las cámaras vinculadas, configurar el comportamiento de las alertas de las cámaras, establecer horarios de silencio, elegir clases de detección y áreas de máscara, ver información de alertas, verificar un número de WhatsApp para recibir notificaciones de alertas y obtener ayuda de un asistente de soporte con IA en la aplicación."
+            "p": "{{brand}} ofrece una aplicación móvil destinada a los clientes para gestionar sistemas de alertas de NVR y cámaras conectados. La aplicación permite a los clientes iniciar sesión con una dirección de correo electrónico o un número de teléfono móvil, ver las cámaras NVR conectadas, gestionar las cámaras vinculadas, configurar el comportamiento de las alertas de las cámaras, establecer horarios de silencio, elegir clases de detección y áreas de máscara, ver información de alertas, verificar un número de WhatsApp para recibir notificaciones de alertas y obtener ayuda de un asistente de soporte con IA en la aplicación."
           },
           {
-            "p": "Esta Política de privacidad se aplica a la aplicación móvil Sentra AI, a nuestro sitio web y a los servicios destinados a los clientes que les dan soporte. No abarca las herramientas independientes de administración, de operadores o internas, salvo cuando dichos sistemas se utilicen para prestar o dar soporte al servicio de la aplicación móvil."
+            "p": "Esta Política de privacidad se aplica a la aplicación móvil {{brand}}, a nuestro sitio web y a los servicios destinados a los clientes que les dan soporte. No abarca las herramientas independientes de administración, de operadores o internas, salvo cuando dichos sistemas se utilicen para prestar o dar soporte al servicio de la aplicación móvil."
           }
         ]
       },
@@ -45,7 +45,7 @@
         "title": "Responsable del tratamiento",
         "blocks": [
           {
-            "p": "<ltr>iLandGuard Ltd</ltr><br/><ltr>Suite 5, 39 Irish Town, Gibraltar GX11 1AA</ltr><br/>Correo electrónico: <mail>{{supportEmail}}</mail><br/>Teléfono: <tel>{{supportPhone}}</tel>"
+            "p": "<ltr>{{companyName}}</ltr><br/><ltr>{{registeredOffice}}</ltr><br/>Correo electrónico: <mail>{{supportEmail}}</mail><br/>Teléfono: <tel>{{supportPhone}}</tel>"
           }
         ]
       },
@@ -90,7 +90,7 @@
         "title": "Procesamiento de imágenes durante la configuración del NVR",
         "blocks": [
           {
-            "p": "Cuando decide agregar un NVR a partir de una imagen, la aplicación le solicita permiso para utilizar la cámara o la galería de fotos de su dispositivo. La imagen que selecciona se envía a los servidores de Sentra AI y se transmite a la API de Google Gemini con el único fin de identificar los datos de conexión que contiene."
+            "p": "Cuando decide agregar un NVR a partir de una imagen, la aplicación le solicita permiso para utilizar la cámara o la galería de fotos de su dispositivo. La imagen que selecciona se envía a los servidores de {{brand}} y se transmite a la API de Google Gemini con el único fin de identificar los datos de conexión que contiene."
           },
           {
             "ul": [
@@ -110,7 +110,7 @@
         "title": "Chat de soporte con IA",
         "blocks": [
           {
-            "p": "La aplicación incluye un chat de soporte opcional con un asistente de IA (Alex). Cuando lo utiliza, sus mensajes se envían a los servidores de Sentra AI y se transmiten a la API de Google Gemini para generar respuestas."
+            "p": "La aplicación incluye un chat de soporte opcional con un asistente de IA (Alex). Cuando lo utiliza, sus mensajes se envían a los servidores de {{brand}} y se transmiten a la API de Google Gemini para generar respuestas."
           },
           {
             "ul": [
@@ -127,7 +127,7 @@
         "title": "Resumen de seguridad de los datos",
         "blocks": [
           {
-            "p": "Las categorías siguientes resumen los tipos de información que el servicio puede recopilar o tratar según cómo utilice Sentra AI. Este resumen alinea las declaraciones de seguridad de los datos de las tiendas de aplicaciones con esta política."
+            "p": "Las categorías siguientes resumen los tipos de información que el servicio puede recopilar o tratar según cómo utilice {{brand}}. Este resumen alinea las declaraciones de seguridad de los datos de las tiendas de aplicaciones con esta política."
           },
           {
             "ul": [
@@ -186,12 +186,12 @@
           {
             "ul": [
               "<b>Amazon Web Services (Cognito y SNS):</b> se utilizan para el inicio de sesión, el restablecimiento de contraseña, la verificación por SMS y la gestión de sesiones. Cuando restablece su contraseña, su dirección de correo electrónico, el código de verificación y su nueva contraseña se envían directamente desde la aplicación a AWS. Cuando inicia sesión con un número de teléfono, su número de teléfono y el código de verificación se envían a AWS, y el código se entrega en su teléfono por SMS a través de Amazon SNS. Se tratan en la región de AWS il-central-1 (Israel).",
-              "<b>API de backend de Sentra AI</b> (<backend>backend.x-sentral.com</backend>): trata datos de perfil del cliente, cámaras, NVR, notificaciones, horarios, detección, máscaras, eventos, vinculación de WhatsApp, chat de soporte y datos operativos relacionados, tal como se describe en esta política.",
+              "<b>API de backend de {{brand}}</b> (<backend>{{backendHost}}</backend>): trata datos de perfil del cliente, cámaras, NVR, notificaciones, horarios, detección, máscaras, eventos, vinculación de WhatsApp, chat de soporte y datos operativos relacionados, tal como se describe en esta política.",
               "<b>WhatsApp (a través de Green-API):</b> un canal de entrega de adhesión voluntaria (opt-in) para alertas críticas. Las alertas, las imágenes y los clips de video se entregan al grupo de WhatsApp de su cuenta a través de Green-API, nuestro proveedor de mensajería de WhatsApp.",
               "<b>Twilio (EE. UU.):</b> si agrega contactos de emergencia, las alertas críticas pueden activar llamadas de voz automatizadas a dichos contactos a través de Twilio. Twilio también se utiliza para enviar códigos de verificación por SMS cuando usted verifica un número de teléfono en nuestra aplicación web.",
               "<b>Meta (WhatsApp Business Platform):</b> se utiliza para nuestra línea de soporte de WhatsApp y para tratar las solicitudes de contacto enviadas a través de nuestro sitio web.",
               "<b>Amazon Location Service (UE, Fráncfort):</b> búsquedas de direcciones realizadas por nuestro equipo al configurar un sitio.",
-              "<b>Servicios de almacenamiento en la nube y de contenido multimedia:</b> las instantáneas de las cámaras, las URL de vista previa, las URL temporales de contenido multimedia y los archivos multimedia de eventos pueden almacenarse en la infraestructura en la nube utilizada por la plataforma Sentra AI o servirse desde ella.",
+              "<b>Servicios de almacenamiento en la nube y de contenido multimedia:</b> las instantáneas de las cámaras, las URL de vista previa, las URL temporales de contenido multimedia y los archivos multimedia de eventos pueden almacenarse en la infraestructura en la nube utilizada por la plataforma {{brand}} o servirse desde ella.",
               "<b>Servicios de integración de NVR y cámaras:</b> los datos de conexión de cámaras y NVR son tratados por servicios de backend que se conectan a su dispositivo NVR para obtener el estado del dispositivo, las listas de canales, las instantáneas y los datos de alertas.",
               "<b>API de Google Gemini:</b> si agrega un NVR a partir de una imagen, dicha imagen se envía a la API de Google Gemini para identificar los datos de conexión que contiene. Si utiliza el asistente de soporte con IA de la aplicación, sus mensajes y la información de cuenta relacionada se envían a la API de Google Gemini para generar respuestas (consulte <supportChat>Chat de soporte con IA</supportChat>). Conforme a los términos de los servicios de pago de Google, estos datos no se utilizan para entrenar los modelos de Google. Consulte la <google>Política de privacidad de Google</google>.",
               "<b>Amazon Web Services (S3):</b> las imágenes que usted proporciona durante la configuración del NVR, junto con otro contenido multimedia de la plataforma, se almacenan en nuestro almacenamiento AWS S3.",
@@ -208,7 +208,7 @@
         "title": "SMS e información móvil",
         "blocks": [
           {
-            "p": "Usamos el número de teléfono móvil que usted introduce en la aplicación Sentra AI para identificar su cuenta y para enviarle por SMS códigos de verificación de un solo uso cuando se registra o inicia sesión. No enviamos SMS de marketing ni promocionales."
+            "p": "Usamos el número de teléfono móvil que usted introduce en la aplicación {{brand}} para identificar su cuenta y para enviarle por SMS códigos de verificación de un solo uso cuando se registra o inicia sesión. No enviamos SMS de marketing ni promocionales."
           },
           {
             "p": "No se compartirá ninguna información móvil con terceros ni con empresas afiliadas con fines de marketing o promocionales. Todas las categorías anteriores excluyen los datos y el consentimiento de suscripción (opt-in) del remitente de mensajes de texto; esta información no se compartirá con ningún tercero."
@@ -220,7 +220,7 @@
         "title": "Nuestro sitio web",
         "blocks": [
           {
-            "p": "Cuando envía el formulario de contacto en sentraai.ai, recopilamos su nombre, correo electrónico, número de teléfono, mensaje e idioma. Almacenamos la solicitud, notificamos a nuestro equipo a través de WhatsApp y podemos enviarle un mensaje de WhatsApp para hacer un seguimiento. Las solicitudes de contacto se conservan hasta que usted nos pida que las eliminemos."
+            "p": "Cuando envía el formulario de contacto en {{siteDomain}}, recopilamos su nombre, correo electrónico, número de teléfono, mensaje e idioma. Almacenamos la solicitud, notificamos a nuestro equipo a través de WhatsApp y podemos enviarle un mensaje de WhatsApp para hacer un seguimiento. Las solicitudes de contacto se conservan hasta que usted nos pida que las eliminemos."
           }
         ]
       },
@@ -311,7 +311,7 @@
           },
           {
             "ul": [
-              "En la aplicación móvil Sentra AI, abra <b>Configuración → Eliminar cuenta</b> con la sesión iniciada — esto envía una solicitud de eliminación encaminada a través de su perfil autenticado.",
+              "En la aplicación móvil {{brand}}, abra <b>Configuración → Eliminar cuenta</b> con la sesión iniciada — esto envía una solicitud de eliminación encaminada a través de su perfil autenticado.",
               "Utilice la página pública <deleteLink>Solicitud de eliminación de cuenta</deleteLink> o el procedimiento por correo electrónico.",
               "Envíe un correo electrónico a <mail>{{supportEmail}}</mail> indicando la dirección de correo electrónico o el número de teléfono que utiliza para iniciar sesión."
             ]
@@ -348,9 +348,9 @@
     ]
   },
   "deleteAccount": {
-    "badge": "Nombre de la aplicación: Sentra AI",
+    "badge": "Nombre de la aplicación: {{brand}}",
     "title": "Solicitud de eliminación de cuenta",
-    "lede": "Puede solicitar la eliminación de su cuenta de Sentra AI y de los datos personales relacionados siguiendo los pasos que se indican a continuación.",
+    "lede": "Puede solicitar la eliminación de su cuenta de {{brand}} y de los datos personales relacionados siguiendo los pasos que se indican a continuación.",
     "lastUpdated": "Última actualización: 11 de octubre de 2026",
     "noticeProcessing": "<b>Tiempo de tramitación.</b> Nuestro equipo de soporte revisa y verifica las solicitudes de eliminación antes de tramitarlas. <b>Plazo de tramitación:</b> procuramos tramitar las solicitudes de eliminación verificadas en un plazo de 30 días, salvo que la ley, las obligaciones de seguridad, los requisitos contractuales, los registros de facturación, la resolución de disputas o la necesidad operativa exijan o permitan un periodo más largo.",
     "noticeVerification": "<b>Verificación de identidad.</b> El equipo de soporte puede verificar su identidad antes de tramitar una solicitud de eliminación para proteger su cuenta.",
@@ -365,7 +365,7 @@
           },
           {
             "ul": [
-              "<b>En la aplicación Sentra AI:</b> vaya a <b>Configuración → Eliminar cuenta</b> con la sesión iniciada. Esto envía una solicitud de eliminación encaminada mediante su perfil autenticado.",
+              "<b>En la aplicación {{brand}}:</b> vaya a <b>Configuración → Eliminar cuenta</b> con la sesión iniciada. Esto envía una solicitud de eliminación encaminada mediante su perfil autenticado.",
               "<b>Por correo electrónico:</b> siga los pasos que se indican a continuación para escribir al equipo de soporte (o utilice el botón con el asunto ya completado)."
             ]
           }
@@ -379,7 +379,7 @@
             "ol": [
               "Envíe un correo electrónico a <mail>{{supportEmail}}</mail>.",
               "Utilice el asunto: <b>{{subject}}</b> (cópielo exactamente para que su solicitud se encamine correctamente).",
-              "En el cuerpo del correo electrónico, incluya la <b>dirección de correo electrónico o el número de teléfono que utiliza para iniciar sesión</b> en Sentra AI.",
+              "En el cuerpo del correo electrónico, incluya la <b>dirección de correo electrónico o el número de teléfono que utiliza para iniciar sesión</b> en {{brand}}.",
               "Si dispone de ellos, incluya los <b>datos de la organización o de la cuenta</b> pertinentes que nos ayuden a localizar su cuenta (por ejemplo, el nombre de la organización o información de contexto de su contrato de servicio)."
             ]
           },
@@ -393,7 +393,7 @@
         "title": "Acerca de esta página",
         "blocks": [
           {
-            "p": "Esta página es un documento público independiente. Debido a las limitaciones técnicas de las solicitudes web no autenticadas, su navegador no puede realizar el mismo proceso de eliminación autenticado que se utiliza dentro de la aplicación Sentra AI. Si puede iniciar sesión en su teléfono, utilice preferentemente <b>Configuración → Eliminar cuenta</b>, que es la vía más directa. De lo contrario, utilice el correo electrónico o el teléfono para comunicarse con el equipo de soporte, de modo que su solicitud se reciba de forma fiable."
+            "p": "Esta página es un documento público independiente. Debido a las limitaciones técnicas de las solicitudes web no autenticadas, su navegador no puede realizar el mismo proceso de eliminación autenticado que se utiliza dentro de la aplicación {{brand}}. Si puede iniciar sesión en su teléfono, utilice preferentemente <b>Configuración → Eliminar cuenta</b>, que es la vía más directa. De lo contrario, utilice el correo electrónico o el teléfono para comunicarse con el equipo de soporte, de modo que su solicitud se reciba de forma fiable."
           }
         ]
       },
@@ -454,7 +454,7 @@
   },
   "support": {
     "title": "Soporte",
-    "lede": "¿Necesita ayuda con la aplicación Sentra AI o desea enviarnos sus comentarios? Contáctenos mediante cualquiera de los siguientes datos.",
+    "lede": "¿Necesita ayuda con la aplicación {{brand}} o desea enviarnos sus comentarios? Contáctenos mediante cualquiera de los siguientes datos.",
     "contactTitle": "Datos de contacto",
     "email": "Correo electrónico",
     "phone": "Teléfono",
