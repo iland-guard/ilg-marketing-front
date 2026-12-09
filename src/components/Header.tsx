@@ -6,6 +6,7 @@ import { navLinkHrefs, navLinkIds } from '../data/content'
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { useLangPath } from '../hooks/useLangPath'
 import { DEFAULT_LANG, isLang } from '../i18n/languages'
+import { BRAND_NAME } from '../constants/brand'
 
 export function Header() {
   const [open, setOpen] = useState(false)
@@ -30,12 +31,12 @@ export function Header() {
 
   return (
     <>
-      <header className="fixed top-0 right-0 left-0 z-[60] border-b border-[#102039] bg-[#050A14]">
+      <header className="fixed top-0 right-0 left-0 z-[60] border-b border-[#102039] bg-sentra-bg">
         <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-2 px-3 py-[15px] xl:gap-3 xl:px-[15px]">
           <Link to={home} className="shrink-0">
             <img
               src="/assets/logo-wide.png"
-              alt="Sentra AI"
+              alt={BRAND_NAME}
               className="h-auto w-[100px] object-contain md:w-[160px] xl:w-[200px]"
             />
           </Link>
@@ -58,7 +59,7 @@ export function Header() {
             </div>
             <a
               href={`/${currentLang}#DEMO`}
-              className="hidden whitespace-nowrap rounded-xl border border-[#139BFF] bg-[#139BFF] px-3 py-2 text-xs font-bold text-white shadow-[0px_14px_34px_0px_rgba(19,155,255,0.25)] transition hover:bg-gradient-to-b hover:from-[#06B1F4] hover:to-[#0459E0] sm:inline-flex xl:px-4 xl:py-2.5 xl:text-sm"
+              className="hidden whitespace-nowrap rounded-xl border border-sentra-blue bg-sentra-blue px-3 py-2 text-xs font-bold text-white shadow-[0px_14px_34px_0px_rgba(19,155,255,0.25)] transition hover:bg-gradient-to-b hover:from-[#06B1F4] hover:to-[#0459E0] sm:inline-flex xl:px-4 xl:py-2.5 xl:text-sm"
             >
               {t('nav.scheduleDemo')}
             </a>
@@ -74,7 +75,7 @@ export function Header() {
         </div>
 
         {open && (
-          <div className="border-t border-[#102039] bg-[#050A14] px-5 py-4 xl:hidden">
+          <div className="border-t border-[#102039] bg-sentra-bg px-5 py-4 xl:hidden">
             <div className="flex flex-col gap-3">
               {navLinkIds.map((id) => (
                 <a
@@ -89,7 +90,7 @@ export function Header() {
               <LanguageSwitcher compact />
               <a
                 href={`/${currentLang}#DEMO`}
-                className="mt-2 inline-flex justify-center rounded-xl bg-[#139BFF] px-5 py-3 text-sm font-bold whitespace-nowrap text-white"
+                className="mt-2 inline-flex justify-center rounded-xl bg-sentra-blue px-5 py-3 text-sm font-bold whitespace-nowrap text-white"
                 onClick={() => setOpen(false)}
               >
                 {t('nav.scheduleDemo')}

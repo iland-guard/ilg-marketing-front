@@ -47,7 +47,7 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
     <div className="relative" ref={ref}>
       <button
         type="button"
-        className={`inline-flex items-center gap-1.5 rounded-xl border border-white/20 px-2.5 py-2 text-sm text-white transition hover:border-[#139BFF] hover:text-[#06B1F4] ${
+        className={`inline-flex items-center gap-1.5 rounded-xl border border-white/20 px-2.5 py-2 text-sm text-white transition hover:border-sentra-blue hover:text-[#06B1F4] ${
           compact ? 'w-full justify-between' : ''
         }`}
         aria-haspopup="listbox"
@@ -78,7 +78,7 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
                 role="option"
                 aria-selected={code === current}
                 className={`flex w-full px-3 py-2 text-left text-sm transition hover:bg-white/5 ${
-                  code === current ? 'text-[#139BFF]' : 'text-white'
+                  code === current ? 'text-sentra-blue' : 'text-white'
                 }`}
                 onClick={() => select(code)}
               >

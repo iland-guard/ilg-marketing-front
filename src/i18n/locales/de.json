@@ -1,6 +1,7 @@
 {
   "meta": {
-    "brand": "Sentra AI"
+    "brand": "{{brand}}",
+    "persona": "{{persona}}"
   },
   "nav": {
     "who": "WER WIR SIND",
@@ -16,18 +17,18 @@
   },
   "hero": {
     "eyebrow": "IMMER WACHSAM. NIE SCHLAFEND.",
-    "titleLine1": "Lernen Sie Maya kennen.",
+    "titleLine1": "Lernen Sie $t(meta.persona) kennen.",
     "titleLine2": "Ihre persönliche",
     "titleLine3": "KI‑Sicherheitsoperatorin.",
-    "body1": "Maya überwacht Ihre bestehenden Sicherheitskameras rund um die Uhr, prüft potenzielle Bedrohungen, filtert unnötige Alarme und kontaktiert Sie nur, wenn es wirklich darauf ankommt.",
+    "body1": "$t(meta.persona) überwacht Ihre bestehenden Sicherheitskameras rund um die Uhr, prüft potenzielle Bedrohungen, filtert unnötige Alarme und kontaktiert Sie nur, wenn es wirklich darauf ankommt.",
     "body2": "Für Ihr Unternehmen, Zuhause oder Privatgrundstück.",
     "ctaTrial": "7 Tage kostenlos starten",
-    "ctaWatch": "Maya in Aktion sehen",
+    "ctaWatch": "$t(meta.persona) in Aktion sehen",
     "trusted": "Vertraut für die Überwachung von Tausenden Kameras und Objekten.",
-    "playVideo": "Maya‑Demo‑Video abspielen",
+    "playVideo": "$t(meta.persona)‑Demo‑Video abspielen",
     "camerasTitle": "Bestehende Kameras",
     "camerasDesc": "Kein vollständiger Infrastrukturaustausch nötig.",
-    "alertAlt": "Maya‑Sicherheitsalarm"
+    "alertAlt": "$t(meta.persona)‑Sicherheitsalarm"
   },
   "problem": {
     "eyebrow": "DAS PROBLEM",
@@ -35,42 +36,42 @@
     "p1": "Die meisten Sicherheitskameras zeichnen nur auf, was passiert.",
     "p2": "Sie senden möglicherweise Bewegungsmeldungen, können aber nicht immer echte Bedrohungen von unnötigen Alarmen unterscheiden.",
     "p3": "Wenn jemand die Aufnahme prüft, kann das Ereignis bereits vorbei sein.",
-    "mayaTitle": "Was Maya tut, während Sie schlafen",
+    "mayaTitle": "Was $t(meta.persona) tut, während Sie schlafen",
     "steps": [
       {
-        "title": "Maya wacht",
-        "description": "Maya überwacht kontinuierlich die von Ihnen gewählten Kameras und Bereiche."
+        "title": "$t(meta.persona) wacht",
+        "description": "$t(meta.persona) überwacht kontinuierlich die von Ihnen gewählten Kameras und Bereiche."
       },
       {
-        "title": "Maya erkennt",
+        "title": "$t(meta.persona) erkennt",
         "description": "Sie erkennt Personen, Fahrzeuge und ungewöhnliche Aktivität in Echtzeit."
       },
       {
-        "title": "Maya prüft",
+        "title": "$t(meta.persona) prüft",
         "description": "Sie analysiert das Ereignis und hilft, echte Aktivität von unnötigen Alarmen zu unterscheiden."
       },
       {
-        "title": "Maya benachrichtigt",
+        "title": "$t(meta.persona) benachrichtigt",
         "description": "Sie sendet klare WhatsApp‑Alarme mit Bild, Kamera und Ereignisinformationen."
       },
       {
-        "title": "Maya ruft an",
-        "description": "Bei dringenden Ereignissen kann Maya Sie und Ihre Notfallkontakte anrufen."
+        "title": "$t(meta.persona) ruft an",
+        "description": "Bei dringenden Ereignissen kann $t(meta.persona) Sie und Ihre Notfallkontakte anrufen."
       },
       {
-        "title": "Maya reagiert",
+        "title": "$t(meta.persona) reagiert",
         "description": "Sie kann Sirenen oder Abschreckungssysteme automatisch oder nach Ihrer Freigabe aktivieren."
       },
       {
-        "title": "Maya bleibt wachsam",
-        "description": "Maya verfolgt das Ereignis, bis die Situation geklärt ist."
+        "title": "$t(meta.persona) bleibt wachsam",
+        "description": "$t(meta.persona) verfolgt das Ereignis, bis die Situation geklärt ist."
       }
     ]
   },
   "solution": {
     "eyebrow": "DIE LÖSUNG",
-    "title": "Sentra wacht, prüft und reagiert",
-    "body": "Sentra AI wirkt wie eine virtuelle Sicherheitsoperatorin für Ihre Kameras. Sie erkennt, prüft und reagiert — damit Sie es nicht müssen.",
+    "title": "{{brand}} wacht, prüft und reagiert",
+    "body": "{{brand}} wirkt wie eine virtuelle Sicherheitsoperatorin für Ihre Kameras. Sie erkennt, prüft und reagiert — damit Sie es nicht müssen.",
     "features": [
       {
         "title": "KI‑Überwachung 24/7",
@@ -101,9 +102,9 @@
     "worksTitle": "Einfach. Intelligent. Immer an.",
     "howItWorks": [
       "1. Kameras verbinden",
-      "2. Maya beginnt zu wachen",
-      "3. Maya prüft Bedrohungen",
-      "4. Maya kontaktiert Sie"
+      "2. $t(meta.persona) beginnt zu wachen",
+      "3. $t(meta.persona) prüft Bedrohungen",
+      "4. $t(meta.persona) kontaktiert Sie"
     ],
     "protectTitle": "Schützen Sie, was zählt",
     "protectBody": "Machen Sie Ihr bestehendes Kamerasystem zur immer wachen KI‑Sicherheitsoperatorin.",
@@ -113,18 +114,18 @@
   "built": {
     "videoTitle": "VIDEO UND SO FUNKTIONIERT’S",
     "slides": [
-      "So arbeitet Maya",
-      "Maya in Aktion",
+      "So arbeitet $t(meta.persona)",
+      "$t(meta.persona) in Aktion",
       "Alarm‑Demo"
     ],
     "prev": "Zurück",
     "next": "Weiter",
     "goToSlide": "Zu Folie {{n}}",
-    "compareBadge": "Traditionelle Überwachung vs Sentra",
+    "compareBadge": "Traditionelle Überwachung vs {{brand}}",
     "compareTitle": "Eine klügere Alternative zu klassischen Leitstellen",
-    "compareBody": "Sentra ersetzt teure, personenabhängige Überwachung durch eine KI‑Operatorin, die 24/7 wacht, sofort reagiert und ohne mehr Personal auf jedes Objekt skaliert.",
+    "compareBody": "{{brand}} ersetzt teure, personenabhängige Überwachung durch eine KI‑Operatorin, die 24/7 wacht, sofort reagiert und ohne mehr Personal auf jedes Objekt skaliert.",
     "colTraditional": "Traditionelle Überwachung",
-    "colSentra": "Sentra‑AI‑Operatorin",
+    "colSentra": "{{brand}}‑Operatorin",
     "rows": [
       [
         "Hohe Monatsgebühren",
@@ -154,7 +155,7 @@
     "scheduleDemo": "Demo planen",
     "categoryEyebrow": "KEIN CCTV. KEINE ANALYTIK.",
     "categoryTitle": "Eine virtuelle Sicherheitsfachkraft.",
-    "categoryBody": "Sentra AI ist keine weitere Kamera‑App, kein Dashboard und kein Analysetool. Es ist eine neue Kategorie: eine KI‑Sicherheitsoperatorin, die aktiv wacht, prüft, alarmiert und reagiert — wie eine geschulte Fachkraft.",
+    "categoryBody": "{{brand}} ist keine weitere Kamera‑App, kein Dashboard und kein Analysetool. Es ist eine neue Kategorie: eine KI‑Sicherheitsoperatorin, die aktiv wacht, prüft, alarmiert und reagiert — wie eine geschulte Fachkraft.",
     "categories": [
       {
         "title": "Kein CCTV",
@@ -165,7 +166,7 @@
         "desc": "Nur Daten."
       },
       {
-        "title": "Sentra AI",
+        "title": "{{brand}}",
         "desc": "Echter Schutz."
       }
     ]
@@ -175,11 +176,11 @@
     "title": "Fragen vor dem Start?",
     "items": [
       {
-        "q": "Welche Kameras sind mit Sentra AI kompatibel?",
-        "a": "Sentra AI ist dafür ausgelegt, bestehende Kamerasysteme anzubinden und einen vollständigen Infrastrukturaustausch zu vermeiden."
+        "q": "Welche Kameras sind mit {{brand}} kompatibel?",
+        "a": "{{brand}} ist dafür ausgelegt, bestehende Kamerasysteme anzubinden und einen vollständigen Infrastrukturaustausch zu vermeiden."
       },
       {
-        "q": "Wie reduziert Sentra AI Fehlalarme?",
+        "q": "Wie reduziert {{brand}} Fehlalarme?",
         "a": "Die KI prüft Ereignisse vor der Eskalation, filtert unnötige Bewegungsmeldungen und konzentriert sich auf echte Bedrohungen."
       },
       {
@@ -187,7 +188,7 @@
         "a": "Bei einem verifizierten Ereignis können Alarme sofort per WhatsApp und automatisierten Anrufen gesendet werden."
       },
       {
-        "q": "Kann Sentra AI Abschreckung aktivieren?",
+        "q": "Kann {{brand}} Abschreckung aktivieren?",
         "a": "Ja. Reaktionsabläufe können Sirenenaktivierung und automatische Eskalation umfassen."
       },
       {
@@ -214,7 +215,7 @@
     "formLabel": "Kontaktformular"
   },
   "download": {
-    "title": "Laden Sie die Sentra‑AI‑App herunter",
+    "title": "Laden Sie die {{brand}}‑App herunter",
     "subtitle": "Verbinden | Steuern | Echtzeit‑Alarme erhalten",
     "googlePlay": "Bei Google Play laden",
     "appStore": "Im App Store laden",
@@ -224,14 +225,21 @@
       "Jederzeit kündbar",
       "Einfache Einrichtung"
     ],
-    "phoneHomeAlt": "Sentra‑AI‑Startbildschirm",
-    "phoneCamerasAlt": "Sentra‑AI‑Kamerabildschirm"
+    "phoneHomeAlt": "{{brand}}‑Startbildschirm",
+    "phoneCamerasAlt": "{{brand}}‑Kamerabildschirm"
   },
   "footer": {
     "privacy": "Datenschutzerklärung",
-    "terms": "Nutzungsbedingungen",
+    "terms": "Nutzungs- und Zahlungsbedingungen",
+    "cancel": "Transaktion stornieren",
     "accessibility": "Barrierefreiheitserklärung",
-    "tagline": "Immer wachsam. Nie schlafend.© 2026 Sentra AI. Alle Rechte vorbehalten."
+    "tagline": "Immer wachsam. Nie schlafend.",
+    "copyright": "© {{year}} {{company}} ({{brand}}) · Alle Rechte vorbehalten",
+    "registered": "In Gibraltar eingetragene Gesellschaft, Gesellschaftsnr. {{number}}",
+    "registeredOffice": "Eingetragener Sitz",
+    "officeAddress": "Büroadresse",
+    "phone": "Telefon",
+    "email": "E-Mail"
   },
   "payments": {
     "eyebrow": "DEMNÄCHST",
@@ -243,115 +251,190 @@
     "eyebrow": "RECHTLICHES",
     "back": "Zur Startseite",
     "lastUpdated": "Zuletzt aktualisiert: 3. November 2026",
-    "companyPlaceholder": "iLandGuard Ltd, Suite 5, 39 Irish Town, Gibraltar GX11 1AA",
     "contactEmail": "{{supportEmail}}"
   },
   "terms": {
-    "title": "Nutzungsbedingungen",
-    "intro": "Diese Bedingungen regeln den Zugang zur Sentra‑AI‑Marketing‑Website, Apps und Diensten für KI‑Kameraanalytik, optionale Telefon‑/Messaging‑Benachrichtigungen, optionales Human‑Monitoring und künftige bezahlte Abos.",
+    "title": "Nutzungs- und Zahlungsbedingungen",
+    "lastUpdated": "Zuletzt aktualisiert: 9. Dezember 2026",
+    "intro": "Diese Bedingungen regeln den Zugang zur {{brand}}‑Website ({{siteDomain}}), Apps und Diensten für KI‑Kameraanalytik, optionale Telefon‑/Messaging‑Benachrichtigungen, optionales Human‑Monitoring, künftige bezahlte Abos sowie Zahlungen über die Website.",
     "sections": [
       {
-        "title": "1. Annahme",
+        "id": "general",
+        "title": "1. Allgemeines",
         "paragraphs": [
-          "Mit dem Zugriff auf Sentra AI akzeptieren Sie diese Bedingungen und die Datenschutzerklärung."
+          "Die Website {{siteDomain}} und die {{brand}}‑Apps werden von {{companyName}} betrieben, einer in Gibraltar eingetragenen Gesellschaft (Gesellschaftsnr. {{companyNumber}}), die {{brand}} betreibt („die Gesellschaft“ oder „wir“)."
+        ],
+        "items": [
+          "Eingetragener Sitz (Gibraltar): {{registeredOffice}}",
+          "Büroadresse in der Republik Moldau: {{officeAddress}}",
+          "Verbundenes Unternehmen in der Republik Moldau: {{affiliateName}}, IDNO {{affiliateIdno}}, Rechtsadresse: {{affiliateAddress}}",
+          "Telefon: {{phone}}",
+          "E-Mail: {{email}}"
+        ],
+        "after": [
+          "Haben Sie mit der Gesellschaft einen unterzeichneten Dienstleistungsvertrag oder ein unterzeichnetes Angebot, gehen diese bei Widersprüchen diesen Bedingungen vor, es sei denn, diese Bedingungen sind für einen Verbraucher nach zwingendem Recht günstiger."
         ]
       },
       {
-        "title": "2. Der Dienst",
+        "title": "2. Annahme",
         "paragraphs": [
-          "Sentra AI stellt Software und Dienste bereit, die verbundene Kamerastreams analysieren, Ereignisse erkennen und prüfen helfen, unnötige Alarme reduzieren und optional per Messaging und Telefon benachrichtigen.",
+          "Mit dem Zugriff auf {{brand}} akzeptieren Sie diese Bedingungen und die Datenschutzerklärung."
+        ]
+      },
+      {
+        "title": "3. Der Dienst",
+        "paragraphs": [
+          "{{brand}} stellt Software und Dienste bereit, die verbundene Kamerastreams analysieren, Ereignisse erkennen und prüfen helfen, unnötige Alarme reduzieren und optional per Messaging und Telefon benachrichtigen.",
           "Wenn aktiviert, kann ein Monitoring‑Team autorisierte Kameras und Ereignisse einsehen. Funktionen hängen vom Tarif ab.",
-          "Sentra ist ein Entscheidungs‑ und Alarmierungswerkzeug. Es ersetzt keine Notrufdienste, Polizei oder physische Objektsicherheit."
+          "{{brand}} ist ein Entscheidungs‑ und Alarmierungswerkzeug. Es ersetzt keine Notrufdienste, Polizei oder physische Objektsicherheit."
         ]
       },
       {
-        "title": "3. Berechtigung und Konten",
+        "title": "4. Berechtigung und Konten",
         "paragraphs": [
           "Sie müssen vertragsfähig sein und genaue Registrierungsdaten angeben. Sie sind für Zugangsdaten und Kontoaktivität verantwortlich."
         ]
       },
       {
-        "title": "4. Zulässige Nutzung",
+        "title": "5. Zulässige Nutzung",
         "paragraphs": [
           "Sie dürfen nur Kameras und Standorte anbinden, die Sie überwachen dürfen, und müssen Datenschutz‑ sowie Aufzeichnungsgesetze einhalten.",
           "Sie dürfen den Dienst nicht missbrauchen, um zu belästigen, unrechtmäßig zu überwachen, zu diskriminieren, Rechte zu verletzen, unbefugt zuzugreifen oder die Integrität zu stören."
         ]
       },
       {
-        "title": "5. Alarme und Monitoring",
+        "title": "6. Alarme und Monitoring",
         "paragraphs": [
           "Telefon‑/Messaging‑Alarme sind optional und nicht garantiert. Optionales Human‑Monitoring garantiert nicht, jedes Ereignis zu erkennen."
         ]
       },
       {
-        "title": "6. Abos und Zahlungen",
+        "id": "payment",
+        "title": "7. Abos und Zahlungen",
         "paragraphs": [
-          "Bezahlpläne werden zu den beim Kauf angezeigten Preisen angeboten. Mit dem Abo autorisieren Sie wiederkehrende Abbuchungen bis zur Kündigung."
+          "Bezahlpläne werden zu den beim Kauf angezeigten Preisen angeboten. Mit dem Abo autorisieren Sie wiederkehrende Abbuchungen bis zur Kündigung. Es können Steuern anfallen. Stornierung und Erstattungen sind in Abschnitt 8 beschrieben."
+        ],
+        "items": [
+          "Betrag und Währung, die vor dem Wechsel zur Zahlung angezeigt werden, sind Betrag und Währung, die belastet werden.",
+          "Zahlungen werden auf der sicheren Zahlungsseite des Zahlungsdienstleisters {{paymentProcessor}} abgewickelt. Ihre Kartendaten erreichen uns nicht und werden nicht bei uns gespeichert.",
+          "Lautet Ihre Karte auf eine andere Währung, kann Ihre Bank oder Ihr Kartenherausgeber eine Umrechnungs- oder Auslandseinsatzgebühr erheben. Diese Gebühren liegen außerhalb unseres Einflusses.",
+          "Mit der Zahlung bestätigen Sie, dass Sie zur Nutzung der Karte berechtigt sind und Ihre Angaben korrekt sind.",
+          "Nach erfolgreicher Zahlung erhalten Sie eine Bestätigungs-E-Mail mit den Transaktionsdetails und einer Referenznummer. Rechnung oder Quittung werden gesetzeskonform gesondert ausgestellt.",
+          "Eine abgelehnte oder nicht abgeschlossene Zahlung wird nicht belastet. Fragen zu einer Belastung? Kontaktieren Sie uns zuerst, wir prüfen das sofort."
         ]
       },
       {
-        "title": "7. Geistiges Eigentum",
-        "paragraphs": [
-          "Sentra AI, Maya‑Branding, Software und Inhalte gehören Sentra oder Lizenzgebern. Sie behalten Rechte an Ihrem Kamerainhalt und erteilen eine Verarbeitungslizenz zur Leistungserbringung."
+        "id": "cancellation",
+        "title": "8. Stornierung und Erstattungen",
+        "subsections": [
+          {
+            "title": "8.1 Privatkunden (Verbraucher) in Israel",
+            "paragraphs": [
+              "Gemäß dem israelischen Verbraucherschutzgesetz von 1981 und der Verordnung über den Rücktritt von Geschäften von 2010:"
+            ],
+            "items": [
+              "Sie können ein über die Website, telefonisch oder auf anderem Fernweg geschlossenes Geschäft innerhalb von 14 Tagen stornieren. Die Frist beginnt am Tag des Geschäfts oder am Tag, an dem Sie die Geschäftsbestätigung mit den Pflichtangaben erhalten haben, je nachdem, was später liegt.",
+              "Für Menschen mit Behinderung, Senioren (ab 65 Jahren) und Neueinwanderer (innerhalb von fünf Jahren nach der Einwanderung) beträgt die Stornierungsfrist 4 Monate, sofern das Geschäft ein Gespräch mit der Gesellschaft umfasste, auch per elektronischer Kommunikation. Für einen solchen Antrag verlangen wir einen Berechtigungsnachweis.",
+              "Die Erstattung erfolgt innerhalb von 14 Tagen nach Eingang der Stornierungsmitteilung auf dasselbe Zahlungsmittel. Von der Erstattung wird eine Stornogebühr von {{cancellationFeePercent}} % des Transaktionspreises oder {{cancellationFeeMaxIls}} ₪ abgezogen, je nachdem, welcher Betrag niedriger ist. Soweit gesetzlich zulässig, wird auch die Vergütung für bis zur Stornierung tatsächlich erbrachte Leistungen abgezogen.",
+              "Bei einer fortlaufenden Dienstleistung können Sie auch jederzeit per Mitteilung kündigen. Die Kündigung wird innerhalb von 3 Werktagen wirksam, und Sie zahlen nur bis dahin."
+            ]
+          },
+          {
+            "title": "8.2 Privatkunden in der EU, im Vereinigten Königreich und in Gibraltar",
+            "items": [
+              "Sie können den Dienstleistungsvertrag innerhalb von 14 Tagen ab Vertragsschluss ohne Angabe von Gründen widerrufen.",
+              "Haben Sie ausdrücklich verlangt, dass wir mit der Leistung vor Ablauf der Widerrufsfrist beginnen, zahlen Sie nur den anteiligen Betrag für die bis zu Ihrer Widerrufserklärung erbrachte Leistung. Wurde die Leistung auf Ihren ausdrücklichen Wunsch vollständig erbracht und haben Sie bestätigt, dass Ihr Widerrufsrecht in diesem Fall erlischt, können Sie nicht mehr widerrufen.",
+              "Die Erstattung erfolgt innerhalb von 14 Tagen nach Eingang Ihrer Mitteilung auf dasselbe Zahlungsmittel und ohne Gebühr.",
+              "Sie können diese Formulierung verwenden (optional): „Hiermit widerrufe ich den von mir abgeschlossenen Vertrag über die Erbringung der folgenden Dienstleistung: ___, bestellt am ___. Name: ___, Anschrift: ___, Datum: ___.“"
+            ]
+          },
+          {
+            "title": "8.3 Geschäftskunden (Unternehmen, Selbstständige und Wiederverkäufer)",
+            "paragraphs": [
+              "Stornierung und Erstattungen richten sich nach dem Vertrag oder dem genehmigten Angebot. Sofern dort nichts anderes bestimmt ist, wird die Zahlung für einen noch nicht begonnenen Leistungszeitraum vollständig erstattet; Zahlungen für bereits erbrachte Leistungen werden nicht erstattet."
+            ]
+          },
+          {
+            "title": "8.4 So stornieren Sie",
+            "paragraphs": [
+              "Sie können auf jedem dieser Wege stornieren. Bitte geben Sie Ihren Namen, Ihre Telefonnummer und die Referenznummer aus der Zahlungsbestätigung oder Datum und Betrag der Transaktion an."
+            ],
+            "items": [
+              "Über das Stornierungsformular auf der Website ({{siteDomain}}/cancel-transaction).",
+              "Per E-Mail: {{email}}",
+              "Per Telefon: {{phone}}",
+              "Per Einschreiben: {{officeAddress}}"
+            ],
+            "after": [
+              "Wir bestätigen den Eingang jeder Stornierungsanfrage."
+            ]
+          }
         ]
       },
       {
-        "title": "8. Haftungsausschlüsse",
+        "title": "9. Geistiges Eigentum",
+        "paragraphs": [
+          "{{brand}}, $t(meta.persona)‑Branding, Software und Inhalte gehören der Gesellschaft oder Lizenzgebern. Sie behalten Rechte an Ihrem Kamerainhalt und erteilen eine Verarbeitungslizenz zur Leistungserbringung."
+        ]
+      },
+      {
+        "title": "10. Haftungsausschlüsse",
         "paragraphs": [
           "DER DIENST WIRD „WIE BESEHEN“ UND „WIE VERFÜGBAR“ BEREITGESTELLT. SOWEIT GESETZLICH ZULÄSSIG, SCHLIESSEN WIR IMPLIZITE GEWÄHRLEISTUNGEN AUS."
         ]
       },
       {
-        "title": "9. Haftungsbeschränkung",
+        "title": "11. Haftungsbeschränkung",
         "paragraphs": [
-          "SOWEIT GESETZLICH ZULÄSSIG HAFTET SENTRA NICHT FÜR INDIREKTE ODER FOLGESCHÄDEN. UNSERE GESAMTHAFTUNG ÜBERSTEIGT NICHT DIE IN DEN VORANGEGANGENEN ZWÖLF (12) MONATEN GEZAHLTEN BETRÄGE."
+          "SOWEIT GESETZLICH ZULÄSSIG HAFTET DIE GESELLSCHAFT NICHT FÜR INDIREKTE ODER FOLGESCHÄDEN. UNSERE GESAMTHAFTUNG ÜBERSTEIGT NICHT DIE IN DEN VORANGEGANGENEN ZWÖLF (12) MONATEN GEZAHLTEN BETRÄGE."
         ]
       },
       {
-        "title": "10. Freistellung",
+        "title": "12. Freistellung",
         "paragraphs": [
-          "Sie stellen Sentra von Ansprüchen frei, die aus Ihrer Kamerainstallation, unrechtmäßiger Aufzeichnung oder Verletzung dieser Bedingungen entstehen."
+          "Sie stellen die Gesellschaft von Ansprüchen frei, die aus Ihrer Kamerainstallation, unrechtmäßiger Aufzeichnung oder Verletzung dieser Bedingungen entstehen."
         ]
       },
       {
-        "title": "11. Sperrung und Kündigung",
+        "title": "13. Sperrung und Kündigung",
         "paragraphs": [
           "Wir können den Zugang bei Verstoß, Sicherheitsrisiko, Nichtzahlung oder gesetzlichen Anforderungen sperren oder beenden."
         ]
       },
       {
-        "title": "12. Anwendbares Recht",
+        "title": "14. Anwendbares Recht",
         "paragraphs": [
           "Diese Bedingungen unterliegen dem auf {{company}} anwendbaren Recht, vorbehaltlich zwingender lokaler Verbraucherschutzrechte."
         ]
       },
       {
-        "title": "13. Änderungen",
+        "title": "15. Änderungen",
         "paragraphs": [
-          "Wir können diese Bedingungen aktualisieren. Fortgesetzte Nutzung nach Veröffentlichung gilt als Annahme, soweit gesetzlich zulässig."
+          "Wir können diese Bedingungen aktualisieren. Fortgesetzte Nutzung nach Veröffentlichung gilt als Annahme, soweit gesetzlich zulässig.",
+          "Eine Änderung der Bedingungen gilt nicht für bereits abgeschlossene Transaktionen."
         ]
       },
       {
-        "title": "14. Kontakt",
+        "title": "16. Kontakt",
         "paragraphs": [
-          "Fragen: {{email}}."
+          "Fragen zu diesen Bedingungen, zu einer Zahlung oder einer Stornierung: {{email}} oder {{phone}}."
         ]
       },
       {
-        "title": "15. SMS-Bedingungen",
+        "title": "17. SMS-Bedingungen",
         "paragraphs": [
-          "1. Programm: iLandGuard Ltd, der Betreiber von Sentra AI, sendet Einmal-Bestätigungscodes per SMS an die Mobilnummer, die Sie bei der Registrierung oder Anmeldung in der Sentra AI App eingeben.",
+          "1. Programm: {{companyName}}, der Betreiber von {{brand}}, sendet Einmal-Bestätigungscodes per SMS an die Mobilnummer, die Sie bei der Registrierung oder Anmeldung in der {{brand}} App eingeben.",
           "2. Nachrichtenhäufigkeit: eine Nachricht pro Anfrage.",
           "3. Es können Gebühren für Nachrichten und Daten anfallen. Wenden Sie sich bezüglich Ihres Tarifs an Ihren Mobilfunkanbieter.",
-          "4. Um keine Nachrichten mehr zu erhalten, antworten Sie mit STOP. Für Hilfe antworten Sie mit HELP oder schreiben Sie an support@sentraai.ai. Wenn Sie sich abmelden, wenden Sie sich an den Support, um Ihr Konto auf die Anmeldung per E-Mail umzustellen.",
+          "4. Um keine Nachrichten mehr zu erhalten, antworten Sie mit STOP. Für Hilfe antworten Sie mit HELP oder schreiben Sie an {{email}}. Wenn Sie sich abmelden, wenden Sie sich an den Support, um Ihr Konto auf die Anmeldung per E-Mail umzustellen.",
           "5. Mobilfunkanbieter haften nicht für verzögerte oder nicht zugestellte Nachrichten.",
-          "6. Datenschutz: siehe unsere Datenschutzerklärung unter https://www.sentraai.ai/privacy-policy"
+          "6. Datenschutz: siehe unsere Datenschutzerklärung unter https://www.{{siteDomain}}/privacy-policy"
         ]
       },
       {
-        "title": "16. Nutzung der Website",
+        "title": "18. Nutzung der Website",
         "paragraphs": [
-          "Die Website informiert über Sentra‑AI‑Produkte und ‑Dienste, Demo‑Anfragen, Downloads und (falls verfügbar) Abo‑Käufe.",
+          "Die Website informiert über {{brand}}‑Produkte und ‑Dienste, Demo‑Anfragen, Downloads und (falls verfügbar) Abo‑Käufe.",
           "Nutzen Sie die Website rechtmäßig und respektvoll. Senden Sie kein Spam, Malware oder missbräuchliche Inhalte.",
           "Versuchen Sie nicht, die Website zu scannen, zu überlasten oder zu stören.",
           "Marken, Logos, Texte, Grafiken, Videos und Software sind geschützt. Kommerzielle Nutzung ohne vorherige schriftliche Erlaubnis ist untersagt.",
@@ -362,8 +445,25 @@
       }
     ]
   },
+  "cancel": {
+    "title": "Transaktion stornieren",
+    "lede": "Sie möchten eine Transaktion oder Dienstleistung stornieren? Füllen Sie das Formular aus, und wir bestätigen Ihnen den Eingang Ihrer Anfrage.",
+    "otherWays": "Sie können auch per E-Mail an <mail>{{email}}</mail>, telefonisch unter <tel>{{phone}}</tel> oder per Brief an unser Büro stornieren: <ltr>{{officeAddress}}</ltr>.",
+    "termsNote": "Wer stornieren kann, bis wann und wie die Erstattung berechnet wird: siehe die <terms>Nutzungs- und Zahlungsbedingungen</terms>, Abschnitt „Stornierung und Erstattungen“.",
+    "formTitle": "Stornierungsanfrage",
+    "name": "Vollständiger Name",
+    "email": "E-Mail",
+    "phone": "Telefonnummer",
+    "details": "Welche Transaktion möchten Sie stornieren? (Referenznummer aus der Zahlungsbestätigung, Datum und Betrag)",
+    "privacyNote": "Die Angaben werden nur zur Bearbeitung der Stornierungsanfrage verwendet, wie in der <privacy>Datenschutzerklärung</privacy> beschrieben.",
+    "send": "Stornierungsanfrage senden",
+    "sent": "Ihre Stornierungsanfrage ist eingegangen. Wir bestätigen Ihnen den Eingang in Kürze.",
+    "error": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut oder kontaktieren Sie uns per E-Mail oder Telefon.",
+    "nameRequired": "Bitte geben Sie Ihren vollständigen Namen ein.",
+    "detailsRequired": "Bitte geben Sie an, welche Transaktion storniert werden soll."
+  },
   "accessibility": {
     "title": "Barrierefreiheitserklärung",
-    "body": "Sentra AI möchte diese Marketing‑Website für möglichst viele Menschen nutzbar machen. Wir streben semantisches HTML, tastaturfreundliche Navigation und lesbaren Kontrast an. Bei Barrieren schreiben Sie an {{email}}."
+    "body": "{{brand}} möchte diese Marketing‑Website für möglichst viele Menschen nutzbar machen. Wir streben semantisches HTML, tastaturfreundliche Navigation und lesbaren Kontrast an. Bei Barrieren schreiben Sie an {{email}}."
   }
 }

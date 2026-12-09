@@ -1,9 +1,11 @@
-/** Production ILG backend — marketing leads land here (not localhost). */
+import { BACKEND_URL } from '../constants/backend'
+
+/** Marketing leads land on the production backend unless overridden (not localhost). */
 export const ILG_API_BASE_URL =
   (import.meta.env.VITE_ILG_API_BASE_URL as string | undefined)?.replace(
     /\/$/,
     '',
-  ) || 'https://backend.x-sentral.com'
+  ) || BACKEND_URL
 
 export type MarketingLeadPayload = {
   name: string
@@ -11,6 +13,8 @@ export type MarketingLeadPayload = {
   phone: string
   message?: string
   language?: string
+  /** Staff-facing subject; defaults to a regular marketing lead. */
+  subject?: string
 }
 
 export async function submitMarketingLead(
@@ -30,7 +34,7 @@ export async function submitMarketingLead(
       guestName,
       guestEmail,
       source: 'marketing',
-      subject: 'ליד מאתר השיווק',
+      subject: payload.subject ?? 'ליד מאתר השיווק',
       message: note || undefined,
       language: language || undefined,
       notifyStaff: true,

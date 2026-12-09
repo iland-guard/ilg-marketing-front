@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { X } from 'lucide-react'
+import { BRAND_NAME } from '../constants/brand'
 
 function toEmbed(url: string) {
   try {
@@ -81,7 +82,7 @@ export function VideoModal({
             <div className="relative w-full" style={{ aspectRatio: '16 / 9' }}>
               <iframe
                 key={url}
-                title="Sentra AI video"
+                title={`${BRAND_NAME} video`}
                 src={toEmbed(url)}
                 className="absolute inset-0 h-full w-full"
                 style={{ height: '100%', width: '100%', border: 0 }}

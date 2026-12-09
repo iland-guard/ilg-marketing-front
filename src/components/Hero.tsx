@@ -18,13 +18,13 @@ export function Hero() {
   return (
     <section
       id="WHO"
-      className="relative overflow-hidden bg-[#050A14] px-5 py-12 md:min-h-[82vh] md:py-[105px]"
+      className="relative overflow-hidden bg-sentra-bg px-5 py-12 md:min-h-[82vh] md:py-[105px]"
     >
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0"
         style={{
-          backgroundColor: '#050A14',
+          backgroundColor: 'var(--color-sentra-bg)',
           backgroundImage: "url('/assets/hero-house.png')",
           backgroundPosition: 'center right',
           backgroundRepeat: 'no-repeat',
@@ -67,9 +67,9 @@ export function Hero() {
             >
               {t('hero.titleLine1')}
               <br />
-              <span style={{ color: '#139BFF' }}>{t('hero.titleLine2')}</span>
+              <span style={{ color: 'var(--color-sentra-blue)' }}>{t('hero.titleLine2')}</span>
               <br />
-              <span style={{ color: '#139BFF' }}>{t('hero.titleLine3')}</span>
+              <span style={{ color: 'var(--color-sentra-blue)' }}>{t('hero.titleLine3')}</span>
             </h1>
           </Reveal>
 
@@ -106,7 +106,7 @@ export function Hero() {
 
           <Reveal delay={0.24}>
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <div className="flex items-center gap-0.5 text-[#139BFF]">
+              <div className="flex items-center gap-0.5 text-sentra-blue">
                 {Array.from({ length: 5 }).map((_, i) => (
                   <Star key={i} className="size-4 fill-current" />
                 ))}
@@ -128,7 +128,7 @@ export function Hero() {
                   </Float>
                 ))}
               </div>
-              <p className="max-w-[240px] text-sm text-[#AFC0D4]">
+              <p className="max-w-[240px] text-sm text-sentra-muted">
                 {t('hero.trusted')}
               </p>
             </div>
@@ -162,14 +162,14 @@ export function Hero() {
             </button>
 
             <div className="absolute -bottom-8 left-2 z-20 flex max-w-[230px] items-start gap-3 rounded-[18px] border border-[#1E3554] bg-[#0B1424] px-[22px] py-[26px] shadow-xl sm:-bottom-[50px] sm:-left-[40px] lg:-left-[80px] xl:-left-[100px]">
-              <div className="mt-0.5 text-[#139BFF]">
+              <div className="mt-0.5 text-sentra-blue">
                 <FeatureIcon name="shield" className="size-5" />
               </div>
               <div>
                 <h3 className="text-sm font-bold text-white">
                   {t('hero.camerasTitle')}
                 </h3>
-                <p className="mt-1 text-xs leading-relaxed text-[#AFC0D4]">
+                <p className="mt-1 text-xs leading-relaxed text-sentra-muted">
                   {t('hero.camerasDesc')}
                 </p>
               </div>

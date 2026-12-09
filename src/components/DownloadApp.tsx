@@ -13,11 +13,11 @@ export function DownloadApp() {
   return (
     <section
       id="download"
-      className="relative flex min-h-[63vh] items-center overflow-hidden bg-[#050A14]"
+      className="relative flex min-h-[63vh] items-center overflow-hidden bg-sentra-bg"
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[#050A14] bg-no-repeat"
+        className="pointer-events-none absolute inset-0 bg-sentra-bg bg-no-repeat"
         style={{
           backgroundImage: "url('/assets/whatsapp-alert.png')",
           backgroundPosition: 'center right',
@@ -55,7 +55,7 @@ export function DownloadApp() {
                 fontFamily: 'Rubik, system-ui, sans-serif',
                 fontSize: 17,
                 lineHeight: 1.55,
-                color: '#AFC0D4',
+                color: 'var(--color-sentra-muted)',
               }}
             >
               {t('download.subtitle')}

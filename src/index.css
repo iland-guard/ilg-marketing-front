@@ -10,8 +10,10 @@
   --color-sentra-panel-2: #071629;
   --color-sentra-blue: #139bff;
   --color-sentra-blue-2: #28a8ff;
+  --color-sentra-blue-soft: #8fb3ff;
   --color-sentra-muted: #afc0d4;
   --color-sentra-muted-2: #b9c2d6;
+  --color-sentra-gray: #7a7a7a;
   --color-sentra-navy: #1e3554;
   --color-sentra-line: rgba(255, 255, 255, 0.12);
 }
@@ -82,8 +84,8 @@ img {
   justify-content: center;
   gap: 0.5rem;
   border-radius: 12px;
-  background: #139bff;
-  border: 1px solid #139bff;
+  background: var(--color-sentra-blue);
+  border: 1px solid var(--color-sentra-blue);
   color: #fff;
   font-family: var(--font-sans);
   font-weight: 700;
@@ -272,7 +274,7 @@ img {
   }
 }
 
-/* react-international-phone — dark Sentra theme */
+/* react-international-phone — dark theme */
 .sentra-phone.react-international-phone-input-container {
   width: 100%;
   direction: ltr;
@@ -282,7 +284,7 @@ img {
 .sentra-phone .react-international-phone-input {
   height: 48px !important;
   border-color: rgba(255, 255, 255, 0.1) !important;
-  background: #050a14 !important;
+  background: var(--color-sentra-bg) !important;
   color: #ffffff !important;
   font-size: 0.95rem !important;
 }
@@ -302,7 +304,7 @@ img {
 .sentra-phone .react-international-phone-country-selector-button:hover,
 .sentra-phone .react-international-phone-country-selector-button:focus,
 .sentra-phone .react-international-phone-input:focus {
-  border-color: #139bff !important;
+  border-color: var(--color-sentra-blue) !important;
   outline: none !important;
 }
 
@@ -347,5 +349,5 @@ img {
 }
 
 .sentra-phone .react-international-phone-country-selector-arrow {
-  border-top-color: #afc0d4 !important;
+  border-top-color: var(--color-sentra-muted) !important;
 }

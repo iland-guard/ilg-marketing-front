@@ -1,6 +1,7 @@
 {
   "meta": {
-    "brand": "Sentra AI"
+    "brand": "{{brand}}",
+    "persona": "{{persona}}"
   },
   "nav": {
     "who": "WHO WE ARE",
@@ -16,18 +17,18 @@
   },
   "hero": {
     "eyebrow": "ALWAYS WATCHING. NEVER SLEEPING.",
-    "titleLine1": "Meet Maya.",
+    "titleLine1": "Meet $t(meta.persona).",
     "titleLine2": "Your Personal",
     "titleLine3": "AI Security Operator.",
-    "body1": "Maya watches your existing security cameras around the clock, verifies potential threats, filters unnecessary alerts and contacts you only when something truly matters.",
+    "body1": "$t(meta.persona) watches your existing security cameras around the clock, verifies potential threats, filters unnecessary alerts and contacts you only when something truly matters.",
     "body2": "For your business, home or private property.",
     "ctaTrial": "Start Free for 7 Days",
-    "ctaWatch": "Watch Maya in Action",
+    "ctaWatch": "Watch $t(meta.persona) in Action",
     "trusted": "Trusted to monitor thousands of cameras and properties.",
-    "playVideo": "Play Maya demo video",
+    "playVideo": "Play $t(meta.persona) demo video",
     "camerasTitle": "Existing Cameras",
     "camerasDesc": "No full infrastructure replacement required.",
-    "alertAlt": "Maya security alert"
+    "alertAlt": "$t(meta.persona) security alert"
   },
   "problem": {
     "eyebrow": "THE PROBLEM",
@@ -35,42 +36,42 @@
     "p1": "Most security cameras only record what happens.",
     "p2": "They may send motion notifications, but they cannot always tell the difference between a real threat and an unnecessary alert.",
     "p3": "By the time someone reviews the recording, the event may already be over.",
-    "mayaTitle": "What Maya Does While You Sleep",
+    "mayaTitle": "What $t(meta.persona) Does While You Sleep",
     "steps": [
       {
-        "title": "Maya Watches",
-        "description": "Maya continuously monitors the cameras and areas you select."
+        "title": "$t(meta.persona) Watches",
+        "description": "$t(meta.persona) continuously monitors the cameras and areas you select."
       },
       {
-        "title": "Maya Detects",
+        "title": "$t(meta.persona) Detects",
         "description": "She identifies people, vehicles and unusual activity in real time."
       },
       {
-        "title": "Maya Verifies",
+        "title": "$t(meta.persona) Verifies",
         "description": "She analyzes the event and helps distinguish real activity from unnecessary alerts."
       },
       {
-        "title": "Maya Notifies",
+        "title": "$t(meta.persona) Notifies",
         "description": "She sends clear WhatsApp alerts with the relevant image, camera and event information."
       },
       {
-        "title": "Maya Calls",
-        "description": "For urgent events, Maya can call you and your selected emergency contacts."
+        "title": "$t(meta.persona) Calls",
+        "description": "For urgent events, $t(meta.persona) can call you and your selected emergency contacts."
       },
       {
-        "title": "Maya Responds",
+        "title": "$t(meta.persona) Responds",
         "description": "She can activate connected sirens or deterrence systems automatically or upon your approval."
       },
       {
-        "title": "Maya Keeps Watching",
-        "description": "Maya continues following the event until the situation is resolved."
+        "title": "$t(meta.persona) Keeps Watching",
+        "description": "$t(meta.persona) continues following the event until the situation is resolved."
       }
     ]
   },
   "solution": {
     "eyebrow": "THE SOLUTION",
-    "title": "Sentra Watches, Verifies and Responds",
-    "body": "Sentra AI acts like a virtual security operator for your cameras. It detects, verifies and responds so you donג€™t have to.",
+    "title": "{{brand}} Watches, Verifies and Responds",
+    "body": "{{brand}} acts like a virtual security operator for your cameras. It detects, verifies and responds so you don’t have to.",
     "features": [
       {
         "title": "24/7 AI Monitoring",
@@ -101,9 +102,9 @@
     "worksTitle": "Simple. Smart. Always On.",
     "howItWorks": [
       "1. Connect Your Cameras",
-      "2. Maya Starts Watching",
-      "3. Maya Verifies Threats",
-      "4. Maya Contacts You"
+      "2. $t(meta.persona) Starts Watching",
+      "3. $t(meta.persona) Verifies Threats",
+      "4. $t(meta.persona) Contacts You"
     ],
     "protectTitle": "Start protecting What Matters",
     "protectBody": "Upgrade your existing camera system into an always-awake AI security operator.",
@@ -113,18 +114,18 @@
   "built": {
     "videoTitle": "VIDEO AND HOW ITS WORK",
     "slides": [
-      "How Maya works",
-      "Maya in action",
+      "How $t(meta.persona) works",
+      "$t(meta.persona) in action",
       "Alerts demo"
     ],
     "prev": "Previous",
     "next": "Next",
     "goToSlide": "Go to slide {{n}}",
-    "compareBadge": "Traditional Monitoring vs Sentra",
+    "compareBadge": "Traditional Monitoring vs {{brand}}",
     "compareTitle": "A smarter alternative to traditional monitoring centers",
-    "compareBody": "Sentra replaces expensive, human-dependent monitoring with an AI security operator that watches 24/7, reacts instantly, and scales across every site without adding more people.",
+    "compareBody": "{{brand}} replaces expensive, human-dependent monitoring with an AI security operator that watches 24/7, reacts instantly, and scales across every site without adding more people.",
     "colTraditional": "Traditional Monitoring",
-    "colSentra": "Sentra AI Operator",
+    "colSentra": "{{brand}} Operator",
     "rows": [
       [
         "Expensive monthly fees",
@@ -154,7 +155,7 @@
     "scheduleDemo": "Schedule a Demo",
     "categoryEyebrow": "NOT CCTV. NOT ANALYTICS.",
     "categoryTitle": "A Virtual Security Professional.",
-    "categoryBody": "Sentra AI is not another camera app, dashboard or analytics tool. It is a new category: an AI Security Operator that actively watches, verifies, alerts and responds ג€” just like a trained security professional.",
+    "categoryBody": "{{brand}} is not another camera app, dashboard or analytics tool. It is a new category: an AI Security Operator that actively watches, verifies, alerts and responds — just like a trained security professional.",
     "categories": [
       {
         "title": "Not CCTV",
@@ -165,7 +166,7 @@
         "desc": "Just data."
       },
       {
-        "title": "Sentra AI",
+        "title": "{{brand}}",
         "desc": "Real protection."
       }
     ]
@@ -175,11 +176,11 @@
     "title": "Questions Before You Start?",
     "items": [
       {
-        "q": "What cameras are compatible with Sentra AI?",
-        "a": "Sentra AI is designed to connect with existing camera systems and reduce the need for full infrastructure replacement."
+        "q": "What cameras are compatible with {{brand}}?",
+        "a": "{{brand}} is designed to connect with existing camera systems and reduce the need for full infrastructure replacement."
       },
       {
-        "q": "How does Sentra AI reduce false alarms?",
+        "q": "How does {{brand}} reduce false alarms?",
         "a": "The AI verifies events before escalation, helping filter unnecessary motion alerts and focusing on real threats."
       },
       {
@@ -187,7 +188,7 @@
         "a": "When a verified event is detected, alerts can be sent instantly through WhatsApp and automated call flows."
       },
       {
-        "q": "Can Sentra AI activate deterrence?",
+        "q": "Can {{brand}} activate deterrence?",
         "a": "Yes. Response procedures can include actions such as siren activation and automatic escalation."
       },
       {
@@ -206,7 +207,7 @@
     "privacyAgree": "I agree to the",
     "privacyLink": "Privacy Policy",
     "send": "SEND",
-    "thanks": "Thanks ג€” weג€™ll be in touch shortly.",
+    "thanks": "Thanks — we’ll be in touch shortly.",
     "sending": "Sending…",
     "error": "Something went wrong. Please try again shortly.",
     "invalidEmail": "Please enter a valid email.",
@@ -214,7 +215,7 @@
     "formLabel": "Contact Form"
   },
   "download": {
-    "title": "Download the Sentra AI App",
+    "title": "Download the {{brand}} App",
     "subtitle": "Connect | Control | Get real-time alerts",
     "googlePlay": "Get it on Google Play",
     "appStore": "Download on the App Store",
@@ -224,14 +225,21 @@
       "Cancel Anytime",
       "Easy Setup"
     ],
-    "phoneHomeAlt": "Sentra AI home screen",
-    "phoneCamerasAlt": "Sentra AI cameras screen"
+    "phoneHomeAlt": "{{brand}} home screen",
+    "phoneCamerasAlt": "{{brand}} cameras screen"
   },
   "footer": {
     "privacy": "Privacy Policy",
-    "terms": "Terms of Use",
+    "terms": "Terms of Use and Payment",
+    "cancel": "Cancel transaction",
     "accessibility": "Accessibility Statement",
-    "tagline": "Always Watching. Never Sleeping.ֲ© 2026 Sentra AI. All rights reserved."
+    "tagline": "Always Watching. Never Sleeping.",
+    "copyright": "© {{year}} {{company}} ({{brand}}) · All rights reserved",
+    "registered": "Company registered in Gibraltar, Company No. {{number}}",
+    "registeredOffice": "Registered office",
+    "officeAddress": "Office address",
+    "phone": "Phone",
+    "email": "Email"
   },
   "payments": {
     "eyebrow": "COMING NEXT",
@@ -243,116 +251,191 @@
     "eyebrow": "LEGAL",
     "back": "Back to home",
     "lastUpdated": "Last updated: November 3, 2026",
-    "companyPlaceholder": "iLandGuard Ltd, Suite 5, 39 Irish Town, Gibraltar GX11 1AA",
     "contactEmail": "{{supportEmail}}"
   },
   "terms": {
-    "title": "Terms of Use",
-    "intro": "These Terms of Use govern access to the Sentra AI marketing website, applications and related services for AI camera analytics, optional phone/messaging notifications, optional human monitoring and camera viewing, and future paid subscriptions.",
+    "title": "Terms of Use and Payment",
+    "lastUpdated": "Last updated: December 9, 2026",
+    "intro": "These Terms of Use and Payment govern access to the {{brand}} website ({{siteDomain}}), applications and related services for AI camera analytics, optional phone/messaging notifications, optional human monitoring and camera viewing, future paid subscriptions, and payments made through the site.",
     "sections": [
       {
-        "title": "1. Acceptance",
+        "id": "general",
+        "title": "1. General",
         "paragraphs": [
-          "By accessing or using Sentra AI, you agree to these Terms and our Privacy Policy. If you use the service on behalf of an organization, you represent that you have authority to bind that organization."
+          "The website {{siteDomain}} and the {{brand}} applications are operated by {{companyName}}, a company registered in Gibraltar (Company No. {{companyNumber}}), which operates {{brand}} (“the Company” or “we”)."
+        ],
+        "items": [
+          "Registered office (Gibraltar): {{registeredOffice}}",
+          "Office address in the Republic of Moldova: {{officeAddress}}",
+          "Affiliated company in the Republic of Moldova: {{affiliateName}}, IDNO {{affiliateIdno}}, legal address: {{affiliateAddress}}",
+          "Phone: {{phone}}",
+          "Email: {{email}}"
+        ],
+        "after": [
+          "If you have a signed service agreement or quote with the Company, it prevails over these Terms in any conflict, unless these Terms are more favorable to a consumer under a mandatory provision of law."
         ]
       },
       {
-        "title": "2. The service",
+        "title": "2. Acceptance",
         "paragraphs": [
-          "Sentra AI provides software and related services that analyze connected camera feeds, help detect and verify events, reduce unnecessary alerts, and optionally notify you by messaging apps and phone calls.",
+          "By accessing or using {{brand}}, you agree to these Terms and our Privacy Policy. If you use the service on behalf of an organization, you represent that you have authority to bind that organization."
+        ]
+      },
+      {
+        "title": "3. The service",
+        "paragraphs": [
+          "{{brand}} provides software and related services that analyze connected camera feeds, help detect and verify events, reduce unnecessary alerts, and optionally notify you by messaging apps and phone calls.",
           "Where enabled, a monitoring team may view authorized site cameras and events to assist verification and response. Features depend on your plan and configuration.",
-          "Sentra is a decision-support and alerting tool. It does not replace emergency services, police, or on-site physical security."
+          "{{brand}} is a decision-support and alerting tool. It does not replace emergency services, police, or on-site physical security."
         ]
       },
       {
-        "title": "3. Eligibility and accounts",
+        "title": "4. Eligibility and accounts",
         "paragraphs": [
           "You must be legally able to enter a contract and provide accurate registration information. You are responsible for safeguarding credentials and for all activity under your account."
         ]
       },
       {
-        "title": "4. Acceptable use",
+        "title": "5. Acceptable use",
         "paragraphs": [
           "You may only connect cameras and sites you are authorized to monitor. You must comply with privacy, labor, surveillance and recording laws in every jurisdiction where cameras operate, including notice and consent requirements for individuals who may be filmed.",
-          "You must not misuse the service to harass, unlawfully surveil, discriminate, violate othersג€™ rights, attempt unauthorized access, reverse engineer except as allowed by law, or interfere with service integrity."
+          "You must not misuse the service to harass, unlawfully surveil, discriminate, violate others’ rights, attempt unauthorized access, reverse engineer except as allowed by law, or interfere with service integrity."
         ]
       },
       {
-        "title": "5. Alerts and monitoring",
+        "title": "6. Alerts and monitoring",
         "paragraphs": [
           "Phone and messaging alerts are optional and depend on carrier/network availability. Delivery is not guaranteed. You are responsible for keeping contact lists current and for acting on alerts.",
           "Optional human monitoring does not guarantee detection or prevention of every incident. Response times and coverage vary by plan and operational conditions."
         ]
       },
       {
-        "title": "6. Subscriptions and payments",
+        "id": "payment",
+        "title": "7. Subscriptions and payments",
         "paragraphs": [
-          "Paid plans, trials and checkout will be offered under pricing shown at purchase. By subscribing you authorize recurring charges until cancellation according to the plan terms. Taxes may apply. Refunds, if any, follow the policy stated at purchase or required by law."
+          "Paid plans, trials and checkout will be offered under pricing shown at purchase. By subscribing you authorize recurring charges until cancellation according to the plan terms. Taxes may apply. Cancellation and refunds are described in section 8."
+        ],
+        "items": [
+          "The amount and currency shown before you proceed to payment are the amount and currency that will be charged.",
+          "Payments are processed on the secure payment page of the payment processor {{paymentProcessor}}. Your card details do not reach us and are not stored by us.",
+          "If your card is in a different currency, your bank or card issuer may charge a conversion or foreign transaction fee. These fees are beyond our control.",
+          "By paying, you confirm that you are authorized to use the card and that the details you provided are correct.",
+          "After a successful payment you will receive a confirmation email with the transaction details and a reference number. The invoice or receipt is issued separately, as required by law.",
+          "A declined or incomplete payment is not charged. Questions about a charge? Contact us first and we will check right away."
         ]
       },
       {
-        "title": "7. Intellectual property",
-        "paragraphs": [
-          "Sentra AI, Maya branding, software, documentation and site content are owned by Sentra or its licensors. You receive a limited, non-exclusive, non-transferable right to use the service during your subscription. You retain rights in your camera content, and grant Sentra a license to process it to provide and improve the service."
+        "id": "cancellation",
+        "title": "8. Cancellation and refunds",
+        "subsections": [
+          {
+            "title": "8.1 Private customers (consumers) in Israel",
+            "paragraphs": [
+              "Under the Consumer Protection Law, 5741-1981, and the Consumer Protection (Cancellation of Transaction) Regulations, 5771-2010:"
+            ],
+            "items": [
+              "You may cancel a transaction made on the website, by phone or by any other distance method within 14 days. The period starts on the day of the transaction or on the day you received the transaction confirmation with the disclosure details, whichever is later.",
+              "For a person with a disability, a senior citizen (aged 65 or over) and a new immigrant (within five years of immigration), the cancellation period is 4 months, provided the transaction included a conversation with the Company, including a conversation by electronic communication. For such a request we will ask for a document proving eligibility.",
+              "The refund is made within 14 days of receiving the cancellation notice, to the same payment method. A cancellation fee of {{cancellationFeePercent}}% of the transaction price or ₪{{cancellationFeeMaxIls}}, whichever is lower, is deducted from the refund. Where the law permits, payment for service actually provided until the cancellation is also deducted.",
+              "For an ongoing service, you may also cancel at any time by notice. The cancellation takes effect within 3 business days, and you are charged only until then."
+            ]
+          },
+          {
+            "title": "8.2 Private customers in the EU, the UK and Gibraltar",
+            "items": [
+              "You may cancel the service contract within 14 days of the day it was concluded, without giving a reason.",
+              "If you expressly asked us to start providing the service before the cancellation period ended, you pay only for the proportional part of the service provided until you notified us of the cancellation. If the service was fully provided at your express request, and you acknowledged that in this case you lose the right to cancel, you can no longer cancel.",
+              "The refund is made within 14 days of receiving your notice, to the same payment method and without a fee.",
+              "You may use this wording (optional): “I hereby give notice that I cancel my contract for the provision of the following service: ___, ordered on ___. Name: ___, Address: ___, Date: ___.”"
+            ]
+          },
+          {
+            "title": "8.3 Business customers (companies, sole traders and resellers)",
+            "paragraphs": [
+              "Cancellation and refunds follow the agreement or the approved quote. Unless they provide otherwise, payment for a service period that has not yet started is refunded in full, and payment for service already provided is not refunded."
+            ]
+          },
+          {
+            "title": "8.4 How to cancel",
+            "paragraphs": [
+              "You can cancel in any of these ways. Please state your name, phone number and the reference number from the payment confirmation, or the date and amount of the transaction."
+            ],
+            "items": [
+              "Through the cancellation form on the website ({{siteDomain}}/cancel-transaction).",
+              "By email: {{email}}",
+              "By phone: {{phone}}",
+              "By registered mail: {{officeAddress}}"
+            ],
+            "after": [
+              "We confirm receipt of every cancellation request."
+            ]
+          }
         ]
       },
       {
-        "title": "8. Disclaimers",
+        "title": "9. Intellectual property",
         "paragraphs": [
-          "THE SERVICE IS PROVIDED ג€AS ISג€ AND ג€AS AVAILABLEג€. TO THE MAXIMUM EXTENT PERMITTED BY LAW, WE DISCLAIM WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. WE DO NOT WARRANT UNINTERRUPTED OR ERROR-FREE OPERATION, OR THAT EVERY THREAT WILL BE DETECTED OR PREVENTED."
+          "{{brand}}, $t(meta.persona) branding, software, documentation and site content are owned by the Company or its licensors. You receive a limited, non-exclusive, non-transferable right to use the service during your subscription. You retain rights in your camera content, and grant the Company a license to process it to provide and improve the service."
         ]
       },
       {
-        "title": "9. Limitation of liability",
+        "title": "10. Disclaimers",
         "paragraphs": [
-          "TO THE MAXIMUM EXTENT PERMITTED BY LAW, SENTRA AND ITS AFFILIATES SHALL NOT BE LIABLE FOR INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR FOR LOSS OF PROFITS, DATA, GOODWILL OR BUSINESS INTERRUPTION. OUR AGGREGATE LIABILITY ARISING FROM THE SERVICE SHALL NOT EXCEED THE AMOUNTS YOU PAID TO SENTRA FOR THE SERVICE IN THE TWELVE (12) MONTHS BEFORE THE CLAIM."
+          "THE SERVICE IS PROVIDED “AS IS” AND “AS AVAILABLE”. TO THE MAXIMUM EXTENT PERMITTED BY LAW, WE DISCLAIM WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. WE DO NOT WARRANT UNINTERRUPTED OR ERROR-FREE OPERATION, OR THAT EVERY THREAT WILL BE DETECTED OR PREVENTED."
         ]
       },
       {
-        "title": "10. Indemnity",
+        "title": "11. Limitation of liability",
         "paragraphs": [
-          "You will defend and indemnify Sentra against claims arising from your camera deployment, unlawful recording, misuse of alerts/monitoring, or violation of these Terms or third-party rights."
+          "TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE COMPANY AND ITS AFFILIATES SHALL NOT BE LIABLE FOR INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR FOR LOSS OF PROFITS, DATA, GOODWILL OR BUSINESS INTERRUPTION. OUR AGGREGATE LIABILITY ARISING FROM THE SERVICE SHALL NOT EXCEED THE AMOUNTS YOU PAID TO THE COMPANY FOR THE SERVICE IN THE TWELVE (12) MONTHS BEFORE THE CLAIM."
         ]
       },
       {
-        "title": "11. Suspension and termination",
+        "title": "12. Indemnity",
+        "paragraphs": [
+          "You will defend and indemnify the Company against claims arising from your camera deployment, unlawful recording, misuse of alerts/monitoring, or violation of these Terms or third-party rights."
+        ]
+      },
+      {
+        "title": "13. Suspension and termination",
         "paragraphs": [
           "We may suspend or terminate access for breach, risk to security, non-payment, or legal requirements. You may stop using the service and cancel according to plan terms. Sections that by nature should survive will survive termination."
         ]
       },
       {
-        "title": "12. Governing law",
+        "title": "14. Governing law",
         "paragraphs": [
           "These Terms are governed by the laws applicable to {{company}}, without regard to conflict-of-law rules, unless mandatory consumer protections in your country require otherwise. Courts in that jurisdiction shall have exclusive venue, subject to mandatory local rights."
         ]
       },
       {
-        "title": "13. Changes",
+        "title": "15. Changes",
         "paragraphs": [
-          "We may update these Terms. Continued use after posting changes constitutes acceptance where allowed. If you disagree, stop using the service."
+          "We may update these Terms. Continued use after posting changes constitutes acceptance where allowed. If you disagree, stop using the service.",
+          "A change to these Terms does not apply to a transaction already made."
         ]
       },
       {
-        "title": "14. Contact",
+        "title": "16. Contact",
         "paragraphs": [
-          "Questions about these Terms: {{email}}."
+          "Questions about these Terms, a payment or a cancellation: {{email}} or {{phone}}."
         ]
       },
       {
-        "title": "15. SMS Terms",
+        "title": "17. SMS Terms",
         "paragraphs": [
-          "1. Program: iLandGuard Ltd, the operator of Sentra AI, sends one-time verification codes by SMS to the mobile number you enter when you sign up for or sign in to the Sentra AI app.",
+          "1. Program: {{companyName}}, the operator of {{brand}}, sends one-time verification codes by SMS to the mobile number you enter when you sign up for or sign in to the {{brand}} app.",
           "2. Message frequency: one message per request.",
           "3. Message and data rates may apply. Contact your wireless provider about your plan.",
-          "4. To stop receiving messages, reply STOP. For help, reply HELP or email support@sentraai.ai. If you opt out, contact support to switch your account to email sign-in.",
+          "4. To stop receiving messages, reply STOP. For help, reply HELP or email {{email}}. If you opt out, contact support to switch your account to email sign-in.",
           "5. Carriers are not liable for delayed or undelivered messages.",
-          "6. Privacy: see our Privacy Policy at https://www.sentraai.ai/privacy-policy"
+          "6. Privacy: see our Privacy Policy at https://www.{{siteDomain}}/privacy-policy"
         ]
       },
       {
-        "title": "16. Use of the website",
+        "title": "18. Use of the website",
         "paragraphs": [
-          "This site provides information about Sentra AI products and services, demo requests, downloads and (when available) subscription purchase. Content is for general information and may change without notice.",
+          "This site provides information about {{brand}} products and services, demo requests, downloads and (when available) subscription purchase. Content is for general information and may change without notice.",
           "Use the site lawfully and respectfully. Do not submit false information, spam, malware, or abusive content through forms or other channels.",
           "Do not attempt to probe, scan, overload or disrupt the site, or bypass access controls.",
           "All trademarks, logos, text, graphics, videos and software on the site are protected. You may not copy, scrape, republish or commercially exploit site materials without prior written permission, except for fair personal viewing or sharing of public marketing pages with attribution.",
@@ -363,8 +446,25 @@
       }
     ]
   },
+  "cancel": {
+    "title": "Cancel a transaction",
+    "lede": "Want to cancel a transaction or a service? Fill in the form and we will confirm that we received your request.",
+    "otherWays": "You can also cancel by email at <mail>{{email}}</mail>, by phone at <tel>{{phone}}</tel>, or by letter to our office: <ltr>{{officeAddress}}</ltr>.",
+    "termsNote": "Who can cancel, until when and how the refund is calculated: see the <terms>Terms of Use and Payment</terms>, section “Cancellation and refunds”.",
+    "formTitle": "Cancellation request",
+    "name": "Full name",
+    "email": "Email",
+    "phone": "Phone number",
+    "details": "Which transaction to cancel? (reference number from the payment confirmation, date and amount)",
+    "privacyNote": "The details are used only to handle the cancellation request, as described in the <privacy>Privacy Policy</privacy>.",
+    "send": "Send cancellation request",
+    "sent": "Your cancellation request was received. We will confirm receipt shortly.",
+    "error": "Something went wrong. Please try again, or contact us by email or phone.",
+    "nameRequired": "Please enter your full name.",
+    "detailsRequired": "Please tell us which transaction to cancel."
+  },
   "accessibility": {
     "title": "Accessibility Statement",
-    "body": "Sentra AI aims to make this marketing site usable for as many people as possible. We strive for semantic HTML, keyboard-friendly navigation, readable contrast and responsive layouts. If you encounter an accessibility barrier, contact {{email}} and we will work to address it."
+    "body": "{{brand}} aims to make this marketing site usable for as many people as possible. We strive for semantic HTML, keyboard-friendly navigation, readable contrast and responsive layouts. If you encounter an accessibility barrier, contact {{email}} and we will work to address it."
   }
 }

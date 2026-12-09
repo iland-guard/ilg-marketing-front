@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex, nofollow">
-  <title>Return to Sentra AI</title>
+  <title>Return to %BRAND_NAME%</title>
   <style>
     body { margin: 0; background: #050a14; color: #fff; font: 1.1rem/1.6 system-ui, sans-serif; }
     main { max-width: 32rem; margin: 12vh auto; padding: 1.5rem; }
@@ -17,10 +17,10 @@
 </head>
 <body>
   <main>
-    <h1>Return to Sentra AI</h1>
+    <h1>Return to %BRAND_NAME%</h1>
     <p>Open the app to view your WhatsApp verification status.</p>
-    <p><a href="sentraai://whatsapp/verified">Open Sentra AI</a></p>
-    <p class="hint">If the app does not open, install or update Sentra AI, then try again.</p>
+    <p><a href="sentraai://whatsapp/verified">Open %BRAND_NAME%</a></p>
+    <p class="hint">If the app does not open, install or update %BRAND_NAME%, then try again.</p>
   </main>
 </body>
 </html>

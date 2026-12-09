@@ -10,17 +10,7 @@ import { submitMarketingLead } from '../api/leads'
 import { Reveal } from './motion'
 import { useLangPath } from '../hooks/useLangPath'
 import { isValidEmail, phoneToWhatsAppDigits } from '../utils/validation'
-
-const LANG_DEFAULT_COUNTRY: Record<string, string> = {
-  he: 'il',
-  ar: 'ae',
-  en: 'us',
-  fr: 'fr',
-  es: 'es',
-  de: 'de',
-  pt: 'pt',
-  ru: 'ru',
-}
+import { LANG_DEFAULT_COUNTRY } from '../constants/phone'
 
 type FieldErrors = {
   email?: string
@@ -87,10 +77,10 @@ export function FaqAndContact() {
 
   return (
     <>
-      <section id="FAQ" className="bg-[#050a14] py-16 md:py-24">
+      <section id="FAQ" className="bg-sentra-bg py-16 md:py-24">
         <div className="mx-auto max-w-[860px] px-4 sm:px-5">
           <Reveal className="mb-10 text-center">
-            <p className="mb-3 text-xs font-bold tracking-[0.2em] text-[#8fb3ff]">
+            <p className="mb-3 text-xs font-bold tracking-[0.2em] text-sentra-blue-soft">
               {t('faq.eyebrow')}
             </p>
             <h2 className="text-3xl font-extrabold tracking-[-0.03em] md:text-5xl">
@@ -115,7 +105,7 @@ export function FaqAndContact() {
                           {item.q}
                         </span>
                         <ChevronDown
-                          className={`size-5 shrink-0 text-[#139bff] transition duration-300 ${
+                          className={`size-5 shrink-0 text-sentra-blue transition duration-300 ${
                             isOpen ? 'rotate-180' : ''
                           }`}
                         />
@@ -129,7 +119,7 @@ export function FaqAndContact() {
                             transition={{ duration: 0.28 }}
                             className="overflow-hidden"
                           >
-                            <div className="border-t border-white/10 px-5 py-4 text-[#afc0d4]">
+                            <div className="border-t border-white/10 px-5 py-4 text-sentra-muted">
                               {item.a}
                             </div>
                           </motion.div>
@@ -169,7 +159,7 @@ export function FaqAndContact() {
                   name="name"
                   autoComplete="name"
                   placeholder={t('contact.name')}
-                  className="w-full rounded-xl border border-white/10 bg-[#050a14] px-4 py-3.5 text-base text-white outline-none placeholder:text-[#afc0d4]/70 focus:border-[#139bff] sm:py-3 sm:text-sm"
+                  className="w-full rounded-xl border border-white/10 bg-sentra-bg px-4 py-3.5 text-base text-white outline-none placeholder:text-sentra-muted/70 focus:border-sentra-blue sm:py-3 sm:text-sm"
                 />
                 <div>
                   <input
@@ -182,7 +172,7 @@ export function FaqAndContact() {
                     onChange={() =>
                       setErrors((prev) => ({ ...prev, email: undefined }))
                     }
-                    className={`w-full rounded-xl border bg-[#050a14] px-4 py-3.5 text-base text-white outline-none placeholder:text-[#afc0d4]/70 focus:border-[#139bff] sm:py-3 sm:text-sm ${
+                    className={`w-full rounded-xl border bg-sentra-bg px-4 py-3.5 text-base text-white outline-none placeholder:text-sentra-muted/70 focus:border-sentra-blue sm:py-3 sm:text-sm ${
                       errors.email ? 'border-red-400/70' : 'border-white/10'
                     }`}
                   />
@@ -218,20 +208,20 @@ export function FaqAndContact() {
                 name="message"
                 rows={4}
                 placeholder={t('contact.message')}
-                className="w-full rounded-xl border border-white/10 bg-[#050a14] px-4 py-3 text-base text-white outline-none placeholder:text-[#afc0d4]/70 focus:border-[#139bff] sm:text-sm"
+                className="w-full rounded-xl border border-white/10 bg-sentra-bg px-4 py-3 text-base text-white outline-none placeholder:text-sentra-muted/70 focus:border-sentra-blue sm:text-sm"
               />
-              <label className="flex items-start gap-2 text-sm text-[#afc0d4]">
+              <label className="flex items-start gap-2 text-sm text-sentra-muted">
                 <input
                   required
                   type="checkbox"
                   name="privacy"
-                  className="mt-1 accent-[#139bff]"
+                  className="mt-1 accent-sentra-blue"
                 />
                 <span>
                   {t('contact.privacyAgree')}{' '}
                   <Link
                     to={privacyPath}
-                    className="text-[#139bff] underline underline-offset-2"
+                    className="text-sentra-blue underline underline-offset-2"
                   >
                     {t('contact.privacyLink')}
                   </Link>

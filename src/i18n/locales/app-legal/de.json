@@ -4,11 +4,11 @@
     "translationNotice": "Diese Seite ist eine Übersetzung, die zur Vereinfachung bereitgestellt wird. Im Falle von Abweichungen ist die <enLink>englische Fassung</enLink> maßgeblich."
   },
   "appPrivacy": {
-    "badge": "Sentra AI",
+    "badge": "{{brand}}",
     "title": "Datenschutzerklärung",
-    "lede": "Diese Erklärung beschreibt, wie Informationen erhoben, verwendet, weitergegeben und geschützt werden, wenn Kunden die App von Sentra AI zur Verwaltung von Kameraalarmen und Sicherheitssystemen nutzen und wenn Besucher unsere Website nutzen.",
+    "lede": "Diese Erklärung beschreibt, wie Informationen erhoben, verwendet, weitergegeben und geschützt werden, wenn Kunden die App von {{brand}} zur Verwaltung von Kameraalarmen und Sicherheitssystemen nutzen und wenn Besucher unsere Website nutzen.",
     "lastUpdated": "Zuletzt aktualisiert: 3. November 2026",
-    "notice": "Diese Datenschutzerklärung beschreibt, wie Sentra AI mit Informationen umgeht, wenn Sie die App und unsere Website nutzen. Anleitungen zur Kontolöschung finden Sie auf der Seite <deleteLink>Antrag auf Kontolöschung</deleteLink>.",
+    "notice": "Diese Datenschutzerklärung beschreibt, wie {{brand}} mit Informationen umgeht, wenn Sie die App und unsere Website nutzen. Anleitungen zur Kontolöschung finden Sie auf der Seite <deleteLink>Antrag auf Kontolöschung</deleteLink>.",
     "categoriesLabel": "Übersicht der Datenkategorien",
     "categories": [
       "Konto",
@@ -33,10 +33,10 @@
         "title": "Einleitung",
         "blocks": [
           {
-            "p": "Sentra AI stellt eine kundenseitige mobile Anwendung zur Verwaltung verbundener NVR- und Kameraalarmsysteme bereit. Mit der App können Kunden sich mit einer E-Mail-Adresse oder einer Mobiltelefonnummer anmelden, verbundene NVR-Kameras anzeigen, verknüpfte Kameras verwalten, das Alarmverhalten von Kameras konfigurieren, Stummschaltungszeitpläne festlegen, Erkennungsklassen und Maskenbereiche auswählen, Alarminformationen einsehen, eine WhatsApp-Nummer für Alarmbenachrichtigungen verifizieren und in der App Hilfe von einem KI-Supportassistenten erhalten."
+            "p": "{{brand}} stellt eine kundenseitige mobile Anwendung zur Verwaltung verbundener NVR- und Kameraalarmsysteme bereit. Mit der App können Kunden sich mit einer E-Mail-Adresse oder einer Mobiltelefonnummer anmelden, verbundene NVR-Kameras anzeigen, verknüpfte Kameras verwalten, das Alarmverhalten von Kameras konfigurieren, Stummschaltungszeitpläne festlegen, Erkennungsklassen und Maskenbereiche auswählen, Alarminformationen einsehen, eine WhatsApp-Nummer für Alarmbenachrichtigungen verifizieren und in der App Hilfe von einem KI-Supportassistenten erhalten."
           },
           {
-            "p": "Diese Datenschutzerklärung gilt für die mobile App von Sentra AI, unsere Website und die kundenseitigen Dienste, die diese unterstützen. Sie gilt nicht für separate Administrations-, Betreiber- oder interne Tools, außer soweit diese Systeme zur Bereitstellung oder Unterstützung des Dienstes der mobilen App verwendet werden."
+            "p": "Diese Datenschutzerklärung gilt für die mobile App von {{brand}}, unsere Website und die kundenseitigen Dienste, die diese unterstützen. Sie gilt nicht für separate Administrations-, Betreiber- oder interne Tools, außer soweit diese Systeme zur Bereitstellung oder Unterstützung des Dienstes der mobilen App verwendet werden."
           }
         ]
       },
@@ -45,7 +45,7 @@
         "title": "Verantwortlicher",
         "blocks": [
           {
-            "p": "<ltr>iLandGuard Ltd</ltr><br/><ltr>Suite 5, 39 Irish Town, Gibraltar GX11 1AA</ltr><br/>E-Mail: <mail>{{supportEmail}}</mail><br/>Telefon: <tel>{{supportPhone}}</tel>"
+            "p": "<ltr>{{companyName}}</ltr><br/><ltr>{{registeredOffice}}</ltr><br/>E-Mail: <mail>{{supportEmail}}</mail><br/>Telefon: <tel>{{supportPhone}}</tel>"
           }
         ]
       },
@@ -90,7 +90,7 @@
         "title": "Bildverarbeitung bei der NVR-Einrichtung",
         "blocks": [
           {
-            "p": "Wenn Sie sich dafür entscheiden, einen NVR anhand eines Bildes hinzuzufügen, fragt die App nach der Berechtigung, Ihre Gerätekamera oder Fotomediathek zu verwenden. Das von Ihnen ausgewählte Bild wird an die Server von Sentra AI gesendet und ausschließlich zu dem Zweck an die Google Gemini API weitergeleitet, die darin enthaltenen Verbindungsdaten zu ermitteln."
+            "p": "Wenn Sie sich dafür entscheiden, einen NVR anhand eines Bildes hinzuzufügen, fragt die App nach der Berechtigung, Ihre Gerätekamera oder Fotomediathek zu verwenden. Das von Ihnen ausgewählte Bild wird an die Server von {{brand}} gesendet und ausschließlich zu dem Zweck an die Google Gemini API weitergeleitet, die darin enthaltenen Verbindungsdaten zu ermitteln."
           },
           {
             "ul": [
@@ -110,7 +110,7 @@
         "title": "KI-Support-Chat",
         "blocks": [
           {
-            "p": "Die App enthält einen optionalen Support-Chat mit einem KI-Assistenten (Alex). Wenn Sie ihn nutzen, werden Ihre Nachrichten an die Server von Sentra AI gesendet und an die Google Gemini API weitergeleitet, um Antworten zu generieren."
+            "p": "Die App enthält einen optionalen Support-Chat mit einem KI-Assistenten (Alex). Wenn Sie ihn nutzen, werden Ihre Nachrichten an die Server von {{brand}} gesendet und an die Google Gemini API weitergeleitet, um Antworten zu generieren."
           },
           {
             "ul": [
@@ -127,7 +127,7 @@
         "title": "Zusammenfassung zur Datensicherheit",
         "blocks": [
           {
-            "p": "Die folgenden Kategorien fassen die Arten von Informationen zusammen, die der Dienst je nach Ihrer Nutzung von Sentra AI erheben oder verarbeiten kann. Diese Zusammenfassung stimmt die Angaben zur Datensicherheit in den App-Stores mit dieser Erklärung ab."
+            "p": "Die folgenden Kategorien fassen die Arten von Informationen zusammen, die der Dienst je nach Ihrer Nutzung von {{brand}} erheben oder verarbeiten kann. Diese Zusammenfassung stimmt die Angaben zur Datensicherheit in den App-Stores mit dieser Erklärung ab."
           },
           {
             "ul": [
@@ -186,12 +186,12 @@
           {
             "ul": [
               "<b>Amazon Web Services (Cognito und SNS):</b> werden für die Anmeldung, das Zurücksetzen von Passwörtern, die SMS-Verifizierung und die Sitzungsverwaltung verwendet. Wenn Sie Ihr Passwort zurücksetzen, werden Ihre E-Mail-Adresse, der Bestätigungscode und das neue Passwort direkt von der App an AWS gesendet. Wenn Sie sich mit einer Telefonnummer anmelden, werden Ihre Telefonnummer und der Bestätigungscode an AWS gesendet, und der Code wird Ihnen über Amazon SNS per SMS auf Ihr Telefon zugestellt. Verarbeitung in der AWS-Region il-central-1 (Israel).",
-              "<b>Backend-API von Sentra AI</b> (<backend>backend.x-sentral.com</backend>): verarbeitet Kundenprofil-, Kamera-, NVR-, Benachrichtigungs-, Zeitplan-, Erkennungs-, Masken-, Ereignis-, WhatsApp-Verknüpfungs-, Support-Chat- und zugehörige Betriebsdaten, wie in dieser Erklärung beschrieben.",
+              "<b>Backend-API von {{brand}}</b> (<backend>{{backendHost}}</backend>): verarbeitet Kundenprofil-, Kamera-, NVR-, Benachrichtigungs-, Zeitplan-, Erkennungs-, Masken-, Ereignis-, WhatsApp-Verknüpfungs-, Support-Chat- und zugehörige Betriebsdaten, wie in dieser Erklärung beschrieben.",
               "<b>WhatsApp (über Green-API):</b> ein Opt-in-Kanal für die Zustellung kritischer Alarme. Alarme, Bilder und Videoclips werden über Green-API, unseren Anbieter für WhatsApp-Nachrichten, an die WhatsApp-Gruppe Ihres Kontos zugestellt.",
               "<b>Twilio (USA):</b> Wenn Sie Notfallkontakte hinzufügen, können kritische Alarme über Twilio automatisierte Sprachanrufe an diese auslösen. Twilio wird außerdem verwendet, um SMS-Bestätigungscodes zu senden, wenn Sie in unserer Web-App eine Telefonnummer verifizieren.",
               "<b>Meta (WhatsApp Business Platform):</b> wird für unsere WhatsApp-Supportleitung und zur Bearbeitung von Kontaktanfragen verwendet, die über unsere Website übermittelt werden.",
               "<b>Amazon Location Service (EU, Frankfurt):</b> Adressabfragen, die unser Team bei der Einrichtung eines Standorts durchführt.",
-              "<b>Cloud-Speicher- und Mediendienste:</b> Kamera-Snapshots, Vorschau-URLs, temporäre Medien-URLs und Ereignismediendateien können in der von der Plattform von Sentra AI genutzten Cloud-Infrastruktur gespeichert oder von dort bereitgestellt werden.",
+              "<b>Cloud-Speicher- und Mediendienste:</b> Kamera-Snapshots, Vorschau-URLs, temporäre Medien-URLs und Ereignismediendateien können in der von der Plattform von {{brand}} genutzten Cloud-Infrastruktur gespeichert oder von dort bereitgestellt werden.",
               "<b>NVR- und Kameraintegrationsdienste:</b> Kamera- und NVR-Verbindungsdaten werden von Backend-Diensten verarbeitet, die sich mit Ihrem NVR-Gerät verbinden, um Gerätestatus, Kanallisten, Snapshots und Alarmdaten abzurufen.",
               "<b>Google Gemini API:</b> Wenn Sie einen NVR anhand eines Bildes hinzufügen, wird dieses Bild an die Google Gemini API gesendet, um die darin enthaltenen Verbindungsdaten zu ermitteln. Wenn Sie den KI-Supportassistenten in der App nutzen, werden Ihre Nachrichten und zugehörige Kontoinformationen an die Google Gemini API gesendet, um Antworten zu generieren (siehe <supportChat>KI-Support-Chat</supportChat>). Gemäß den Bedingungen von Google für kostenpflichtige Dienste werden diese Daten nicht zum Training der Modelle von Google verwendet. Siehe die <google>Datenschutzerklärung von Google</google>.",
               "<b>Amazon Web Services (S3):</b> Bilder, die Sie bei der NVR-Einrichtung bereitstellen, werden zusammen mit anderen Plattformmedien in unserem AWS-S3-Speicher gespeichert.",
@@ -208,7 +208,7 @@
         "title": "SMS und mobile Informationen",
         "blocks": [
           {
-            "p": "Wir verwenden die Mobiltelefonnummer, die Sie in der Sentra AI App eingeben, um Ihr Konto zu identifizieren und Ihnen bei der Registrierung oder Anmeldung Einmal-Bestätigungscodes per SMS zu senden. Wir versenden keine Marketing- oder Werbe-SMS."
+            "p": "Wir verwenden die Mobiltelefonnummer, die Sie in der {{brand}} App eingeben, um Ihr Konto zu identifizieren und Ihnen bei der Registrierung oder Anmeldung Einmal-Bestätigungscodes per SMS zu senden. Wir versenden keine Marketing- oder Werbe-SMS."
           },
           {
             "p": "Mobile Informationen werden nicht zu Marketing- oder Werbezwecken an Dritte oder verbundene Unternehmen weitergegeben. Alle oben genannten Kategorien schließen Opt-in-Daten und Einwilligungen des Absenders von Textnachrichten aus; diese Informationen werden an keine Dritten weitergegeben."
@@ -220,7 +220,7 @@
         "title": "Unsere Website",
         "blocks": [
           {
-            "p": "Wenn Sie das Kontaktformular auf sentraai.ai absenden, erheben wir Ihren Namen, Ihre E-Mail-Adresse, Ihre Telefonnummer, Ihre Nachricht und Ihre Sprache. Wir speichern die Anfrage, benachrichtigen unser Team per WhatsApp und können Ihnen zur Nachverfolgung eine WhatsApp-Nachricht senden. Kontaktanfragen werden aufbewahrt, bis Sie uns bitten, sie zu löschen."
+            "p": "Wenn Sie das Kontaktformular auf {{siteDomain}} absenden, erheben wir Ihren Namen, Ihre E-Mail-Adresse, Ihre Telefonnummer, Ihre Nachricht und Ihre Sprache. Wir speichern die Anfrage, benachrichtigen unser Team per WhatsApp und können Ihnen zur Nachverfolgung eine WhatsApp-Nachricht senden. Kontaktanfragen werden aufbewahrt, bis Sie uns bitten, sie zu löschen."
           }
         ]
       },
@@ -311,7 +311,7 @@
           },
           {
             "ul": [
-              "Öffnen Sie in der mobilen App von Sentra AI im angemeldeten Zustand <b>Einstellungen → Konto löschen</b> — dadurch wird über Ihr authentifiziertes Profil ein weitergeleiteter Löschantrag übermittelt.",
+              "Öffnen Sie in der mobilen App von {{brand}} im angemeldeten Zustand <b>Einstellungen → Konto löschen</b> — dadurch wird über Ihr authentifiziertes Profil ein weitergeleiteter Löschantrag übermittelt.",
               "Nutzen Sie die öffentliche Seite <deleteLink>Antrag auf Kontolöschung</deleteLink> oder den Weg per E-Mail.",
               "Senden Sie eine E-Mail an <mail>{{supportEmail}}</mail> und geben Sie dabei die E-Mail-Adresse oder Telefonnummer an, mit der Sie sich anmelden."
             ]
@@ -348,9 +348,9 @@
     ]
   },
   "deleteAccount": {
-    "badge": "App-Name: Sentra AI",
+    "badge": "App-Name: {{brand}}",
     "title": "Antrag auf Kontolöschung",
-    "lede": "Sie können die Löschung Ihres Kontos bei Sentra AI und der zugehörigen personenbezogenen Daten beantragen, indem Sie die folgenden Schritte ausführen.",
+    "lede": "Sie können die Löschung Ihres Kontos bei {{brand}} und der zugehörigen personenbezogenen Daten beantragen, indem Sie die folgenden Schritte ausführen.",
     "lastUpdated": "Zuletzt aktualisiert: 11. Oktober 2026",
     "noticeProcessing": "<b>Bearbeitungszeit.</b> Löschanträge werden vor der Bearbeitung von unserem Supportteam geprüft und verifiziert. <b>Bearbeitungsfrist:</b> Wir sind bestrebt, verifizierte Löschanträge innerhalb von 30 Tagen zu bearbeiten, sofern nicht ein längerer Zeitraum durch Gesetz, Sicherheitspflichten, vertragliche Anforderungen, Abrechnungsunterlagen, die Beilegung von Streitigkeiten oder betriebliche Notwendigkeit erforderlich oder zulässig ist.",
     "noticeVerification": "<b>Identitätsprüfung.</b> Der Support kann Ihre Identität vor der Bearbeitung eines Löschantrags überprüfen, um Ihr Konto zu schützen.",
@@ -365,7 +365,7 @@
           },
           {
             "ul": [
-              "<b>In der Sentra AI App:</b> Öffnen Sie im angemeldeten Zustand <b>Einstellungen → Konto löschen</b>. Dadurch wird über Ihr authentifiziertes Profil ein weitergeleiteter Löschantrag übermittelt.",
+              "<b>In der {{brand}} App:</b> Öffnen Sie im angemeldeten Zustand <b>Einstellungen → Konto löschen</b>. Dadurch wird über Ihr authentifiziertes Profil ein weitergeleiteter Löschantrag übermittelt.",
               "<b>Per E-Mail:</b> Folgen Sie den nachstehenden Schritten, um eine E-Mail an den Support zu senden (oder verwenden Sie die Schaltfläche mit vorausgefüllter Betreffzeile)."
             ]
           }
@@ -379,7 +379,7 @@
             "ol": [
               "Senden Sie eine E-Mail an <mail>{{supportEmail}}</mail>.",
               "Verwenden Sie die Betreffzeile: <b>{{subject}}</b> (kopieren Sie sie exakt, damit Ihr Antrag korrekt weitergeleitet wird).",
-              "Geben Sie im Text der E-Mail die <b>E-Mail-Adresse oder Telefonnummer, mit der Sie sich bei Sentra AI anmelden</b>, an.",
+              "Geben Sie im Text der E-Mail die <b>E-Mail-Adresse oder Telefonnummer, mit der Sie sich bei {{brand}} anmelden</b>, an.",
               "Geben Sie, sofern verfügbar, relevante <b>Organisations- oder Kontoangaben</b> an, die uns helfen, Ihr Konto zu finden (zum Beispiel den Namen der Organisation oder Angaben aus Ihrem Servicevertrag)."
             ]
           },
@@ -393,7 +393,7 @@
         "title": "Über diese Seite",
         "blocks": [
           {
-            "p": "Diese Seite ist ein eigenständiges öffentliches Dokument. Aufgrund technischer Einschränkungen nicht authentifizierter Webanfragen kann Ihr Browser nicht denselben authentifizierten Löschablauf ausführen, der in der Sentra AI App verwendet wird. Wenn Sie sich auf Ihrem Telefon anmelden können, verwenden Sie vorzugsweise <b>Einstellungen → Konto löschen</b> als direktesten Weg. Andernfalls wenden Sie sich per E-Mail oder Telefon an den Support, damit Ihr Antrag zuverlässig eingeht."
+            "p": "Diese Seite ist ein eigenständiges öffentliches Dokument. Aufgrund technischer Einschränkungen nicht authentifizierter Webanfragen kann Ihr Browser nicht denselben authentifizierten Löschablauf ausführen, der in der {{brand}} App verwendet wird. Wenn Sie sich auf Ihrem Telefon anmelden können, verwenden Sie vorzugsweise <b>Einstellungen → Konto löschen</b> als direktesten Weg. Andernfalls wenden Sie sich per E-Mail oder Telefon an den Support, damit Ihr Antrag zuverlässig eingeht."
           }
         ]
       },
@@ -454,7 +454,7 @@
   },
   "support": {
     "title": "Support",
-    "lede": "Benötigen Sie Hilfe mit der Sentra AI App oder möchten Sie uns Feedback geben? Kontaktieren Sie uns über die folgenden Angaben.",
+    "lede": "Benötigen Sie Hilfe mit der {{brand}} App oder möchten Sie uns Feedback geben? Kontaktieren Sie uns über die folgenden Angaben.",
     "contactTitle": "Kontaktdaten",
     "email": "E-Mail",
     "phone": "Telefon",
