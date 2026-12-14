@@ -26,3 +26,6 @@ export const CANCELLATION_FEE_MAX_ILS = 100
 
 /** Second descriptor line (the "city field"): the support phone, as Nuvei recommends; up to 13 digits. */
 export const BILLING_DESCRIPTOR_CITY = SUPPORT_PHONE.replace(/\D/g, '')
+
+/** Where a customer signs in and pays. */
+export const BILLING_PORTAL_URL = 'https://app.x-sentral.com/billing'

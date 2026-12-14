@@ -3,7 +3,20 @@
     "brand": "{{brand}}",
     "persona": "{{persona}}"
   },
+  "pricing": {
+    "title": "Choisissez une formule",
+    "subtitle": "Avec les caméras que vous avez déjà",
+    "upTo": "Jusqu’à {{cameras}} caméras",
+    "perMonth": "par mois",
+    "perYear": "par an",
+    "included": "Chaque formule inclut les alertes sur WhatsApp et dans l’application",
+    "continue": "Continuer vers le paiement",
+    "account": "Le paiement se fait avec votre compte de l’application. Pas encore de compte ? Créez-en un d’abord dans l’application.",
+    "loading": "Chargement des formules…",
+    "empty": "Les formules seront bientôt publiées ici."
+  },
   "nav": {
+    "pricing": "Tarifs",
     "who": "QUI NOUS SOMMES",
     "problem": "LE PROBLÈME",
     "solution": "LA SOLUTION",

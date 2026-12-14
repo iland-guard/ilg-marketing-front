@@ -3,7 +3,20 @@
     "brand": "{{brand}}",
     "persona": "{{persona}}"
   },
+  "pricing": {
+    "title": "Choose a package",
+    "subtitle": "For the cameras you already have",
+    "upTo": "Up to {{cameras}} cameras",
+    "perMonth": "per month",
+    "perYear": "per year",
+    "included": "Every package includes alerts on WhatsApp and in the app",
+    "continue": "Continue to payment",
+    "account": "You pay with your app account. No account yet? Open one in the app first.",
+    "loading": "Loading packages…",
+    "empty": "Packages will be published here soon."
+  },
   "nav": {
+    "pricing": "Pricing",
     "who": "WHO WE ARE",
     "problem": "PROBLEM",
     "solution": "SOLUTION",
