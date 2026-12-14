@@ -200,7 +200,7 @@ export function CardPayment({
         className="sentra-btn-primary h-12 w-full disabled:opacity-50"
       >
         <Lock className="size-4" />
-        {paying ? t('pay.paying') : t('pay.pay', { price })}
+        {paying && !error ? t('pay.paying') : t('pay.pay', { price })}
       </button>
       <p className="text-center text-xs text-sentra-muted">{t('pay.secure')}</p>
     </form>
