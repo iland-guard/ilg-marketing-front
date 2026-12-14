@@ -516,9 +516,12 @@
     "wrongPassword": "Wrong email or password.",
     "tooMany": "Too many attempts. Wait a few minutes.",
     "choose": "Choose",
-    "signedIn": "Signed in.",
     "signOut": "Sign out",
     "close": "Close",
-    "preparing": "Opening a secure payment…"
+    "preparing": "Opening a secure payment…",
+    "profile": "My profile",
+    "myPackage": "My plan",
+    "noPackage": "No plan yet",
+    "seePackages": "Choose a plan"
   }
 }

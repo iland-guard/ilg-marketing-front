@@ -1,7 +1,11 @@
 import { BACKEND_URL } from '../constants/backend'
 import type { PublicPackage } from './packages'
 
-export type Account = { name: string; phone: string | null }
+export type Profile = {
+  displayName?: string
+  email?: string
+  phone?: string
+}
 
 export type BillingStatus = {
   suspendedByStaff: boolean
@@ -107,6 +111,9 @@ export async function exchangeHandoff(code: string): Promise<string> {
   )
   return `BillingSession ${res.sessionToken}`
 }
+
+export const fetchProfile = (auth: string) =>
+  request<Profile>('/customers/me', { auth })
 
 export const fetchBillingStatus = (auth: string) =>
   request<BillingStatus>('/billing/me', { auth })

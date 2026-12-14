@@ -12,7 +12,7 @@ export function Sheet({
   children,
 }: {
   title: string
-  subtitle: string
+  subtitle?: string
   closeLabel: string
   onClose: () => void
   children: ReactNode
@@ -38,7 +38,7 @@ export function Sheet({
         <div className="mb-5 flex items-start justify-between gap-3">
           <div>
             <p className="text-lg font-bold">{title}</p>
-            <p className="text-sm text-sentra-muted">{subtitle}</p>
+            {subtitle && <p className="text-sm text-sentra-muted">{subtitle}</p>}
           </div>
           <button
             type="button"
