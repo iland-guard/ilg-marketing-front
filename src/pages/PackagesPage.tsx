@@ -54,11 +54,11 @@ export function PackagesPage() {
       const known = cause instanceof BillingError ? cause : null
       // A session that ran out: the sheet simply asks to sign in again.
       if (known?.status === 401) return signIn(null)
-      setError(
-        known?.code === 'ALREADY_SUBSCRIBED'
-          ? t('pay.alreadySubscribed')
-          : t('pay.failed'),
-      )
+      const refused: Record<string, string> = {
+        BILLING_ALREADY_SUBSCRIBED: 'pay.alreadySubscribed',
+        BILLING_ACCOUNT_SUSPENDED: 'pay.suspended',
+      }
+      setError(t(refused[known?.code ?? ''] ?? 'pay.failed'))
     },
     [signIn, t],
   )

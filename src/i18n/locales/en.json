@@ -530,6 +530,7 @@
     "activeBadge": "Active",
     "packages": "Plans",
     "help": "Help and support",
-    "unknown": "We cannot tell whether the payment went through. Do not pay again before checking."
+    "unknown": "We cannot tell whether the payment went through. Do not pay again before checking.",
+    "suspended": "This account is suspended. Please contact us before paying."
   }
 }
