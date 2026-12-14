@@ -16,7 +16,7 @@
     "empty": "Packages will be published here soon."
   },
   "nav": {
-    "pricing": "Pricing",
+    "pricing": "Packages",
     "who": "WHO WE ARE",
     "problem": "PROBLEM",
     "solution": "SOLUTION",
@@ -479,5 +479,30 @@
   "accessibility": {
     "title": "Accessibility Statement",
     "body": "{{brand}} aims to make this marketing site usable for as many people as possible. We strive for semantic HTML, keyboard-friendly navigation, readable contrast and responsive layouts. If you encounter an accessibility barrier, contact {{email}} and we will work to address it."
+  },
+  "pay": {
+    "phone": "Phone number",
+    "sendCode": "Send me a code",
+    "code": "Code from the text message",
+    "changePhone": "Change number",
+    "email": "Email for the receipt",
+    "otherAccount": "Not me",
+    "cardNumber": "Card number",
+    "expiry": "Expiry",
+    "cvc": "Security code",
+    "holder": "Name on the card",
+    "pay": "Pay {{price}}",
+    "paying": "Paying…",
+    "secure": "Card details go straight to the payment company. We never store them.",
+    "declined": "The payment was not approved",
+    "confirming": "Confirming your payment…",
+    "success": "Your subscription is active ✓",
+    "later": "Payment received, still being confirmed. The subscription opens within minutes.",
+    "backToApp": "Back to the app",
+    "active": "You have an active subscription",
+    "until": "Valid until {{date}}",
+    "failed": "Something went wrong. Please try again.",
+    "alreadySubscribed": "This account already has an active subscription.",
+    "loadFailed": "The card form did not load. Please refresh."
   }
 }

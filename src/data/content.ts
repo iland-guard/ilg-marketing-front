@@ -21,7 +21,7 @@ export const navLinkHrefs: Record<(typeof navLinkIds)[number], string> = {
   works: '#WORKS',
   built: '#BUILT',
   faq: '#FAQ',
-  pricing: '/pricing',
+  pricing: '/packages',
 }
 
 export const mayaStepIcons = [

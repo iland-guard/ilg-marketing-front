@@ -1,0 +1,104 @@
+import { BACKEND_URL } from '../constants/backend'
+import type { PublicPackage } from './packages'
+
+export type Account = { name: string; phone: string | null }
+
+export type BillingStatus = {
+  suspendedByStaff: boolean
+  billingCountry: string | null
+  needsEmail: boolean
+  current: {
+    package: PublicPackage
+    currentPeriodEnd: string | null
+    canRenew: boolean
+  } | null
+}
+
+export type InPageCheckout = {
+  transactionId: string
+  sessionToken: string
+  merchantId: string
+  merchantSiteId: string
+  env: 'prod' | 'int'
+  amountCents: number
+  currency: string
+  cardHolderName: string
+  email: string
+  country?: string
+}
+
+export class BillingError extends Error {
+  status: number
+  code?: string
+
+  constructor(status: number, code?: string) {
+    super(`Billing request failed: ${status}`)
+    this.status = status
+    this.code = code
+  }
+}
+
+async function request<T>(
+  path: string,
+  { auth, body }: { auth?: string; body?: unknown } = {},
+): Promise<T> {
+  const res = await fetch(`${BACKEND_URL}${path}`, {
+    method: body === undefined ? 'GET' : 'POST',
+    headers: {
+      ...(body === undefined ? {} : { 'Content-Type': 'application/json' }),
+      ...(auth ? { Authorization: auth } : {}),
+    },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  })
+  const data = await res.json().catch(() => ({}))
+  if (!res.ok) throw new BillingError(res.status, data?.errorCode)
+  return data as T
+}
+
+/** Sends the SMS code; the phone's account is created when there is none. */
+export const sendPhoneCode = (phone: string) =>
+  request<{ session: string }>('/mobile-auth/register', { body: { phone } })
+
+export async function verifyPhoneCode(
+  phone: string,
+  code: string,
+  session: string,
+): Promise<string> {
+  const res = await request<{ tokens: { accessToken: string } }>(
+    '/mobile-auth/verify-otp',
+    { body: { phone, code, session } },
+  )
+  return `Bearer ${res.tokens.accessToken}`
+}
+
+/** Signed in already in the app: its one-time code becomes a billing session. */
+export async function exchangeHandoff(code: string): Promise<string> {
+  const res = await request<{ sessionToken: string }>(
+    '/billing/handoff/exchange',
+    { body: { code } },
+  )
+  return `BillingSession ${res.sessionToken}`
+}
+
+export const fetchBillingStatus = (auth: string) =>
+  request<BillingStatus>('/billing/me', { auth })
+
+export const fetchMyPackages = async (auth: string) =>
+  (await request<{ packages: PublicPackage[] }>('/billing/me/packages', { auth }))
+    .packages
+
+export const openCheckout = (
+  auth: string,
+  body: {
+    packageId: string
+    language: 'he' | 'en'
+    billingCountry?: string
+    email?: string
+  },
+) => request<InPageCheckout>('/billing/me/checkout/in-page', { auth, body })
+
+export const confirmCheckout = (auth: string, transactionId: string) =>
+  request<{ status: 'PAID' | 'PENDING' }>(
+    `/billing/me/checkout/${encodeURIComponent(transactionId)}/confirm`,
+    { auth, body: {} },
+  )
