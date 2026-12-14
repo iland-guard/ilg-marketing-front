@@ -15,9 +15,9 @@ import { fetchPublicPackages, type PublicPackage } from '../api/packages'
 import { CardPayment } from '../components/CardPayment'
 import { Sheet } from '../components/Sheet'
 import { SignIn } from '../components/SignIn'
+import { setBillingAuth, useBillingAuth } from '../hooks/useBillingAuth'
 import { useScrollOnEnter } from '../hooks/useScrollOnEnter'
 
-const AUTH_KEY = 'sentra_billing_auth'
 const APP_LINK = 'sentraai://subscription'
 
 /** Israel is billed in shekels, everyone else in dollars; the server decides again. */
@@ -28,7 +28,7 @@ export function PackagesPage() {
   const { t } = useTranslation()
   const { lang } = useParams()
   useScrollOnEnter(true)
-  const [auth, setAuth] = useState(() => localStorage.getItem(AUTH_KEY))
+  const auth = useBillingAuth()
   const [status, setStatus] = useState<BillingStatus | null>(null)
   const [packages, setPackages] = useState<PublicPackage[] | null>(null)
   const [chosenId, setChosenId] = useState<string | null>(() =>
@@ -42,10 +42,8 @@ export function PackagesPage() {
   const opening = useRef<string | null>(null)
 
   const signIn = useCallback((value: string | null) => {
-    if (value) localStorage.setItem(AUTH_KEY, value)
-    else localStorage.removeItem(AUTH_KEY)
     opening.current = null
-    setAuth(value)
+    setBillingAuth(value)
     setStatus(null)
     setCheckout(null)
     setError(null)
@@ -190,19 +188,6 @@ export function PackagesPage() {
       <p className="mt-2 text-center text-sm text-sentra-muted md:text-base">
         {t('pricing.subtitle')}
       </p>
-
-      {auth && (
-        <p className="mt-3 text-center text-sm text-sentra-muted">
-          {t('pay.signedIn')}{' '}
-          <button
-            type="button"
-            onClick={() => signIn(null)}
-            className="cursor-pointer text-sentra-blue underline"
-          >
-            {t('pay.signOut')}
-          </button>
-        </p>
-      )}
 
       {current && (
         <div className="mx-auto mt-6 max-w-md rounded-2xl border-2 border-sentra-blue bg-sentra-panel p-4 text-center">

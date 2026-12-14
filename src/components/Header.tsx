@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Menu, X } from 'lucide-react'
+import { LogOut, Menu, X } from 'lucide-react'
 import { navLinkHrefs, navLinkIds } from '../data/content'
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { useLangPath } from '../hooks/useLangPath'
+import { setBillingAuth, useBillingAuth } from '../hooks/useBillingAuth'
 import { DEFAULT_LANG, isLang } from '../i18n/languages'
 import { BRAND_NAME } from '../constants/brand'
 
@@ -15,6 +16,7 @@ export function Header() {
   const { lang } = useParams()
   const home = useLangPath('/')
   const currentLang = isLang(lang) ? lang : DEFAULT_LANG
+  const auth = useBillingAuth()
 
   useEffect(() => {
     setOpen(false)
@@ -54,6 +56,18 @@ export function Header() {
           </nav>
 
           <div className="flex shrink-0 items-center gap-2 xl:gap-3">
+            {auth && (
+              <button
+                type="button"
+                title={t('pay.signedIn')}
+                onClick={() => setBillingAuth(null)}
+                className="inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-xl border border-white/20 px-3 py-2 text-xs text-white xl:text-sm"
+              >
+                <span className="size-2 rounded-full bg-green-400" aria-hidden />
+                {t('pay.signOut')}
+                <LogOut className="size-4" />
+              </button>
+            )}
             <div className="hidden sm:block">
               <LanguageSwitcher />
             </div>

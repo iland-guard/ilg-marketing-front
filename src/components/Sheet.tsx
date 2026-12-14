@@ -27,7 +27,7 @@ export function Sheet({
 
   // Only the X closes it: a stray tap must not drop a card being typed.
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 backdrop-blur-sm md:items-center md:p-6">
+    <div className="fixed inset-0 z-[70] flex items-end justify-center bg-black/70 backdrop-blur-sm md:items-center md:p-6">
       <div
         role="dialog"
         aria-modal="true"
