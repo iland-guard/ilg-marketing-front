@@ -20,24 +20,18 @@ export function Sheet({
   useEffect(() => {
     const overflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-    const onKey = (event: KeyboardEvent) => event.key === 'Escape' && onClose()
-    window.addEventListener('keydown', onKey)
     return () => {
       document.body.style.overflow = overflow
-      window.removeEventListener('keydown', onKey)
     }
-  }, [onClose])
+  }, [])
 
+  // Only the X closes it: a stray tap must not drop a card being typed.
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 backdrop-blur-sm md:items-center md:p-6"
-      onClick={onClose}
-    >
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 backdrop-blur-sm md:items-center md:p-6">
       <div
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        onClick={(event) => event.stopPropagation()}
         className="max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-t-3xl border border-sentra-line bg-sentra-bg-2 p-5 pb-8 shadow-2xl md:rounded-3xl"
       >
         <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-sentra-line md:hidden" />
