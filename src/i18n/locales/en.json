@@ -486,7 +486,6 @@
     "code": "Code from the text message",
     "changePhone": "Change number",
     "email": "Email for the receipt",
-    "otherAccount": "Not me",
     "cardNumber": "Card number",
     "expiry": "Expiry",
     "cvc": "Security code",
@@ -515,6 +514,11 @@
     "changeEmail": "Change email",
     "wrongDetails": "That did not match. Check and try again.",
     "wrongPassword": "Wrong email or password.",
-    "tooMany": "Too many attempts. Wait a few minutes."
+    "tooMany": "Too many attempts. Wait a few minutes.",
+    "choose": "Choose",
+    "signedIn": "Signed in.",
+    "signOut": "Sign out",
+    "close": "Close",
+    "preparing": "Opening a secure payment…"
   }
 }

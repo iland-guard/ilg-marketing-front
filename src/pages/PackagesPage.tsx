@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import {
@@ -13,6 +13,7 @@ import {
 } from '../api/billing'
 import { fetchPublicPackages, type PublicPackage } from '../api/packages'
 import { CardPayment } from '../components/CardPayment'
+import { Sheet } from '../components/Sheet'
 import { SignIn } from '../components/SignIn'
 import { useScrollOnEnter } from '../hooks/useScrollOnEnter'
 
@@ -23,45 +24,45 @@ const APP_LINK = 'sentraai://subscription'
 const currencyFor = (country?: string | null, lang?: string) =>
   country ? (country === 'IL' ? 'ILS' : 'USD') : lang === 'he' ? 'ILS' : 'USD'
 
-const INPUT =
-  'h-14 w-full rounded-xl border-2 border-sentra-line bg-sentra-panel px-4 text-center text-lg'
-
 export function PackagesPage() {
   const { t } = useTranslation()
   const { lang } = useParams()
   useScrollOnEnter(true)
-  const [auth, setAuth] = useState(() => sessionStorage.getItem(AUTH_KEY))
+  const [auth, setAuth] = useState(() => localStorage.getItem(AUTH_KEY))
   const [status, setStatus] = useState<BillingStatus | null>(null)
   const [packages, setPackages] = useState<PublicPackage[] | null>(null)
-  const [chosenId, setChosenId] = useState<string | null>(null)
+  const [chosenId, setChosenId] = useState<string | null>(() =>
+    new URLSearchParams(window.location.search).get('package'),
+  )
   const [email, setEmail] = useState('')
   const [checkout, setCheckout] = useState<InPageCheckout | null>(null)
   const [paid, setPaid] = useState<'no' | 'confirming' | 'yes' | 'later'>('no')
-  const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  // One checkout is opened per chosen package, also when effects run twice.
+  const opening = useRef<string | null>(null)
 
-  const signIn = (value: string | null) => {
-    if (value) sessionStorage.setItem(AUTH_KEY, value)
-    else sessionStorage.removeItem(AUTH_KEY)
+  const signIn = useCallback((value: string | null) => {
+    if (value) localStorage.setItem(AUTH_KEY, value)
+    else localStorage.removeItem(AUTH_KEY)
+    opening.current = null
     setAuth(value)
     setStatus(null)
     setCheckout(null)
-  }
+    setError(null)
+  }, [])
 
   const fail = useCallback(
     (cause: unknown) => {
       const known = cause instanceof BillingError ? cause : null
-      if (known?.status === 401) {
-        sessionStorage.removeItem(AUTH_KEY)
-        setAuth(null)
-      }
+      // A session that ran out: the sheet simply asks to sign in again.
+      if (known?.status === 401) return signIn(null)
       setError(
         known?.code === 'ALREADY_SUBSCRIBED'
           ? t('pay.alreadySubscribed')
           : t('pay.failed'),
       )
     },
-    [t],
+    [signIn, t],
   )
 
   // The app opens this page with a one-time code, so nobody signs in twice.
@@ -75,11 +76,8 @@ export function PackagesPage() {
       '',
       window.location.pathname + window.location.search,
     )
-    exchangeHandoff(code).then((value) => {
-      sessionStorage.setItem(AUTH_KEY, value)
-      setAuth(value)
-    }, fail)
-  }, [fail])
+    exchangeHandoff(code).then(signIn, fail)
+  }, [fail, signIn])
 
   useEffect(() => {
     let cancelled = false
@@ -94,11 +92,7 @@ export function PackagesPage() {
         setPackages(list)
         setStatus(billing)
       },
-      (cause) => {
-        if (cancelled) return
-        setPackages([])
-        fail(cause)
-      },
+      (cause) => !cancelled && fail(cause),
     )
     return () => {
       cancelled = true
@@ -108,9 +102,8 @@ export function PackagesPage() {
   const currency = currencyFor(status?.billingCountry, lang)
   const inCurrency = packages?.filter((p) => p.currency === currency)
   const list = inCurrency?.length ? inCurrency : (packages ?? [])
-  const wanted =
-    chosenId ?? new URLSearchParams(window.location.search).get('package')
-  const chosen = list.find((p) => p.id === wanted) ?? list[0]
+  const chosen = list.find((p) => p.id === chosenId) ?? null
+  const current = status?.current && !status.current.canRenew ? status.current : null
 
   const price = (amountCents: number, code: string) =>
     new Intl.NumberFormat(lang, {
@@ -119,32 +112,40 @@ export function PackagesPage() {
       minimumFractionDigits: amountCents % 100 ? 2 : 0,
     }).format(amountCents / 100)
 
-  const run = async (action: () => Promise<void>) => {
-    setBusy(true)
-    setError(null)
-    try {
-      await action()
-    } catch (cause) {
-      fail(cause)
-    } finally {
-      setBusy(false)
-    }
-  }
-
-  const toCard = () =>
-    run(async () => {
-      if (!auth || !chosen) return
-      setCheckout(
-        await openCheckout(auth, {
-          packageId: chosen.id,
-          language: lang === 'he' ? 'he' : 'en',
-          billingCountry:
-            status?.billingCountry ??
-            (chosen.currency === 'ILS' ? 'IL' : 'US'),
-          email: status?.needsEmail ? email.trim() : undefined,
-        }),
+  const toCard = useCallback(
+    (packageId: string, packageCurrency: string, billingEmail?: string) => {
+      if (!auth || opening.current === packageId) return
+      opening.current = packageId
+      setError(null)
+      openCheckout(auth, {
+        packageId,
+        language: lang === 'he' ? 'he' : 'en',
+        billingCountry:
+          status?.billingCountry ?? (packageCurrency === 'ILS' ? 'IL' : 'US'),
+        email: billingEmail,
+      }).then(
+        (opened) => opening.current === packageId && setCheckout(opened),
+        (cause) => {
+          opening.current = null
+          fail(cause)
+        },
       )
-    })
+    },
+    [auth, fail, lang, status],
+  )
+
+  // Signed in and nothing to ask: the card fields open by themselves.
+  useEffect(() => {
+    if (!chosen || !status || status.needsEmail || current || checkout) return
+    toCard(chosen.id, chosen.currency)
+  }, [chosen, status, current, checkout, toCard])
+
+  const close = useCallback(() => {
+    opening.current = null
+    setChosenId(null)
+    setCheckout(null)
+    setError(null)
+  }, [])
 
   /** Nuvei approved on the page; our server asks Nuvei itself before activating. */
   const confirm = async () => {
@@ -162,36 +163,54 @@ export function PackagesPage() {
     setPaid('later')
   }
 
-  const current = status?.current
+  const done = paid !== 'no' && (
+    <div className="py-6 text-center">
+      <p className="text-2xl font-bold">
+        {t(
+          paid === 'yes'
+            ? 'pay.success'
+            : paid === 'later'
+              ? 'pay.later'
+              : 'pay.confirming',
+        )}
+      </p>
+      {paid !== 'confirming' && (
+        <a href={APP_LINK} className="sentra-btn-primary mt-6 w-full">
+          {t('pay.backToApp')}
+        </a>
+      )}
+    </div>
+  )
 
   return (
-    <section className="mx-auto max-w-md px-4 py-8 md:py-14">
-      {paid !== 'no' ? (
-        <div className="text-center">
-          <p className="text-2xl font-bold">
-            {t(
-              paid === 'yes'
-                ? 'pay.success'
-                : paid === 'later'
-                  ? 'pay.later'
-                  : 'pay.confirming',
-            )}
+    <section className="mx-auto max-w-4xl px-4 py-10 md:py-16">
+      <h1 className="text-center text-2xl font-bold md:text-4xl">
+        {t('pricing.title')}
+      </h1>
+      <p className="mt-2 text-center text-sm text-sentra-muted md:text-base">
+        {t('pricing.subtitle')}
+      </p>
+
+      {auth && (
+        <p className="mt-3 text-center text-sm text-sentra-muted">
+          {t('pay.signedIn')}{' '}
+          <button
+            type="button"
+            onClick={() => signIn(null)}
+            className="cursor-pointer text-sentra-blue underline"
+          >
+            {t('pay.signOut')}
+          </button>
+        </p>
+      )}
+
+      {current && (
+        <div className="mx-auto mt-6 max-w-md rounded-2xl border-2 border-sentra-blue bg-sentra-panel p-4 text-center">
+          <p className="font-semibold">
+            {t('pay.active')}: {current.package.name}
           </p>
-          {paid === 'yes' && chosen && (
-            <p className="mt-2 text-sentra-muted">{chosen.name}</p>
-          )}
-          {paid !== 'confirming' && (
-            <a href={APP_LINK} className="sentra-btn-primary mt-6 w-full">
-              {t('pay.backToApp')}
-            </a>
-          )}
-        </div>
-      ) : current && !current.canRenew ? (
-        <div className="text-center">
-          <p className="text-2xl font-bold">{t('pay.active')}</p>
-          <p className="mt-2 text-sentra-muted">{current.package.name}</p>
           {current.currentPeriodEnd && (
-            <p className="text-sentra-muted">
+            <p className="text-sm text-sentra-muted">
               {t('pay.until', {
                 date: new Date(current.currentPeriodEnd).toLocaleDateString(
                   lang,
@@ -199,77 +218,96 @@ export function PackagesPage() {
               })}
             </p>
           )}
-          <a href={APP_LINK} className="sentra-btn-primary mt-6 w-full">
+          <a href={APP_LINK} className="sentra-btn-primary mt-3 w-full">
             {t('pay.backToApp')}
           </a>
         </div>
-      ) : packages === null ? (
-        <p className="text-center text-sm text-sentra-muted">
-          {t('pricing.loading')}
-        </p>
-      ) : !chosen ? (
-        <p className="text-center text-sentra-muted">{t('pricing.empty')}</p>
-      ) : (
-        <>
-          <h1 className="text-center text-2xl font-bold md:text-3xl">
-            {t('pricing.title')}
-          </h1>
-          <div className="mt-5 grid gap-2">
-            {list.map((p) => (
-              <button
-                key={p.id}
-                type="button"
-                aria-pressed={p.id === chosen.id}
-                onClick={() => {
-                  setChosenId(p.id)
-                  setCheckout(null)
-                }}
-                className={`flex cursor-pointer items-center justify-between gap-3 rounded-2xl border-2 bg-sentra-panel p-4 text-start ${
-                  p.id === chosen.id ? 'border-sentra-blue' : 'border-sentra-line'
-                }`}
-              >
-                <span>
-                  <span className="block font-semibold">{p.name}</span>
-                  <span className="block text-sm text-sentra-muted">
-                    {t('pricing.upTo', { cameras: p.maxCameras })}
-                  </span>
-                </span>
-                <span className="whitespace-nowrap text-xl font-bold">
-                  {price(p.priceCents, p.currency)}{' '}
-                  <span className="text-xs font-normal text-sentra-muted">
-                    {t(
-                      p.billingCycle === 'YEARLY'
-                        ? 'pricing.perYear'
-                        : 'pricing.perMonth',
-                    )}
-                  </span>
-                </span>
-              </button>
-            ))}
-          </div>
+      )}
 
-          <div className="mt-6">
-            {error && (
-              <p className="mb-3 text-center text-sm text-red-300">{error}</p>
-            )}
-            {!auth ? (
-              <SignIn onSignedIn={signIn} />
-            ) : checkout ? (
-              <CardPayment
-                key={checkout.transactionId}
-                checkout={checkout}
-                price={price(checkout.amountCents, checkout.currency)}
-                onApproved={() => void confirm()}
-              />
-            ) : (
-              <form
-                className="space-y-3"
-                onSubmit={(event) => {
-                  event.preventDefault()
-                  void toCard()
-                }}
-              >
-                {status?.needsEmail && (
+      {packages === null ? (
+        <p className="mt-10 text-center text-sm text-sentra-muted">
+          {error ?? t('pricing.loading')}
+        </p>
+      ) : list.length === 0 ? (
+        <p className="mt-10 text-center text-sentra-muted">
+          {t('pricing.empty')}
+        </p>
+      ) : (
+        <div className="mx-auto mt-8 grid max-w-md gap-3 md:max-w-none md:grid-cols-3 md:gap-4">
+          {list.map((p) => (
+            <button
+              key={p.id}
+              type="button"
+              disabled={!!current}
+              onClick={() => {
+                setPaid('no')
+                setChosenId(p.id)
+              }}
+              className="group flex cursor-pointer items-center justify-between gap-3 rounded-3xl border border-sentra-line bg-gradient-to-b from-sentra-panel-2 to-sentra-panel p-5 text-start transition hover:border-sentra-blue active:scale-[0.98] disabled:cursor-default disabled:opacity-60 md:flex-col md:items-stretch md:p-6"
+            >
+              <span>
+                <span className="block text-lg font-semibold">{p.name}</span>
+                <span className="block text-sm text-sentra-muted">
+                  {t('pricing.upTo', { cameras: p.maxCameras })}
+                </span>
+              </span>
+              <span className="text-end md:text-start">
+                <span className="block whitespace-nowrap text-2xl font-bold md:mt-4 md:text-4xl">
+                  {price(p.priceCents, p.currency)}
+                </span>
+                <span className="block text-xs text-sentra-muted">
+                  {t(
+                    p.billingCycle === 'YEARLY'
+                      ? 'pricing.perYear'
+                      : 'pricing.perMonth',
+                  )}
+                </span>
+              </span>
+              <span className="hidden rounded-full bg-sentra-blue py-2 text-center text-sm font-semibold md:mt-5 md:block">
+                {t('pay.choose')}
+              </span>
+            </button>
+          ))}
+        </div>
+      )}
+
+      <p className="mt-6 text-center text-sm text-sentra-muted">
+        {t('pricing.included')}
+      </p>
+
+      {chosen && !current && (
+        <Sheet
+          title={chosen.name}
+          subtitle={`${price(chosen.priceCents, chosen.currency)} ${t(
+            chosen.billingCycle === 'YEARLY'
+              ? 'pricing.perYear'
+              : 'pricing.perMonth',
+          )}`}
+          closeLabel={t('pay.close')}
+          onClose={close}
+        >
+          {done || (
+            <>
+              {error && (
+                <p className="mb-3 text-center text-sm text-red-300">{error}</p>
+              )}
+              {!auth ? (
+                <SignIn onSignedIn={signIn} />
+              ) : checkout ? (
+                <CardPayment
+                  key={checkout.transactionId}
+                  checkout={checkout}
+                  price={price(checkout.amountCents, checkout.currency)}
+                  onApproved={() => void confirm()}
+                />
+              ) : status?.needsEmail ? (
+                <form
+                  className="space-y-3"
+                  onSubmit={(event) => {
+                    event.preventDefault()
+                    toCard(chosen.id, chosen.currency, email.trim())
+                  }}
+                >
                   <input
                     type="email"
                     dir="ltr"
@@ -279,27 +317,22 @@ export function PackagesPage() {
                     placeholder={t('pay.email')}
                     value={email}
                     onChange={(event) => setEmail(event.target.value)}
-                    className={INPUT}
+                    className="h-14 w-full rounded-xl border-2 border-sentra-line bg-sentra-panel px-4 text-center text-lg"
                   />
-                )}
-                <button
-                  type="submit"
-                  disabled={busy || !status}
-                  className="sentra-btn-primary w-full disabled:opacity-50"
-                >
-                  {t('pricing.continue')}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => signIn(null)}
-                  className="w-full cursor-pointer text-sm text-sentra-muted"
-                >
-                  {t('pay.otherAccount')}
-                </button>
-              </form>
-            )}
-          </div>
-        </>
+                  <button type="submit" className="sentra-btn-primary w-full">
+                    {t('pricing.continue')}
+                  </button>
+                </form>
+              ) : (
+                !error && (
+                  <p className="py-6 text-center text-sm text-sentra-muted">
+                    {t('pay.preparing')}
+                  </p>
+                )
+              )}
+            </>
+          )}
+        </Sheet>
       )}
     </section>
   )
