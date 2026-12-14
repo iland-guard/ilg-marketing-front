@@ -161,6 +161,16 @@ export function PackagesPage() {
     setPaid('later')
   }
 
+  const checkResult = async () => {
+    if (!auth || !checkout) return 'unknown' as const
+    try {
+      const result = await confirmCheckout(auth, checkout.transactionId)
+      return result.status === 'PAID' ? ('paid' as const) : ('unpaid' as const)
+    } catch {
+      return 'unknown' as const
+    }
+  }
+
   const done = paid !== 'no' && (
     <div className="py-6 text-center">
       <p className="text-2xl font-bold">
@@ -297,6 +307,7 @@ export function PackagesPage() {
                   checkout={checkout}
                   price={price(checkout.amountCents, checkout.currency)}
                   onApproved={() => void confirm()}
+                  checkResult={checkResult}
                 />
               ) : status?.needsEmail ? (
                 <form

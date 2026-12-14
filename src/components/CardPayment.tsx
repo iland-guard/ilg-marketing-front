@@ -56,10 +56,13 @@ export function CardPayment({
   checkout,
   price,
   onApproved,
+  checkResult,
 }: {
   checkout: InPageCheckout
   price: string
   onApproved: () => void
+  /** What the server knows about this payment, when the page cannot tell. */
+  checkResult: () => Promise<'paid' | 'unpaid' | 'unknown'>
 }) {
   const { t, i18n } = useTranslation()
   const numberRef = useRef<HTMLDivElement>(null)
@@ -129,12 +132,20 @@ export function CardPayment({
           onApproved()
           return
         }
-        setPaying(false)
-        setError(
-          [t('pay.declined'), result.errorDescription]
-            .filter(Boolean)
-            .join(' — '),
-        )
+        const declined = [t('pay.declined'), result.errorDescription]
+          .filter(Boolean)
+          .join(' — ')
+        const retry = () => {
+          setPaying(false)
+          setError(declined)
+        }
+        if (result.result === 'DECLINED') return retry()
+        // An error says nothing about the money: another try only once it is known.
+        void checkResult().then((known) => {
+          if (known === 'paid') return onApproved()
+          if (known === 'unpaid') return retry()
+          setError(t('pay.unknown'))
+        })
       },
     )
   }

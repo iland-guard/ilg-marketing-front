@@ -496,12 +496,12 @@
     "declined": "The payment was not approved",
     "confirming": "Confirming your payment…",
     "success": "Your subscription is active ✓",
-    "later": "Payment received, still being confirmed. The subscription opens within minutes.",
+    "later": "Your payment was sent and is still being checked. Do not pay again; the plan opens once it is confirmed.",
     "backToApp": "Back to the app",
     "active": "You have an active subscription",
     "until": "Valid until {{date}}",
     "failed": "Something went wrong. Please try again.",
-    "alreadySubscribed": "This account already has an active subscription.",
+    "alreadySubscribed": "There is already an active plan, or an earlier payment is still being checked. Nothing was charged.",
     "loadFailed": "The card form did not load. Please refresh.",
     "bySms": "Phone",
     "byEmail": "Email",
@@ -529,6 +529,7 @@
     "codeByEmail": "We will email you a one-time code",
     "activeBadge": "Active",
     "packages": "Plans",
-    "help": "Help and support"
+    "help": "Help and support",
+    "unknown": "We cannot tell whether the payment went through. Do not pay again before checking."
   }
 }
