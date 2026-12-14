@@ -71,6 +71,34 @@ export async function verifyPhoneCode(
   return `Bearer ${res.tokens.accessToken}`
 }
 
+export const sendEmailCode = (email: string) =>
+  request<{ session: string }>('/mobile-auth/send-email-otp', {
+    body: { email },
+  })
+
+type Tokens = { tokens: { accessToken: string } }
+
+export async function verifyEmailCode(
+  email: string,
+  code: string,
+  session: string,
+): Promise<string> {
+  const res = await request<Tokens>('/mobile-auth/verify-email-otp', {
+    body: { email, code, session },
+  })
+  return `Bearer ${res.tokens.accessToken}`
+}
+
+export async function signInWithPassword(
+  email: string,
+  password: string,
+): Promise<string> {
+  const res = await request<Tokens>('/mobile-auth/login', {
+    body: { email, password },
+  })
+  return `Bearer ${res.tokens.accessToken}`
+}
+
 /** Signed in already in the app: its one-time code becomes a billing session. */
 export async function exchangeHandoff(code: string): Promise<string> {
   const res = await request<{ sessionToken: string }>(

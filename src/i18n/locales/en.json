@@ -503,6 +503,18 @@
     "until": "Valid until {{date}}",
     "failed": "Something went wrong. Please try again.",
     "alreadySubscribed": "This account already has an active subscription.",
-    "loadFailed": "The card form did not load. Please refresh."
+    "loadFailed": "The card form did not load. Please refresh.",
+    "bySms": "Text message",
+    "byEmail": "Email",
+    "emailAddress": "Email address",
+    "password": "Password",
+    "signIn": "Sign in",
+    "usePassword": "Sign in with a password",
+    "useCode": "Email me a code instead",
+    "emailCode": "Code from the email",
+    "changeEmail": "Change email",
+    "wrongDetails": "That did not match. Check and try again.",
+    "wrongPassword": "Wrong email or password.",
+    "tooMany": "Too many attempts. Wait a few minutes."
   }
 }

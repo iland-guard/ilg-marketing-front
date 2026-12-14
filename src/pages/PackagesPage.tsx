@@ -8,30 +8,20 @@ import {
   fetchBillingStatus,
   fetchMyPackages,
   openCheckout,
-  sendPhoneCode,
-  verifyPhoneCode,
   type BillingStatus,
   type InPageCheckout,
 } from '../api/billing'
 import { fetchPublicPackages, type PublicPackage } from '../api/packages'
 import { CardPayment } from '../components/CardPayment'
+import { SignIn } from '../components/SignIn'
 import { useScrollOnEnter } from '../hooks/useScrollOnEnter'
 
 const AUTH_KEY = 'sentra_billing_auth'
-const CODE_LENGTH = 8
 const APP_LINK = 'sentraai://subscription'
 
 /** Israel is billed in shekels, everyone else in dollars; the server decides again. */
 const currencyFor = (country?: string | null, lang?: string) =>
   country ? (country === 'IL' ? 'ILS' : 'USD') : lang === 'he' ? 'ILS' : 'USD'
-
-/** "050-123-4567" is an Israeli number; "+..." is taken as written. */
-function toE164(value: string, lang?: string): string {
-  const digits = value.replace(/\D/g, '')
-  if (value.trim().startsWith('+')) return `+${digits}`
-  if (digits.startsWith('0')) return `+972${digits.slice(1)}`
-  return `${lang === 'he' ? '+972' : '+1'}${digits}`
-}
 
 const INPUT =
   'h-14 w-full rounded-xl border-2 border-sentra-line bg-sentra-panel px-4 text-center text-lg'
@@ -44,9 +34,6 @@ export function PackagesPage() {
   const [status, setStatus] = useState<BillingStatus | null>(null)
   const [packages, setPackages] = useState<PublicPackage[] | null>(null)
   const [chosenId, setChosenId] = useState<string | null>(null)
-  const [phone, setPhone] = useState('')
-  const [session, setSession] = useState<string | null>(null)
-  const [code, setCode] = useState('')
   const [email, setEmail] = useState('')
   const [checkout, setCheckout] = useState<InPageCheckout | null>(null)
   const [paid, setPaid] = useState<'no' | 'confirming' | 'yes' | 'later'>('no')
@@ -59,8 +46,6 @@ export function PackagesPage() {
     setAuth(value)
     setStatus(null)
     setCheckout(null)
-    setSession(null)
-    setCode('')
   }
 
   const fail = useCallback(
@@ -144,19 +129,6 @@ export function PackagesPage() {
     } finally {
       setBusy(false)
     }
-  }
-
-  const requestCode = () =>
-    run(async () => {
-      setSession((await sendPhoneCode(toE164(phone, lang))).session)
-    })
-
-  const enterCode = (value: string) => {
-    setCode(value)
-    if (value.length !== CODE_LENGTH || !session) return
-    void run(async () => {
-      signIn(await verifyPhoneCode(toE164(phone, lang), value, session))
-    })
   }
 
   const toCard = () =>
@@ -281,62 +253,7 @@ export function PackagesPage() {
               <p className="mb-3 text-center text-sm text-red-300">{error}</p>
             )}
             {!auth ? (
-              <form
-                className="space-y-3"
-                onSubmit={(event) => {
-                  event.preventDefault()
-                  void requestCode()
-                }}
-              >
-                {!session ? (
-                  <>
-                    <input
-                      type="tel"
-                      dir="ltr"
-                      autoComplete="tel"
-                      aria-label={t('pay.phone')}
-                      placeholder={t('pay.phone')}
-                      value={phone}
-                      onChange={(event) => setPhone(event.target.value)}
-                      className={INPUT}
-                    />
-                    <button
-                      type="submit"
-                      disabled={busy || phone.replace(/\D/g, '').length < 9}
-                      className="sentra-btn-primary w-full disabled:opacity-50"
-                    >
-                      {t('pay.sendCode')}
-                    </button>
-                  </>
-                ) : (
-                  <>
-                    <input
-                      inputMode="numeric"
-                      dir="ltr"
-                      autoComplete="one-time-code"
-                      aria-label={t('pay.code')}
-                      placeholder={t('pay.code')}
-                      maxLength={CODE_LENGTH}
-                      value={code}
-                      disabled={busy}
-                      onChange={(event) =>
-                        enterCode(event.target.value.replace(/\D/g, ''))
-                      }
-                      className={`${INPUT} tracking-[0.3em]`}
-                    />
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSession(null)
-                        setCode('')
-                      }}
-                      className="w-full cursor-pointer text-sm text-sentra-blue"
-                    >
-                      {t('pay.changePhone')}
-                    </button>
-                  </>
-                )}
-              </form>
+              <SignIn onSignedIn={signIn} />
             ) : checkout ? (
               <CardPayment
                 key={checkout.transactionId}
