@@ -503,7 +503,7 @@
     "failed": "Something went wrong. Please try again.",
     "alreadySubscribed": "This account already has an active subscription.",
     "loadFailed": "The card form did not load. Please refresh.",
-    "bySms": "Text message",
+    "bySms": "Phone",
     "byEmail": "Email",
     "emailAddress": "Email address",
     "password": "Password",
@@ -519,9 +519,16 @@
     "signOut": "Sign out",
     "close": "Close",
     "preparing": "Opening a secure payment…",
-    "profile": "My profile",
+    "profile": "My account",
     "myPackage": "My plan",
     "noPackage": "No plan yet",
-    "seePackages": "Choose a plan"
+    "payment": "Payment",
+    "toContinue": "To continue to payment",
+    "cardDetails": "Card details",
+    "codeBySms": "We will text you a one-time code",
+    "codeByEmail": "We will email you a one-time code",
+    "activeBadge": "Active",
+    "packages": "Plans",
+    "help": "Help and support"
   }
 }

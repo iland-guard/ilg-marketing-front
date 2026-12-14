@@ -262,17 +262,30 @@ export function PackagesPage() {
 
       {chosen && !current && (
         <Sheet
-          title={chosen.name}
-          subtitle={`${price(chosen.priceCents, chosen.currency)} ${t(
-            chosen.billingCycle === 'YEARLY'
-              ? 'pricing.perYear'
-              : 'pricing.perMonth',
-          )}`}
+          title={t(auth ? 'pay.payment' : 'pay.signIn')}
+          subtitle={auth ? undefined : t('pay.toContinue')}
           closeLabel={t('pay.close')}
           onClose={close}
         >
           {done || (
             <>
+              <div className="mb-4 flex items-center justify-between gap-3 rounded-2xl bg-[#151f35] p-3.5">
+                <span>
+                  <span className="block font-semibold">{chosen.name}</span>
+                  <span className="block text-xs text-sentra-muted">
+                    {t(
+                      chosen.billingCycle === 'YEARLY'
+                        ? 'pricing.perYear'
+                        : 'pricing.perMonth',
+                    )}
+                    {' · '}
+                    {t('pricing.upTo', { cameras: chosen.maxCameras })}
+                  </span>
+                </span>
+                <span className="text-2xl font-bold whitespace-nowrap">
+                  {price(chosen.priceCents, chosen.currency)}
+                </span>
+              </div>
               {error && (
                 <p className="mb-3 text-center text-sm text-red-300">{error}</p>
               )}
@@ -293,18 +306,19 @@ export function PackagesPage() {
                     toCard(chosen.id, chosen.currency, email.trim())
                   }}
                 >
+                  <span className="sentra-label">{t('pay.email')}</span>
                   <input
                     type="email"
                     dir="ltr"
                     required
                     autoComplete="email"
                     aria-label={t('pay.email')}
-                    placeholder={t('pay.email')}
+                    placeholder="name@example.com"
                     value={email}
                     onChange={(event) => setEmail(event.target.value)}
-                    className="h-14 w-full rounded-xl border-2 border-sentra-line bg-sentra-panel px-4 text-center text-lg"
+                    className="sentra-field"
                   />
-                  <button type="submit" className="sentra-btn-primary w-full">
+                  <button type="submit" className="sentra-btn-primary h-12 w-full">
                     {t('pricing.continue')}
                   </button>
                 </form>

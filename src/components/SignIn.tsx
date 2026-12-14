@@ -12,8 +12,7 @@ import {
 
 const CODE_LENGTH = 8
 
-const INPUT =
-  'h-14 w-full rounded-xl border-2 border-sentra-line bg-sentra-panel px-4 text-center text-lg'
+const INPUT = 'sentra-field'
 
 /** "050-123-4567" is an Israeli number; "+..." is taken as written. */
 function toE164(value: string, lang?: string): string {
@@ -104,7 +103,7 @@ export function SignIn({ onSignedIn }: { onSignedIn: (auth: string) => void }) {
         void submit()
       }}
     >
-      <div className="grid grid-cols-2 border-b border-sentra-line">
+      <div className="grid grid-cols-2 rounded-xl bg-[#151f35] p-1 text-sm">
         {(['sms', 'email'] as const).map((value) => (
           <button
             key={value}
@@ -114,10 +113,10 @@ export function SignIn({ onSignedIn }: { onSignedIn: (auth: string) => void }) {
               setMethod(value)
               restart()
             }}
-            className={`cursor-pointer border-b-2 pb-2 font-semibold ${
+            className={`cursor-pointer rounded-lg py-2 ${
               method === value
-                ? 'border-sentra-blue'
-                : 'border-transparent text-sentra-muted'
+                ? 'bg-[#24334f] font-semibold'
+                : 'text-sentra-muted'
             }`}
           >
             {t(value === 'sms' ? 'pay.bySms' : 'pay.byEmail')}
@@ -129,12 +128,14 @@ export function SignIn({ onSignedIn }: { onSignedIn: (auth: string) => void }) {
 
       {session ? (
         <>
+          <span className="sentra-label">
+            {t(method === 'sms' ? 'pay.code' : 'pay.emailCode')}
+          </span>
           <input
             inputMode="numeric"
             dir="ltr"
             autoComplete="one-time-code"
             aria-label={t(method === 'sms' ? 'pay.code' : 'pay.emailCode')}
-            placeholder={t(method === 'sms' ? 'pay.code' : 'pay.emailCode')}
             maxLength={CODE_LENGTH}
             value={code}
             disabled={busy}
@@ -153,6 +154,9 @@ export function SignIn({ onSignedIn }: { onSignedIn: (auth: string) => void }) {
         </>
       ) : (
         <>
+          <span className="sentra-label">
+            {t(method === 'sms' ? 'pay.phone' : 'pay.emailAddress')}
+          </span>
           {method === 'sms' ? (
             <input
               key="phone"
@@ -160,7 +164,7 @@ export function SignIn({ onSignedIn }: { onSignedIn: (auth: string) => void }) {
               dir="ltr"
               autoComplete="tel"
               aria-label={t('pay.phone')}
-              placeholder={t('pay.phone')}
+              placeholder="050 000 0000"
               value={phone}
               onChange={(event) => setPhone(event.target.value)}
               className={INPUT}
@@ -172,19 +176,19 @@ export function SignIn({ onSignedIn }: { onSignedIn: (auth: string) => void }) {
               dir="ltr"
               autoComplete="username"
               aria-label={t('pay.emailAddress')}
-              placeholder={t('pay.emailAddress')}
+              placeholder="name@example.com"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               className={INPUT}
             />
           )}
+          {usesPassword && <span className="sentra-label">{t('pay.password')}</span>}
           {usesPassword && (
             <input
               type="password"
               dir="ltr"
               autoComplete="current-password"
               aria-label={t('pay.password')}
-              placeholder={t('pay.password')}
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               className={INPUT}
@@ -193,10 +197,15 @@ export function SignIn({ onSignedIn }: { onSignedIn: (auth: string) => void }) {
           <button
             type="submit"
             disabled={busy || !ready}
-            className="sentra-btn-primary w-full disabled:opacity-50"
+            className="sentra-btn-primary h-12 w-full disabled:opacity-50"
           >
             {t(usesPassword ? 'pay.signIn' : 'pay.sendCode')}
           </button>
+          {!usesPassword && (
+            <p className="text-center text-xs text-sentra-muted">
+              {t(method === 'sms' ? 'pay.codeBySms' : 'pay.codeByEmail')}
+            </p>
+          )}
           {method === 'email' && (
             <button
               type="button"

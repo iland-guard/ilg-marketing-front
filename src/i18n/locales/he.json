@@ -503,7 +503,7 @@
     "failed": "משהו לא עבד. נסו שוב.",
     "alreadySubscribed": "כבר יש מנוי פעיל בחשבון הזה.",
     "loadFailed": "טופס הכרטיס לא נטען. רעננו את העמוד.",
-    "bySms": "מסרון",
+    "bySms": "טלפון",
     "byEmail": "אימייל",
     "emailAddress": "כתובת אימייל",
     "password": "סיסמה",
@@ -519,9 +519,16 @@
     "signOut": "התנתקות",
     "close": "סגירה",
     "preparing": "פותחים תשלום מאובטח…",
-    "profile": "הפרופיל שלי",
+    "profile": "החשבון שלי",
     "myPackage": "החבילה שלי",
     "noPackage": "עדיין אין חבילה",
-    "seePackages": "לבחירת חבילה"
+    "payment": "תשלום",
+    "toContinue": "כדי להמשיך לתשלום",
+    "cardDetails": "פרטי כרטיס",
+    "codeBySms": "נשלח אליך קוד חד פעמי במסרון",
+    "codeByEmail": "נשלח אליך קוד חד פעמי באימייל",
+    "activeBadge": "פעילה",
+    "packages": "החבילות",
+    "help": "עזרה ותמיכה"
   }
 }

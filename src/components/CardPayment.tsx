@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Lock } from 'lucide-react'
 import type { InPageCheckout } from '../api/billing'
 
 const SDK_URL =
@@ -44,7 +45,7 @@ function loadSdk(): Promise<void> {
 }
 
 const FIELD_STYLE = {
-  base: { color: '#ffffff', fontSize: '18px', '::placeholder': { color: '#6b7a90' } },
+  base: { color: '#ffffff', fontSize: '16px', '::placeholder': { color: '#6b7a90' } },
   invalid: { color: '#ff8a8a' },
 }
 
@@ -139,53 +140,55 @@ export function CardPayment({
   }
 
   const box =
-    'h-14 rounded-xl border-2 border-sentra-line bg-sentra-panel px-4 pt-4'
+    'h-12 border border-sentra-line bg-[#0a101d] px-3.5 pt-3.5 focus-within:relative focus-within:border-sentra-blue'
 
   return (
     <form
-      className="mx-auto max-w-md space-y-3"
+      className="space-y-4"
       onSubmit={(event) => {
         event.preventDefault()
         pay()
       }}
     >
       <div>
-        <span className="mb-1 block text-sm text-sentra-muted">
-          {t('pay.cardNumber')}
-        </span>
-        <div ref={numberRef} dir="ltr" className={box} />
-      </div>
-      <div className="grid grid-cols-2 gap-3">
-        <div>
-          <span className="mb-1 block text-sm text-sentra-muted">
-            {t('pay.expiry')}
-          </span>
-          <div ref={expiryRef} dir="ltr" className={box} />
-        </div>
-        <div>
-          <span className="mb-1 block text-sm text-sentra-muted">
-            {t('pay.cvc')}
-          </span>
-          <div ref={cvcRef} dir="ltr" className={box} />
+        <span className="sentra-label">{t('pay.cardDetails')}</span>
+        {/* Card numbers read left to right in every language. */}
+        <div dir="ltr">
+          <div
+            ref={numberRef}
+            aria-label={t('pay.cardNumber')}
+            className={`${box} rounded-t-[10px]`}
+          />
+          <div className="grid grid-cols-2">
+            <div
+              ref={expiryRef}
+              aria-label={t('pay.expiry')}
+              className={`${box} -mt-px rounded-bl-[10px]`}
+            />
+            <div
+              ref={cvcRef}
+              aria-label={t('pay.cvc')}
+              className={`${box} -mt-px -ml-px rounded-br-[10px]`}
+            />
+          </div>
         </div>
       </div>
       <label className="block">
-        <span className="mb-1 block text-sm text-sentra-muted">
-          {t('pay.holder')}
-        </span>
+        <span className="sentra-label">{t('pay.holder')}</span>
         <input
           value={name}
           onChange={(event) => setName(event.target.value)}
           autoComplete="cc-name"
-          className="h-14 w-full rounded-xl border-2 border-sentra-line bg-sentra-panel px-4 text-lg"
+          className="sentra-field"
         />
       </label>
       {error && <p className="text-sm text-red-300">{error}</p>}
       <button
         type="submit"
         disabled={!ready || paying || !name.trim()}
-        className="sentra-btn-primary w-full disabled:opacity-50"
+        className="sentra-btn-primary h-12 w-full disabled:opacity-50"
       >
+        <Lock className="size-4" />
         {paying ? t('pay.paying') : t('pay.pay', { price })}
       </button>
       <p className="text-center text-xs text-sentra-muted">{t('pay.secure')}</p>

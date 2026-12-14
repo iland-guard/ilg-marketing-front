@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { LogOut, User } from 'lucide-react'
+import { ChevronLeft, ChevronRight, User } from 'lucide-react'
 import {
   BillingError,
   fetchBillingStatus,
@@ -11,6 +11,10 @@ import {
 import { setBillingAuth, useBillingAuth } from '../hooks/useBillingAuth'
 import { Sheet } from './Sheet'
 import { SignIn } from './SignIn'
+
+const SUPPORT_LINK = 'mailto:support@sentraai.ai'
+const ROW =
+  'flex w-full cursor-pointer items-center justify-between border-b border-[#243250] py-3.5 text-sm last:border-0'
 
 /** The account corner of the header: sign in, or the profile of who is signed in. */
 export function AccountButton({ lang }: { lang: string }) {
@@ -75,7 +79,7 @@ function ProfileDetails({
   lang: string
   onSignOut: () => void
 }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const [profile, setProfile] = useState<Profile | null>(null)
   const [status, setStatus] = useState<BillingStatus | null>(null)
 
@@ -90,54 +94,71 @@ function ProfileDetails({
   }, [auth])
 
   const current = status?.current
+  const initials = (profile?.displayName ?? '')
+    .split(/\s+/)
+    .map((word) => word.match(/\p{L}/u)?.[0] ?? '')
+    .join('')
+    .slice(0, 2)
+  const Chevron = i18n.dir() === 'rtl' ? ChevronLeft : ChevronRight
 
   return (
-    <div className="space-y-4">
+    <div>
       {profile && (
-        <div>
-          {profile.displayName && (
-            <p className="text-lg font-semibold">{profile.displayName}</p>
-          )}
-          {[profile.phone, profile.email].filter(Boolean).map((value) => (
-            <p key={value} className="text-sm text-sentra-muted">
-              <span dir="ltr">{value}</span>
-            </p>
-          ))}
+        <div className="mb-4 flex items-center gap-3">
+          <span className="grid size-12 shrink-0 place-items-center rounded-full bg-sentra-blue font-bold">
+            {initials || <User className="size-5" />}
+          </span>
+          <span className="min-w-0">
+            <span className="block truncate font-semibold">
+              {profile.displayName}
+            </span>
+            <span className="block truncate text-xs text-sentra-muted">
+              <span dir="ltr">{profile.phone || profile.email}</span>
+            </span>
+          </span>
         </div>
       )}
 
-      <div className="rounded-2xl border border-sentra-line bg-sentra-panel p-4">
-        <p className="text-sm text-sentra-muted">{t('pay.myPackage')}</p>
-        <p className="font-semibold">
-          {!status
-            ? t('pricing.loading')
-            : current
-              ? current.package.name
-              : t('pay.noPackage')}
-        </p>
-        {current?.currentPeriodEnd && (
-          <p className="text-sm text-sentra-muted">
-            {t('pay.until', {
-              date: new Date(current.currentPeriodEnd).toLocaleDateString(lang),
-            })}
-          </p>
+      <div className="flex items-center justify-between gap-3 rounded-2xl bg-[#151f35] p-3.5">
+        <span>
+          <span className="block font-semibold">
+            {!status
+              ? t('pricing.loading')
+              : current
+                ? current.package.name
+                : t('pay.noPackage')}
+          </span>
+          {current?.currentPeriodEnd && (
+            <span className="block text-xs text-sentra-muted">
+              {t('pay.until', {
+                date: new Date(current.currentPeriodEnd).toLocaleDateString(
+                  lang,
+                ),
+              })}
+            </span>
+          )}
+        </span>
+        {current && (
+          <span className="rounded-full bg-green-400/15 px-2.5 py-1 text-xs font-semibold text-green-400">
+            {t('pay.activeBadge')}
+          </span>
         )}
       </div>
 
-      {status && !current && (
-        <a href={`/${lang}/packages`} className="sentra-btn-primary w-full">
-          {t('pay.seePackages')}
+      <nav className="mt-2">
+        <a href={`/${lang}/packages`} className={ROW}>
+          {t('pay.packages')}
+          <Chevron className="size-4 text-sentra-muted" />
         </a>
-      )}
-
-      <button
-        type="button"
-        onClick={onSignOut}
-        className="flex w-full cursor-pointer items-center justify-center gap-2 py-2 text-sm text-sentra-muted"
-      >
-        <LogOut className="size-4" />
-        {t('pay.signOut')}
-      </button>
+        <a href={SUPPORT_LINK} className={ROW}>
+          {t('pay.help')}
+          <Chevron className="size-4 text-sentra-muted" />
+        </a>
+        <button type="button" onClick={onSignOut} className={`${ROW} text-red-400`}>
+          {t('pay.signOut')}
+          <Chevron className="size-4" />
+        </button>
+      </nav>
     </div>
   )
 }
