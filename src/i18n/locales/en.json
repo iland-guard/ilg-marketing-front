@@ -4,6 +4,7 @@
     "persona": "{{persona}}"
   },
   "pricing": {
+    "free": "Free",
     "title": "Choose a package",
     "subtitle": "For the cameras you already have",
     "upTo": "Up to {{cameras}} cameras",
@@ -497,6 +498,8 @@
     "confirmingTitle": "Confirming your payment",
     "confirmingText": "One moment, this will not take long.",
     "reviewTitle": "Payment under review",
+    "freeTitle": "The free package is chosen",
+    "freeText": "The free package is active on your account. You can go back to the app and connect a camera. You can move to a bigger package any time.",
     "reviewSlowText": "The confirmation is taking longer than usual. Nothing is lost: if you were charged, your subscription turns on as soon as the provider confirms. You can close this window, and the status updates without it. If it goes on, contact us and we will check.",
     "reviewText": "We are waiting for confirmation from the payment provider. This page updates automatically once it arrives.",
     "contactSupport": "Contact support",

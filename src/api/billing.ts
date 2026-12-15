@@ -124,6 +124,10 @@ export const fetchMyPackages = async (auth: string) =>
   (await request<{ packages: PublicPackage[] }>('/billing/me/packages', { auth }))
     .packages
 
+/** The free package needs no payment: choosing it is one request. */
+export const chooseFreePackage = (auth: string, packageId: string) =>
+  request<unknown>('/billing/me/choose-free-package', { auth, body: { packageId } })
+
 export const openCheckout = (
   auth: string,
   body: {

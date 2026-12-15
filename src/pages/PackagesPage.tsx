@@ -6,6 +6,7 @@ import {
   BillingError,
   cancelPlanChange,
   confirmCheckout,
+  chooseFreePackage,
   exchangeHandoff,
   fetchBillingStatus,
   fetchMyPackages,
@@ -42,6 +43,7 @@ type Why = 'auth' | 'declined' | 'start'
 type Outcome =
   | { kind: 'confirming' }
   | { kind: 'review' }
+  | { kind: 'free' }
   | { kind: 'success' }
   | { kind: 'failed'; why: Why; verified: boolean }
   | { kind: 'suspended' }
@@ -185,8 +187,24 @@ export function PackagesPage() {
   // Signed in and nothing to ask: the card fields open by themselves.
   useEffect(() => {
     if (!chosen || !status || status.needsEmail || current || checkout || outcome) return
+    if (chosen.priceCents === 0) {
+      // The free package: no card, one request.
+      if (!auth || opening.current === chosen.id) return
+      opening.current = chosen.id
+      chooseFreePackage(auth, chosen.id).then(
+        () => {
+          setOutcome({ kind: 'free' })
+          setReload((n) => n + 1)
+        },
+        (cause) => {
+          opening.current = null
+          fail(cause)
+        },
+      )
+      return
+    }
     toCard(chosen.id, chosen.currency)
-  }, [chosen, status, current, checkout, outcome, toCard])
+  }, [chosen, status, current, checkout, outcome, toCard, auth, fail])
 
   const close = useCallback(() => {
     opening.current = null
@@ -289,6 +307,19 @@ export function PackagesPage() {
             text={t(slow ? 'pay.reviewSlowText' : 'pay.reviewText')}
             action={slow ? { label: t('pay.close'), onClick: close } : undefined}
             secondary={slow ? { label: t('pay.contactSupport'), href: SUPPORT_LINK } : undefined}
+          />
+        )
+      case 'free':
+        return (
+          <PayStatus
+            tone="success"
+            title={t('pay.freeTitle')}
+            text={t('pay.freeText')}
+            action={
+              startedInApp()
+                ? { label: t('pay.backToApp'), href: APP_LINK }
+                : { label: t('pay.close'), onClick: close }
+            }
           />
         )
       case 'success':
@@ -414,7 +445,10 @@ export function PackagesPage() {
             <button
               key={p.id}
               type="button"
-              disabled={!!current && !(canChange && p.id !== current.package.id)}
+              disabled={
+                (!!current && !(canChange && p.id !== current.package.id)) ||
+                (p.priceCents === 0 && status?.current?.package.priceCents === 0 && !status.current.canRenew)
+              }
               onClick={() => {
                 setOutcome(null)
                 setChosenId(p.id)
@@ -430,11 +464,13 @@ export function PackagesPage() {
               </span>
               <span className="text-end md:text-start">
                 <span className="block whitespace-nowrap text-3xl font-bold md:mt-5 md:text-4xl">
-                  {price(p.priceCents, p.currency)}
+                  {p.priceCents === 0 ? t('pricing.free') : price(p.priceCents, p.currency)}
                 </span>
-                <span className="block text-xs text-sentra-muted">
-                  {t(p.billingCycle === 'YEARLY' ? 'pricing.perYear' : 'pricing.perMonth')}
-                </span>
+                {p.priceCents > 0 && (
+                  <span className="block text-xs text-sentra-muted">
+                    {t(p.billingCycle === 'YEARLY' ? 'pricing.perYear' : 'pricing.perMonth')}
+                  </span>
+                )}
               </span>
               <span className="hidden rounded-xl bg-sentra-blue py-2.5 text-center text-sm font-semibold transition group-hover:brightness-110 md:mt-6 md:block">
                 {t('pay.choose')}
