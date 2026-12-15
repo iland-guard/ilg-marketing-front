@@ -146,9 +146,13 @@ export function PackagesPage() {
   const inCurrency = packages?.filter((p) => p.currency === currency)
   const list = inCurrency?.length ? inCurrency : (packages ?? [])
   const chosen = list.find((p) => p.id === chosenId) ?? null
-  const current = status?.current && !status.current.canRenew ? status.current : null
+  // The free package is a free choice, not a subscription to protect: a paid one can replace it.
+  const current =
+    status?.current && !status.current.canRenew && status.current.package.priceCents > 0
+      ? status.current
+      : null
   // A paid subscription in force can change to another package; the current one cannot be chosen.
-  const canChange = !!current && current.package.priceCents > 0
+  const canChange = !!current
 
   const price = (amountCents: number, code: string) =>
     new Intl.NumberFormat(lang, {
