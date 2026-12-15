@@ -464,7 +464,7 @@ export function PackagesPage() {
               </span>
               <span className="text-end md:text-start">
                 <span className="block whitespace-nowrap text-3xl font-bold md:mt-5 md:text-4xl">
-                  {p.priceCents === 0 ? t('pricing.free') : price(p.priceCents, p.currency)}
+                  {price(p.priceCents, p.currency)}
                 </span>
                 {p.priceCents > 0 && (
                   <span className="block text-xs text-sentra-muted">
