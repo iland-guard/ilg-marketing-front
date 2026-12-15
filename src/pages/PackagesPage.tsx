@@ -252,7 +252,7 @@ export function PackagesPage() {
   useEffect(() => {
     if (!reviewing || !auth) return
     const started = Date.now()
-    const slowTimer = setTimeout(() => setSlow(true), 3 * 60_000)
+    const slowTimer = setTimeout(() => setSlow(true), 45_000)
     const timer = setInterval(async () => {
       if (Date.now() - started > 20 * 60_000) return clearInterval(timer)
       try {
@@ -286,7 +286,8 @@ export function PackagesPage() {
           <PayStatus
             tone="progress"
             title={t('pay.reviewTitle')}
-            text={t('pay.reviewText')}
+            text={t(slow ? 'pay.reviewSlowText' : 'pay.reviewText')}
+            action={slow ? { label: t('pay.close'), onClick: close } : undefined}
             secondary={slow ? { label: t('pay.contactSupport'), href: SUPPORT_LINK } : undefined}
           />
         )
