@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Camera, CheckCircle2, ShieldCheck } from 'lucide-react'
 import {
   BillingError,
+  cancelPlanChange,
   confirmCheckout,
   exchangeHandoff,
   fetchBillingStatus,
@@ -15,6 +16,7 @@ import {
 import { fetchPublicPackages, type PublicPackage } from '../api/packages'
 import { CardPayment, type PaymentEnd } from '../components/CardPayment'
 import { PayStatus } from '../components/PayStatus'
+import { PlanChange } from '../components/PlanChange'
 import { Sheet } from '../components/Sheet'
 import { SignIn } from '../components/SignIn'
 import { setBillingAuth, useBillingAuth } from '../hooks/useBillingAuth'
@@ -70,6 +72,8 @@ export function PackagesPage() {
   )
   const [email, setEmail] = useState('')
   const [checkout, setCheckout] = useState<InPageCheckout | null>(null)
+  // The open payment is an upgrade of the running subscription, not a first purchase.
+  const [upgrading, setUpgrading] = useState(false)
   const [outcome, setOutcome] = useState<Outcome | null>(null)
   const [slow, setSlow] = useState(false)
   const [loadError, setLoadError] = useState(false)
@@ -81,6 +85,7 @@ export function PackagesPage() {
     setBillingAuth(value)
     setStatus(null)
     setCheckout(null)
+    setUpgrading(false)
     setOutcome(null)
   }, [])
 
@@ -142,6 +147,8 @@ export function PackagesPage() {
   const list = inCurrency?.length ? inCurrency : (packages ?? [])
   const chosen = list.find((p) => p.id === chosenId) ?? null
   const current = status?.current && !status.current.canRenew ? status.current : null
+  // A paid subscription in force can change to another package; the current one cannot be chosen.
+  const canChange = !!current && current.package.priceCents > 0
 
   const price = (amountCents: number, code: string) =>
     new Intl.NumberFormat(lang, {
@@ -181,6 +188,7 @@ export function PackagesPage() {
     opening.current = null
     setChosenId(null)
     setCheckout(null)
+    setUpgrading(false)
     setOutcome(null)
     setSlow(false)
     setReload((n) => n + 1)
@@ -190,6 +198,7 @@ export function PackagesPage() {
   const retry = useCallback(() => {
     opening.current = null
     setCheckout(null)
+    setUpgrading(false)
     setOutcome(null)
   }, [])
 
@@ -247,7 +256,8 @@ export function PackagesPage() {
           ? (await confirmCheckout(auth, checkout.transactionId)).status === 'PAID'
           : false
         const billing = paid ? null : await fetchBillingStatus(auth)
-        if (paid || (billing?.current && !billing.current.canRenew)) succeeded()
+        // An upgrade is already subscribed: only its own payment settles it.
+        if (paid || (!upgrading && billing?.current && !billing.current.canRenew)) succeeded()
       } catch {
         // Asked again on the next round.
       }
@@ -256,7 +266,7 @@ export function PackagesPage() {
       clearTimeout(slowTimer)
       clearInterval(timer)
     }
-  }, [reviewing, auth, checkout, succeeded])
+  }, [reviewing, auth, checkout, upgrading, succeeded])
 
   const manage = () => {
     close()
@@ -348,7 +358,24 @@ export function PackagesPage() {
                 })}
               </p>
             )}
+            {current.scheduledPackage && current.currentPeriodEnd && (
+              <p className="text-sm text-amber-300">
+                {t('plan.scheduled', {
+                  name: current.scheduledPackage.name,
+                  date: new Date(current.currentPeriodEnd).toLocaleDateString(lang),
+                })}
+              </p>
+            )}
           </div>
+          {current.scheduledPackage && auth && (
+            <button
+              type="button"
+              onClick={() => cancelPlanChange(auth).then(close, fail)}
+              className="shrink-0 cursor-pointer text-xs text-sentra-blue-2 underline underline-offset-4"
+            >
+              {t('plan.keepCurrent')}
+            </button>
+          )}
           {startedInApp() && (
             <a href={APP_LINK} className="sentra-btn-primary shrink-0 !px-4 !py-2.5 text-sm">
               {t('pay.backToApp')}
@@ -382,7 +409,7 @@ export function PackagesPage() {
             <button
               key={p.id}
               type="button"
-              disabled={!!current}
+              disabled={!!current && !(canChange && p.id !== current.package.id)}
               onClick={() => {
                 setOutcome(null)
                 setChosenId(p.id)
@@ -417,7 +444,7 @@ export function PackagesPage() {
         {t('pricing.included')}
       </p>
 
-      {chosen && (!current || outcome) && (
+      {chosen && (!current || outcome || checkout) && (
         <Sheet
           title={t(auth ? 'pay.payment' : 'pay.signIn')}
           subtitle={auth ? undefined : t('pay.toContinue')}
@@ -426,6 +453,20 @@ export function PackagesPage() {
         >
           {outcome ? (
             finished(outcome)
+          ) : current && !checkout && auth ? (
+            <PlanChange
+              key={chosen.id}
+              auth={auth}
+              target={chosen}
+              lang={lang}
+              price={price}
+              onUpgrade={(opened) => {
+                setUpgrading(true)
+                setCheckout(opened)
+              }}
+              onScheduled={close}
+              onFail={fail}
+            />
           ) : (
             <>
               <div className="mb-4 flex items-center justify-between gap-3 rounded-2xl bg-[#151f35] p-3.5">

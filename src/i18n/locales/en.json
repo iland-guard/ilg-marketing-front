@@ -548,5 +548,23 @@
     "activeBadge": "Active",
     "packages": "Plans",
     "help": "Help and support"
+  },
+  "plan": {
+    "title": "Change plan",
+    "payNow": "Pay now",
+    "startsOn": "Starts on",
+    "newMonthly": "Every following month",
+    "nextBilling": "Next billing date",
+    "upgradeNote": "You pay the price difference for the rest of this billing period. Your new camera limit starts as soon as the payment is confirmed. Your billing date does not change.",
+    "downgradeNote": "Your current plan stays until {{date}}. Nothing is charged now and the current period is not refunded.",
+    "overLimit": "You have {{used}} cameras, more than the {{limit}} in this plan. No camera is removed, but you cannot add more until you are below the limit.",
+    "confirmUpgrade": "Confirm and pay",
+    "confirmDowngrade": "Confirm the change",
+    "scheduled": "Scheduled: {{name}} from {{date}}",
+    "keepCurrent": "Keep my current plan",
+    "failed": "We could not complete this. Nothing was changed or charged.",
+    "unavailable": "A plan change is not available right now.",
+    "inProgress": "A payment for this change is already open. Try again in a few minutes.",
+    "scheduledDone": "The change is scheduled"
   }
 }

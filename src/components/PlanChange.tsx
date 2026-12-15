@@ -1,0 +1,136 @@
+import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { Camera } from 'lucide-react'
+import {
+  BillingError,
+  fetchPlanChangePreview,
+  openUpgrade,
+  scheduleDowngrade,
+  type InPageCheckout,
+  type PlanChangePreview,
+} from '../api/billing'
+import type { PublicPackage } from '../api/packages'
+
+/**
+ * What changing to another package means, shown before anything is confirmed.
+ * An upgrade is paid now (the difference for the rest of the period); a downgrade
+ * starts at the next renewal with nothing charged and no refund.
+ */
+export function PlanChange({
+  auth,
+  target,
+  lang,
+  price,
+  onUpgrade,
+  onScheduled,
+  onFail,
+}: {
+  auth: string
+  target: PublicPackage
+  lang: string | undefined
+  price: (amountCents: number, currency: string) => string
+  onUpgrade: (checkout: InPageCheckout) => void
+  onScheduled: () => void
+  onFail: (cause: unknown) => void
+}) {
+  const { t } = useTranslation()
+  const [preview, setPreview] = useState<PlanChangePreview | 'unavailable' | null>(null)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  useEffect(() => {
+    let cancelled = false
+    fetchPlanChangePreview(auth, target.id).then(
+      (value) => !cancelled && setPreview(value),
+      (cause) => {
+        if (cancelled) return
+        if (cause instanceof BillingError && cause.status === 409) return setPreview('unavailable')
+        onFail(cause)
+      },
+    )
+    return () => {
+      cancelled = true
+    }
+  }, [auth, target.id, onFail])
+
+  const date = (iso: string) => new Date(iso).toLocaleDateString(lang)
+
+  const confirm = async () => {
+    if (busy || !preview || preview === 'unavailable') return
+    setBusy(true)
+    setError(null)
+    try {
+      if (preview.kind === 'UPGRADE') onUpgrade(await openUpgrade(auth, target.id))
+      else {
+        await scheduleDowngrade(auth, target.id)
+        onScheduled()
+      }
+    } catch (cause) {
+      const code = cause instanceof BillingError ? cause.code : undefined
+      if (code === 'BILLING_UPGRADE_IN_PROGRESS') setError(t('plan.inProgress'))
+      else if (code === 'BILLING_PLAN_CHANGE_NOT_AVAILABLE') setError(t('plan.unavailable'))
+      else if (cause instanceof BillingError && cause.status === 401) onFail(cause)
+      else setError(t('plan.failed'))
+      setBusy(false)
+    }
+  }
+
+  if (preview === null) {
+    return <p className="py-6 text-center text-sm text-sentra-muted">{t('pay.preparing')}</p>
+  }
+  if (preview === 'unavailable' || preview.kind === 'SAME') {
+    return <p className="py-6 text-center text-sm text-sentra-muted">{t('plan.unavailable')}</p>
+  }
+
+  const upgrade = preview.kind === 'UPGRADE'
+  const row = (label: string, value: string) => (
+    <div className="flex items-center justify-between gap-3 py-2 text-sm">
+      <span className="text-sentra-muted">{label}</span>
+      <span className="font-semibold">{value}</span>
+    </div>
+  )
+
+  return (
+    <div>
+      <div className="mb-4 flex items-center justify-between gap-3 rounded-2xl bg-[#151f35] p-3.5">
+        <span>
+          <span className="block font-semibold">{target.name}</span>
+          <span className="flex items-center gap-1.5 text-xs text-sentra-muted">
+            <Camera className="size-3.5 text-sentra-blue-2" aria-hidden />
+            {t('pricing.upTo', { cameras: target.maxCameras })}
+          </span>
+        </span>
+        <span className="text-xl font-bold whitespace-nowrap">
+          {price(preview.newMonthlyPriceCents, preview.currency)}
+          <span className="text-xs font-normal text-sentra-muted"> {t('pricing.perMonth')}</span>
+        </span>
+      </div>
+
+      <div className="divide-y divide-sentra-line rounded-2xl border border-sentra-line px-4">
+        {upgrade
+          ? row(t('plan.payNow'), price(preview.immediateAmountCents, preview.currency))
+          : row(t('plan.startsOn'), date(preview.effectiveAt))}
+        {row(t('plan.newMonthly'), price(preview.newMonthlyPriceCents, preview.currency))}
+        {row(t('plan.nextBilling'), date(preview.nextBillingDate))}
+      </div>
+
+      <p className="mt-3 text-xs leading-relaxed text-sentra-muted">
+        {upgrade ? t('plan.upgradeNote') : t('plan.downgradeNote', { date: date(preview.effectiveAt) })}
+      </p>
+      {preview.camerasOverNewLimit > 0 && (
+        <p role="alert" className="mt-3 rounded-xl bg-amber-300/10 p-3 text-xs leading-relaxed text-amber-300">
+          {t('plan.overLimit', { used: preview.camerasUsed, limit: preview.newMaxCameras })}
+        </p>
+      )}
+      {error && (
+        <p role="alert" className="mt-3 text-center text-sm text-amber-300">
+          {error}
+        </p>
+      )}
+
+      <button type="button" onClick={confirm} disabled={busy} className="sentra-btn-primary mt-5 h-12 w-full disabled:opacity-60">
+        {upgrade ? t('plan.confirmUpgrade') : t('plan.confirmDowngrade')}
+      </button>
+    </div>
+  )
+}

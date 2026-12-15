@@ -15,6 +15,8 @@ export type BillingStatus = {
     package: PublicPackage
     currentPeriodEnd: string | null
     canRenew: boolean
+    /** A lower package that starts at the next renewal. */
+    scheduledPackage: PublicPackage | null
   } | null
 }
 
@@ -153,3 +155,33 @@ export const confirmCheckout = (
     `/billing/me/checkout/${encodeURIComponent(transactionId)}/confirm`,
     { auth, body: report ?? {} },
   )
+
+/** What a change to this package costs and means, worked out by the server. */
+export type PlanChangePreview = {
+  kind: 'UPGRADE' | 'DOWNGRADE' | 'SAME'
+  currency: string
+  immediateAmountCents: number
+  newMonthlyPriceCents: number
+  newMaxCameras: number
+  effectiveAt: string
+  nextBillingDate: string
+  camerasUsed: number
+  camerasOverNewLimit: number
+}
+
+export const fetchPlanChangePreview = (auth: string, packageId: string) =>
+  request<PlanChangePreview>(
+    `/billing/me/plan-change-preview?packageId=${encodeURIComponent(packageId)}`,
+    { auth },
+  )
+
+/** Opens the payment of an upgrade; the package changes only after it is verified. */
+export const openUpgrade = (auth: string, packageId: string) =>
+  request<InPageCheckout>('/billing/me/upgrade/in-page', { auth, body: { packageId } })
+
+/** A downgrade: the lower package starts at the next renewal. */
+export const scheduleDowngrade = (auth: string, packageId: string) =>
+  request<{ success: boolean }>('/billing/me/plan-change', { auth, body: { packageId } })
+
+export const cancelPlanChange = (auth: string) =>
+  request<{ success: boolean }>('/billing/me/plan-change/cancel', { auth, body: {} })
