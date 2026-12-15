@@ -22,6 +22,13 @@ export function AccountButton({ lang }: { lang: string }) {
   const auth = useBillingAuth()
   const [open, setOpen] = useState(false)
 
+  // The purchase screens send people here to manage the subscription.
+  useEffect(() => {
+    const show = () => setOpen(true)
+    window.addEventListener('sentra:open-account', show)
+    return () => window.removeEventListener('sentra:open-account', show)
+  }, [])
+
   return (
     <>
       <button

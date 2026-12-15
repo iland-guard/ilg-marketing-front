@@ -132,8 +132,24 @@ export const openCheckout = (
   },
 ) => request<InPageCheckout>('/billing/me/checkout/in-page', { auth, body })
 
-export const confirmCheckout = (auth: string, transactionId: string) =>
-  request<{ status: 'PAID' | 'PENDING' }>(
+/** The card script's technical answer when a payment did not go through. No card data. */
+export type SdkReport = {
+  sessionToken: string
+  sdkResult?: string
+  sdkErrorCode?: string
+  sdkReason?: string
+}
+
+/**
+ * PAID: confirmed. NOT_PAID: Nuvei itself says nothing was charged. PENDING: not
+ * known yet. Only NOT_PAID may be shown as "not charged".
+ */
+export const confirmCheckout = (
+  auth: string,
+  transactionId: string,
+  report?: SdkReport,
+) =>
+  request<{ status: 'PAID' | 'PENDING' | 'NOT_PAID' }>(
     `/billing/me/checkout/${encodeURIComponent(transactionId)}/confirm`,
-    { auth, body: {} },
+    { auth, body: report ?? {} },
   )

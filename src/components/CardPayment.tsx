@@ -2,47 +2,17 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Lock } from 'lucide-react'
 import type { InPageCheckout } from '../api/billing'
+import {
+  loadNuveiSdk,
+  type CardField,
+  type NuveiClient,
+  type PaymentResult,
+} from '../api/nuveiSdk'
 
-const SDK_URL =
-  'https://cdn.safecharge.com/safecharge_resources/v1/websdk/safecharge.js'
-
-type CardField = {
-  attach: (element: HTMLElement) => void
-  destroy?: () => void
-}
-
-type PaymentResult = { result?: string; errorDescription?: string }
-
-type NuveiClient = {
-  fields: (options: Record<string, unknown>) => {
-    create: (type: string, options: Record<string, unknown>) => CardField
-  }
-  createPayment: (
-    params: Record<string, unknown>,
-    callback: (result: PaymentResult) => void,
-  ) => void
-}
-
-declare global {
-  interface Window {
-    SafeCharge?: (options: Record<string, unknown>) => NuveiClient
-  }
-}
-
-/** The card fields come from Nuvei's own script, so card numbers never reach us. */
-function loadSdk(): Promise<void> {
-  if (window.SafeCharge) return Promise.resolve()
-  return new Promise((resolve, reject) => {
-    const script = document.createElement('script')
-    script.src = SDK_URL
-    script.onload = () => resolve()
-    script.onerror = () => {
-      script.remove()
-      reject(new Error('Payment script failed to load'))
-    }
-    document.head.appendChild(script)
-  })
-}
+/** How a payment attempt ended, as far as the card script can tell. */
+export type PaymentEnd =
+  | { kind: 'approved' }
+  | { kind: 'failed'; result: string; code: string; reason: string; cancelled: boolean }
 
 const FIELD_STYLE = {
   base: { color: '#ffffff', fontSize: '16px', '::placeholder': { color: '#6b7a90' } },
@@ -52,17 +22,26 @@ const FIELD_STYLE = {
 /** An account opened by SMS is named after its phone: that is not a card holder. */
 const holderName = (name: string) => (/^[+\d\s-]*$|^sms-/.test(name) ? '' : name)
 
+const endOf = (result: PaymentResult): PaymentEnd =>
+  result.result === 'APPROVED' || result.result === 'PENDING'
+    ? { kind: 'approved' }
+    : {
+        kind: 'failed',
+        result: String(result.result ?? ''),
+        code: String(result.errCode ?? ''),
+        reason: String(result.errorDescription ?? ''),
+        cancelled: result.cancelled === true,
+      }
+
 export function CardPayment({
   checkout,
   price,
-  onApproved,
-  checkResult,
+  onEnded,
 }: {
   checkout: InPageCheckout
   price: string
-  onApproved: () => void
-  /** What the server knows about this payment, when the page cannot tell. */
-  checkResult: () => Promise<'paid' | 'unpaid' | 'unknown'>
+  /** Called once per payment attempt, when the card script has its answer. */
+  onEnded: (end: PaymentEnd) => void
 }) {
   const { t, i18n } = useTranslation()
   const numberRef = useRef<HTMLDivElement>(null)
@@ -70,6 +49,8 @@ export function CardPayment({
   const cvcRef = useRef<HTMLDivElement>(null)
   const client = useRef<NuveiClient | null>(null)
   const card = useRef<CardField | null>(null)
+  // A second tap, or a second answer of the script, must never start or end a payment twice.
+  const submitted = useRef(false)
   const [ready, setReady] = useState(false)
   const [paying, setPaying] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -78,7 +59,7 @@ export function CardPayment({
   useEffect(() => {
     let cancelled = false
     const mounted: CardField[] = []
-    loadSdk().then(
+    loadNuveiSdk().then(
       () => {
         if (cancelled || !window.SafeCharge) return
         client.current = window.SafeCharge({
@@ -106,15 +87,20 @@ export function CardPayment({
     )
     return () => {
       cancelled = true
+      client.current = null
+      card.current = null
+      setReady(false)
       for (const field of mounted) field.destroy?.()
     }
   }, [checkout, i18n.language, t])
 
   const pay = () => {
-    if (!client.current || !card.current || !name.trim()) return
+    if (submitted.current || !client.current || !card.current || !name.trim()) return
+    submitted.current = true
     setPaying(true)
     setError(null)
     const [firstName, ...rest] = name.trim().split(/\s+/)
+    let answered = false
     client.current.createPayment(
       {
         sessionToken: checkout.sessionToken,
@@ -128,24 +114,9 @@ export function CardPayment({
         },
       },
       (result) => {
-        if (result.result === 'APPROVED' || result.result === 'PENDING') {
-          onApproved()
-          return
-        }
-        const declined = [t('pay.declined'), result.errorDescription]
-          .filter(Boolean)
-          .join(' — ')
-        const retry = () => {
-          setPaying(false)
-          setError(declined)
-        }
-        if (result.result === 'DECLINED') return retry()
-        // An error says nothing about the money: another try only once it is known.
-        void checkResult().then((known) => {
-          if (known === 'paid') return onApproved()
-          if (known === 'unpaid') return retry()
-          setError(t('pay.unknown'))
-        })
+        if (answered) return
+        answered = true
+        onEnded(endOf(result))
       },
     )
   }
@@ -193,14 +164,14 @@ export function CardPayment({
           className="sentra-field"
         />
       </label>
-      {error && <p className="text-sm text-red-300">{error}</p>}
+      {error && <p className="text-sm text-amber-300">{error}</p>}
       <button
         type="submit"
         disabled={!ready || paying || !name.trim()}
         className="sentra-btn-primary h-12 w-full disabled:opacity-50"
       >
         <Lock className="size-4" />
-        {paying && !error ? t('pay.paying') : t('pay.pay', { price })}
+        {paying ? t('pay.paying') : t('pay.pay', { price })}
       </button>
       <p className="text-center text-xs text-sentra-muted">{t('pay.secure')}</p>
     </form>

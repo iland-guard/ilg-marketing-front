@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { Camera, CheckCircle2, ShieldCheck } from 'lucide-react'
 import {
   BillingError,
   confirmCheckout,
@@ -12,17 +13,49 @@ import {
   type InPageCheckout,
 } from '../api/billing'
 import { fetchPublicPackages, type PublicPackage } from '../api/packages'
-import { CardPayment } from '../components/CardPayment'
+import { CardPayment, type PaymentEnd } from '../components/CardPayment'
+import { PayStatus } from '../components/PayStatus'
 import { Sheet } from '../components/Sheet'
 import { SignIn } from '../components/SignIn'
 import { setBillingAuth, useBillingAuth } from '../hooks/useBillingAuth'
 import { useScrollOnEnter } from '../hooks/useScrollOnEnter'
 
 const APP_LINK = 'sentraai://subscription'
+const SUPPORT_LINK = 'mailto:support@sentraai.ai'
+const FROM_APP_KEY = 'sentra_from_app'
+/** The purchase began in the app when the app opened this page with its one-time code. */
+const startedInApp = () => sessionStorage.getItem(FROM_APP_KEY) === '1'
 
 /** Israel is billed in shekels, everyone else in dollars; the server decides again. */
 const currencyFor = (country?: string | null, lang?: string) =>
   country ? (country === 'IL' ? 'ILS' : 'USD') : lang === 'he' ? 'ILS' : 'USD'
+
+type Why = 'auth' | 'declined' | 'start'
+
+/**
+ * Where the purchase stands once the card script has answered.
+ * - review: sent, or unsettled; the page keeps asking and takes no second payment.
+ * - failed: shown only with `verified` when Nuvei itself said nothing was charged.
+ */
+type Outcome =
+  | { kind: 'confirming' }
+  | { kind: 'review' }
+  | { kind: 'success' }
+  | { kind: 'failed'; why: Why; verified: boolean }
+  | { kind: 'suspended' }
+  | { kind: 'subscribed' }
+
+const whyFailed = (end: Extract<PaymentEnd, { kind: 'failed' }>): Why => {
+  if (end.result === 'DECLINED') return 'declined'
+  if (
+    end.cancelled ||
+    end.code === '1157' ||
+    /authenticat|3d.?secure|not verified/i.test(end.reason)
+  ) {
+    return 'auth'
+  }
+  return 'start'
+}
 
 export function PackagesPage() {
   const { t } = useTranslation()
@@ -31,13 +64,15 @@ export function PackagesPage() {
   const auth = useBillingAuth()
   const [status, setStatus] = useState<BillingStatus | null>(null)
   const [packages, setPackages] = useState<PublicPackage[] | null>(null)
+  const [reload, setReload] = useState(0)
   const [chosenId, setChosenId] = useState<string | null>(() =>
     new URLSearchParams(window.location.search).get('package'),
   )
   const [email, setEmail] = useState('')
   const [checkout, setCheckout] = useState<InPageCheckout | null>(null)
-  const [paid, setPaid] = useState<'no' | 'confirming' | 'yes' | 'later'>('no')
-  const [error, setError] = useState<string | null>(null)
+  const [outcome, setOutcome] = useState<Outcome | null>(null)
+  const [slow, setSlow] = useState(false)
+  const [loadError, setLoadError] = useState(false)
   // One checkout is opened per chosen package, also when effects run twice.
   const opening = useRef<string | null>(null)
 
@@ -46,29 +81,29 @@ export function PackagesPage() {
     setBillingAuth(value)
     setStatus(null)
     setCheckout(null)
-    setError(null)
+    setOutcome(null)
   }, [])
 
+  /** A refused or failed request: what the customer sees, never a raw error. */
   const fail = useCallback(
     (cause: unknown) => {
       const known = cause instanceof BillingError ? cause : null
       // A session that ran out: the sheet simply asks to sign in again.
       if (known?.status === 401) return signIn(null)
-      const refused: Record<string, string> = {
-        BILLING_ALREADY_SUBSCRIBED: 'pay.alreadySubscribed',
-        BILLING_ACCOUNT_SUSPENDED: 'pay.suspended',
-      }
-      setError(t(refused[known?.code ?? ''] ?? 'pay.failed'))
+      const code = known?.code
+      if (code === 'BILLING_ALREADY_SUBSCRIBED') return setOutcome({ kind: 'subscribed' })
+      if (code === 'BILLING_ACCOUNT_SUSPENDED') return setOutcome({ kind: 'suspended' })
+      if (code === 'BILLING_PAYMENT_IN_PROGRESS') return setOutcome({ kind: 'review' })
+      setOutcome({ kind: 'failed', why: 'start', verified: false })
     },
-    [signIn, t],
+    [signIn],
   )
 
   // The app opens this page with a one-time code, so nobody signs in twice.
   useEffect(() => {
-    const code = new URLSearchParams(window.location.hash.slice(1)).get(
-      'handoff',
-    )
+    const code = new URLSearchParams(window.location.hash.slice(1)).get('handoff')
     if (!code) return
+    sessionStorage.setItem(FROM_APP_KEY, '1')
     window.history.replaceState(
       null,
       '',
@@ -87,15 +122,20 @@ export function PackagesPage() {
     load.then(
       ([list, billing]) => {
         if (cancelled) return
+        setLoadError(false)
         setPackages(list)
         setStatus(billing)
       },
-      (cause) => !cancelled && fail(cause),
+      (cause) => {
+        if (cancelled) return
+        if (cause instanceof BillingError && cause.status === 401) return signIn(null)
+        setLoadError(true)
+      },
     )
     return () => {
       cancelled = true
     }
-  }, [auth, fail])
+  }, [auth, reload, signIn])
 
   const currency = currencyFor(status?.billingCountry, lang)
   const inCurrency = packages?.filter((p) => p.currency === currency)
@@ -114,7 +154,6 @@ export function PackagesPage() {
     (packageId: string, packageCurrency: string, billingEmail?: string) => {
       if (!auth || opening.current === packageId) return
       opening.current = packageId
-      setError(null)
       openCheckout(auth, {
         packageId,
         language: lang === 'he' ? 'he' : 'en',
@@ -134,131 +173,238 @@ export function PackagesPage() {
 
   // Signed in and nothing to ask: the card fields open by themselves.
   useEffect(() => {
-    if (!chosen || !status || status.needsEmail || current || checkout) return
+    if (!chosen || !status || status.needsEmail || current || checkout || outcome) return
     toCard(chosen.id, chosen.currency)
-  }, [chosen, status, current, checkout, toCard])
+  }, [chosen, status, current, checkout, outcome, toCard])
 
   const close = useCallback(() => {
     opening.current = null
     setChosenId(null)
     setCheckout(null)
-    setError(null)
+    setOutcome(null)
+    setSlow(false)
+    setReload((n) => n + 1)
+  }, [])
+
+  /** Another payment attempt: a fresh checkout, never the one that just ended. */
+  const retry = useCallback(() => {
+    opening.current = null
+    setCheckout(null)
+    setOutcome(null)
+  }, [])
+
+  const succeeded = useCallback(() => {
+    setOutcome({ kind: 'success' })
+    setReload((n) => n + 1)
   }, [])
 
   /** Nuvei approved on the page; our server asks Nuvei itself before activating. */
-  const confirm = async () => {
+  const waitForPayment = async () => {
     if (!auth || !checkout) return
-    setPaid('confirming')
-    for (let attempt = 0; attempt < 10; attempt += 1) {
+    setOutcome({ kind: 'confirming' })
+    for (let attempt = 0; attempt < 8; attempt += 1) {
       try {
         const result = await confirmCheckout(auth, checkout.transactionId)
-        if (result.status === 'PAID') return setPaid('yes')
+        if (result.status === 'PAID') return succeeded()
       } catch {
         // Asked again below.
       }
       await new Promise((resolve) => setTimeout(resolve, 3000))
     }
-    setPaid('later')
+    setOutcome({ kind: 'review' })
   }
 
-  const checkResult = async () => {
-    if (!auth || !checkout) return 'unknown' as const
-    try {
-      const result = await confirmCheckout(auth, checkout.transactionId)
-      return result.status === 'PAID' ? ('paid' as const) : ('unpaid' as const)
-    } catch {
-      return 'unknown' as const
+  const ended = (end: PaymentEnd) => {
+    if (!auth || !checkout) return
+    if (end.kind === 'approved') return void waitForPayment()
+    setOutcome({ kind: 'confirming' })
+    confirmCheckout(auth, checkout.transactionId, {
+      sessionToken: checkout.sessionToken,
+      sdkResult: end.result,
+      sdkErrorCode: end.code,
+      sdkReason: end.reason.slice(0, 200),
+    }).then(
+      ({ status: known }) =>
+        known === 'PAID'
+          ? succeeded()
+          : known === 'NOT_PAID'
+            ? setOutcome({ kind: 'failed', why: whyFailed(end), verified: true })
+            : setOutcome({ kind: 'review' }),
+      () => setOutcome({ kind: 'review' }),
+    )
+  }
+
+  // A payment whose result is not known: ask again, until it is, with no second payment.
+  const reviewing = outcome?.kind === 'review'
+  useEffect(() => {
+    if (!reviewing || !auth) return
+    const started = Date.now()
+    const slowTimer = setTimeout(() => setSlow(true), 3 * 60_000)
+    const timer = setInterval(async () => {
+      if (Date.now() - started > 20 * 60_000) return clearInterval(timer)
+      try {
+        const paid = checkout
+          ? (await confirmCheckout(auth, checkout.transactionId)).status === 'PAID'
+          : false
+        const billing = paid ? null : await fetchBillingStatus(auth)
+        if (paid || (billing?.current && !billing.current.canRenew)) succeeded()
+      } catch {
+        // Asked again on the next round.
+      }
+    }, 8000)
+    return () => {
+      clearTimeout(slowTimer)
+      clearInterval(timer)
+    }
+  }, [reviewing, auth, checkout, succeeded])
+
+  const manage = () => {
+    close()
+    window.dispatchEvent(new Event('sentra:open-account'))
+  }
+
+  const finished = (o: Outcome) => {
+    switch (o.kind) {
+      case 'confirming':
+        return <PayStatus tone="progress" title={t('pay.confirmingTitle')} text={t('pay.confirmingText')} />
+      case 'review':
+        return (
+          <PayStatus
+            tone="progress"
+            title={t('pay.reviewTitle')}
+            text={t('pay.reviewText')}
+            secondary={slow ? { label: t('pay.contactSupport'), href: SUPPORT_LINK } : undefined}
+          />
+        )
+      case 'success':
+        return (
+          <PayStatus
+            tone="success"
+            title={t('pay.successTitle')}
+            text={t('pay.successText')}
+            action={
+              startedInApp()
+                ? { label: t('pay.backToApp'), href: APP_LINK }
+                : { label: t('pay.manage'), onClick: manage }
+            }
+          />
+        )
+      case 'subscribed':
+        return (
+          <PayStatus
+            tone="success"
+            title={t('pay.subscribedTitle')}
+            text={t('pay.subscribedText')}
+            action={
+              startedInApp()
+                ? { label: t('pay.backToApp'), href: APP_LINK }
+                : { label: t('pay.manage'), onClick: manage }
+            }
+          />
+        )
+      case 'suspended':
+        return (
+          <PayStatus
+            tone="warning"
+            title={t('pay.suspendedTitle')}
+            text={t('pay.suspendedText')}
+            action={{ label: t('pay.contactSupport'), href: SUPPORT_LINK }}
+          />
+        )
+      case 'failed':
+        return (
+          <PayStatus
+            tone="warning"
+            title={t(`pay.${o.why}Title`)}
+            text={t(`pay.${o.why}Text`)}
+            note={o.verified ? t('pay.notCharged') : undefined}
+            action={{ label: t(`pay.${o.why}Action`), onClick: retry }}
+            secondary={{ label: t('pay.contactSupport'), href: SUPPORT_LINK }}
+          />
+        )
     }
   }
 
-  const done = paid !== 'no' && (
-    <div className="py-6 text-center">
-      <p className="text-2xl font-bold">
-        {t(
-          paid === 'yes'
-            ? 'pay.success'
-            : paid === 'later'
-              ? 'pay.later'
-              : 'pay.confirming',
-        )}
-      </p>
-      {paid !== 'confirming' && (
-        <a href={APP_LINK} className="sentra-btn-primary mt-6 w-full">
-          {t('pay.backToApp')}
-        </a>
-      )}
-    </div>
-  )
-
   return (
     <section className="mx-auto max-w-4xl px-4 py-10 md:py-16">
-      <h1 className="text-center text-2xl font-bold md:text-4xl">
+      <h1 className="text-center text-3xl font-bold tracking-tight md:text-5xl">
         {t('pricing.title')}
       </h1>
-      <p className="mt-2 text-center text-sm text-sentra-muted md:text-base">
+      <p className="mx-auto mt-3 max-w-xl text-center text-sm leading-relaxed text-sentra-muted md:text-base">
         {t('pricing.subtitle')}
       </p>
 
       {current && (
-        <div className="mx-auto mt-6 max-w-md rounded-2xl border-2 border-sentra-blue bg-sentra-panel p-4 text-center">
-          <p className="font-semibold">
-            {t('pay.active')}: {current.package.name}
-          </p>
-          {current.currentPeriodEnd && (
-            <p className="text-sm text-sentra-muted">
-              {t('pay.until', {
-                date: new Date(current.currentPeriodEnd).toLocaleDateString(
-                  lang,
-                ),
-              })}
+        <div className="mx-auto mt-8 flex max-w-md items-center gap-4 rounded-3xl border border-green-400/30 bg-gradient-to-b from-green-400/10 to-transparent p-5">
+          <CheckCircle2 className="size-9 shrink-0 text-green-400" aria-hidden />
+          <div className="min-w-0 flex-1">
+            <p className="font-semibold">
+              {t('pay.active')}: {current.package.name}
             </p>
+            {current.currentPeriodEnd && (
+              <p className="text-sm text-sentra-muted">
+                {t('pay.until', {
+                  date: new Date(current.currentPeriodEnd).toLocaleDateString(lang),
+                })}
+              </p>
+            )}
+          </div>
+          {startedInApp() && (
+            <a href={APP_LINK} className="sentra-btn-primary shrink-0 !px-4 !py-2.5 text-sm">
+              {t('pay.backToApp')}
+            </a>
           )}
-          <a href={APP_LINK} className="sentra-btn-primary mt-3 w-full">
-            {t('pay.backToApp')}
-          </a>
         </div>
       )}
 
       {packages === null ? (
-        <p className="mt-10 text-center text-sm text-sentra-muted">
-          {error ?? t('pricing.loading')}
+        <p className="mt-12 text-center text-sm text-sentra-muted">
+          {loadError ? (
+            <>
+              {t('pricing.loadFailed')}{' '}
+              <button
+                type="button"
+                onClick={() => setReload((n) => n + 1)}
+                className="cursor-pointer text-sentra-blue-2 underline underline-offset-4"
+              >
+                {t('pay.tryAgain')}
+              </button>
+            </>
+          ) : (
+            t('pricing.loading')
+          )}
         </p>
       ) : list.length === 0 ? (
-        <p className="mt-10 text-center text-sentra-muted">
-          {t('pricing.empty')}
-        </p>
+        <p className="mt-12 text-center text-sentra-muted">{t('pricing.empty')}</p>
       ) : (
-        <div className="mx-auto mt-8 grid max-w-md gap-3 md:max-w-none md:grid-cols-3 md:gap-4">
+        <div className="mx-auto mt-10 grid max-w-md gap-4 md:max-w-none md:grid-cols-3">
           {list.map((p) => (
             <button
               key={p.id}
               type="button"
               disabled={!!current}
               onClick={() => {
-                setPaid('no')
+                setOutcome(null)
                 setChosenId(p.id)
               }}
-              className="group flex cursor-pointer items-center justify-between gap-3 rounded-3xl border border-sentra-line bg-gradient-to-b from-sentra-panel-2 to-sentra-panel p-5 text-start transition hover:border-sentra-blue active:scale-[0.98] disabled:cursor-default disabled:opacity-60 md:flex-col md:items-stretch md:p-6"
+              className="group relative flex cursor-pointer items-center justify-between gap-4 overflow-hidden rounded-3xl border border-sentra-line bg-gradient-to-b from-sentra-panel-2 to-sentra-panel p-5 text-start transition duration-200 hover:-translate-y-0.5 hover:border-sentra-blue/60 hover:shadow-[0_18px_50px_rgba(19,155,255,0.14)] active:scale-[0.98] disabled:cursor-default disabled:opacity-60 disabled:hover:translate-y-0 md:flex-col md:items-stretch md:p-7"
             >
               <span>
                 <span className="block text-lg font-semibold">{p.name}</span>
-                <span className="block text-sm text-sentra-muted">
+                <span className="mt-1 flex items-center gap-1.5 text-sm text-sentra-muted">
+                  <Camera className="size-4 text-sentra-blue-2" aria-hidden />
                   {t('pricing.upTo', { cameras: p.maxCameras })}
                 </span>
               </span>
               <span className="text-end md:text-start">
-                <span className="block whitespace-nowrap text-2xl font-bold md:mt-4 md:text-4xl">
+                <span className="block whitespace-nowrap text-3xl font-bold md:mt-5 md:text-4xl">
                   {price(p.priceCents, p.currency)}
                 </span>
                 <span className="block text-xs text-sentra-muted">
-                  {t(
-                    p.billingCycle === 'YEARLY'
-                      ? 'pricing.perYear'
-                      : 'pricing.perMonth',
-                  )}
+                  {t(p.billingCycle === 'YEARLY' ? 'pricing.perYear' : 'pricing.perMonth')}
                 </span>
               </span>
-              <span className="hidden rounded-full bg-sentra-blue py-2 text-center text-sm font-semibold md:mt-5 md:block">
+              <span className="hidden rounded-xl bg-sentra-blue py-2.5 text-center text-sm font-semibold transition group-hover:brightness-110 md:mt-6 md:block">
                 {t('pay.choose')}
               </span>
             </button>
@@ -266,28 +412,27 @@ export function PackagesPage() {
         </div>
       )}
 
-      <p className="mt-6 text-center text-sm text-sentra-muted">
+      <p className="mt-8 flex items-center justify-center gap-2 text-center text-sm text-sentra-muted">
+        <ShieldCheck className="size-4 shrink-0 text-sentra-blue-2" aria-hidden />
         {t('pricing.included')}
       </p>
 
-      {chosen && !current && (
+      {chosen && (!current || outcome) && (
         <Sheet
           title={t(auth ? 'pay.payment' : 'pay.signIn')}
           subtitle={auth ? undefined : t('pay.toContinue')}
           closeLabel={t('pay.close')}
           onClose={close}
         >
-          {done || (
+          {outcome ? (
+            finished(outcome)
+          ) : (
             <>
               <div className="mb-4 flex items-center justify-between gap-3 rounded-2xl bg-[#151f35] p-3.5">
                 <span>
                   <span className="block font-semibold">{chosen.name}</span>
                   <span className="block text-xs text-sentra-muted">
-                    {t(
-                      chosen.billingCycle === 'YEARLY'
-                        ? 'pricing.perYear'
-                        : 'pricing.perMonth',
-                    )}
+                    {t(chosen.billingCycle === 'YEARLY' ? 'pricing.perYear' : 'pricing.perMonth')}
                     {' · '}
                     {t('pricing.upTo', { cameras: chosen.maxCameras })}
                   </span>
@@ -296,9 +441,6 @@ export function PackagesPage() {
                   {price(chosen.priceCents, chosen.currency)}
                 </span>
               </div>
-              {error && (
-                <p className="mb-3 text-center text-sm text-red-300">{error}</p>
-              )}
               {!auth ? (
                 <SignIn onSignedIn={signIn} />
               ) : checkout ? (
@@ -306,8 +448,7 @@ export function PackagesPage() {
                   key={checkout.transactionId}
                   checkout={checkout}
                   price={price(checkout.amountCents, checkout.currency)}
-                  onApproved={() => void confirm()}
-                  checkResult={checkResult}
+                  onEnded={ended}
                 />
               ) : status?.needsEmail ? (
                 <form
@@ -334,11 +475,9 @@ export function PackagesPage() {
                   </button>
                 </form>
               ) : (
-                !error && (
-                  <p className="py-6 text-center text-sm text-sentra-muted">
-                    {t('pay.preparing')}
-                  </p>
-                )
+                <p className="py-6 text-center text-sm text-sentra-muted">
+                  {t('pay.preparing')}
+                </p>
               )}
             </>
           )}
