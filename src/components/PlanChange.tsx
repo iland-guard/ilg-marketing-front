@@ -13,8 +13,9 @@ import type { PublicPackage } from '../api/packages'
 
 /**
  * What changing to another package means, shown before anything is confirmed.
- * An upgrade is paid now (the difference for the rest of the period); a downgrade
- * starts at the next renewal with nothing charged and no refund.
+ * An upgrade is paid now (the difference for the rest of the period). A downgrade, and any change
+ * between a monthly and a yearly package, starts at the next renewal with nothing charged now and no
+ * refund: the renewal charges the new package's own price for its own billing period.
  */
 export function PlanChange({
   auth,
@@ -107,15 +108,24 @@ export function PlanChange({
       </div>
 
       <div className="divide-y divide-sentra-line rounded-2xl border border-sentra-line px-4">
-        {upgrade
-          ? row(t('plan.payNow'), price(preview.immediateAmountCents, preview.currency))
-          : row(t('plan.startsOn'), date(preview.effectiveAt))}
+        {upgrade ? (
+          row(t('plan.payNow'), price(preview.immediateAmountCents, preview.currency))
+        ) : (
+          <>
+            {row(t('plan.startsOn'), date(preview.effectiveAt))}
+            {row(t('plan.payNow'), price(0, preview.currency))}
+          </>
+        )}
         {row(t(target.billingCycle === 'YEARLY' ? 'plan.newYearly' : 'plan.newMonthly'), price(preview.newMonthlyPriceCents, preview.currency))}
-        {row(t('plan.nextBilling'), date(preview.nextBillingDate))}
+        {upgrade && row(t('plan.nextBilling'), date(preview.nextBillingDate))}
       </div>
 
       <p className="mt-3 text-xs leading-relaxed text-sentra-muted">
-        {upgrade ? t('plan.upgradeNote') : t('plan.downgradeNote', { date: date(preview.effectiveAt) })}
+        {upgrade
+          ? t('plan.upgradeNote')
+          : t(preview.kind === 'CYCLE_CHANGE' ? 'plan.cycleChangeNote' : 'plan.downgradeNote', {
+              date: date(preview.effectiveAt),
+            })}
       </p>
       {preview.camerasOverNewLimit > 0 && (
         <p role="alert" className="mt-3 rounded-xl bg-amber-300/10 p-3 text-xs leading-relaxed text-amber-300">

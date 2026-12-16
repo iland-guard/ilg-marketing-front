@@ -431,6 +431,7 @@ export function PackagesPage() {
               <p className="text-sm text-amber-300">
                 {t('plan.scheduled', {
                   name: current.scheduledPackage.name,
+                  price: `${price(current.scheduledPackage.priceCents, current.scheduledPackage.currency)} ${t(current.scheduledPackage.billingCycle === 'YEARLY' ? 'pricing.perYear' : 'pricing.perMonth')}`,
                   date: new Date(current.currentPeriodEnd).toLocaleDateString(lang),
                 })}
               </p>
@@ -518,7 +519,7 @@ export function PackagesPage() {
         {t('pricing.included')}
       </p>
 
-      {chosen && (!current || outcome || checkout) && (
+      {chosen && (
         <Sheet
           title={t(auth ? 'pay.payment' : 'pay.signIn')}
           subtitle={auth ? undefined : t('pay.toContinue')}

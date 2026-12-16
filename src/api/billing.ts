@@ -15,7 +15,7 @@ export type BillingStatus = {
     package: PublicPackage
     currentPeriodEnd: string | null
     canRenew: boolean
-    /** A lower package that starts at the next renewal. */
+    /** A package that starts at the next renewal (a lower one, or one of the other billing cycle). */
     scheduledPackage: PublicPackage | null
   } | null
 }
@@ -185,10 +185,12 @@ export const confirmCheckout = (
 
 /** What a change to this package costs and means, worked out by the server. */
 export type PlanChangePreview = {
-  kind: 'UPGRADE' | 'DOWNGRADE' | 'SAME'
+  kind: 'UPGRADE' | 'DOWNGRADE' | 'SAME' | 'CYCLE_CHANGE'
   currency: string
   immediateAmountCents: number
+  /** The price of every following period of the new package: a month or a year. */
   newMonthlyPriceCents: number
+  newBillingCycle: 'MONTHLY' | 'YEARLY'
   newMaxCameras: number
   effectiveAt: string
   nextBillingDate: string
