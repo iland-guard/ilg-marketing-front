@@ -8,6 +8,8 @@ export type PublicPackage = {
   priceCents: number
   currency: string
   billingCycle: 'MONTHLY' | 'YEARLY'
+  /** The package the shop marks as recommended (set per package by the staff; absent on an older server). */
+  isHighlighted?: boolean
 }
 
 /** The packages on sale, and the currency each billing country pays in, as the server has them. */

@@ -168,6 +168,8 @@ export function PackagesPage() {
   const currency = currencyFor(countryCurrencies, status?.billingCountry, lang)
   const inCurrency = packages?.filter((p) => p.currency === currency)
   const list = inCurrency?.length ? inCurrency : (packages ?? [])
+  // Every button keeps one look until some package is recommended: then the others step back.
+  const hasFeatured = list.some((p) => p.isHighlighted === true)
   const chosen = list.find((p) => p.id === chosenId) ?? null
   // The free package is a free choice, not a subscription to protect: a paid one can replace it.
   const current =
@@ -475,7 +477,10 @@ export function PackagesPage() {
         <p className="mt-12 text-center text-sentra-muted">{t('pricing.empty')}</p>
       ) : (
         <div className="mx-auto mt-10 flex max-w-md flex-col gap-4 md:max-w-none md:flex-row md:flex-wrap md:justify-center">
-          {list.map((p) => (
+          {list.map((p) => {
+            // The emphasis comes from the package itself (set by the staff), never from its name, id or place.
+            const featured = p.isHighlighted === true
+            return (
             <button
               key={p.id}
               type="button"
@@ -487,8 +492,13 @@ export function PackagesPage() {
                 setOutcome(null)
                 setChosenId(p.id)
               }}
-              className="group relative flex cursor-pointer items-center justify-between gap-4 overflow-hidden rounded-3xl border border-sentra-line bg-gradient-to-b from-sentra-panel-2 to-sentra-panel p-5 text-start transition duration-200 md:w-64 hover:-translate-y-0.5 hover:border-sentra-blue/60 hover:shadow-[0_18px_50px_rgba(19,155,255,0.14)] active:scale-[0.98] disabled:cursor-default disabled:opacity-60 disabled:hover:translate-y-0 md:flex-col md:items-stretch md:p-7"
+              className={`group relative flex cursor-pointer items-center justify-between gap-4 overflow-hidden rounded-3xl border ${featured ? 'border-sentra-blue shadow-[0_18px_60px_rgba(19,155,255,0.22)]' : 'border-sentra-line'} bg-gradient-to-b from-sentra-panel-2 to-sentra-panel p-5 text-start transition duration-200 md:w-64 hover:-translate-y-0.5 hover:border-sentra-blue/60 hover:shadow-[0_18px_50px_rgba(19,155,255,0.14)] active:scale-[0.98] disabled:cursor-default disabled:opacity-60 disabled:hover:translate-y-0 md:flex-col md:items-stretch md:p-7`}
             >
+              {featured && (
+                <span className="absolute end-5 top-0 rounded-b-xl bg-sentra-blue px-3 py-0.5 text-[11px] font-semibold">
+                  {t('pricing.recommended')}
+                </span>
+              )}
               <span>
                 <span className="block text-lg font-semibold">{p.name}</span>
                 <span className="mt-1 flex items-center gap-1.5 text-sm text-sentra-muted">
@@ -506,11 +516,18 @@ export function PackagesPage() {
                   </span>
                 )}
               </span>
-              <span className="hidden rounded-xl bg-sentra-blue py-2.5 text-center text-sm font-semibold transition group-hover:brightness-110 md:mt-6 md:block">
+              <span
+                className={`hidden rounded-xl py-2.5 text-center text-sm font-semibold transition group-hover:brightness-110 md:mt-6 md:block ${
+                  featured || !hasFeatured
+                    ? 'bg-sentra-blue'
+                    : 'border border-sentra-line bg-sentra-panel-2'
+                } ${featured ? 'shadow-[0_8px_24px_rgba(19,155,255,0.35)]' : ''}`}
+              >
                 {t('pay.choose')}
               </span>
             </button>
-          ))}
+            )
+          })}
         </div>
       )}
 
