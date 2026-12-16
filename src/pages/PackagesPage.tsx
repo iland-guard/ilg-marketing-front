@@ -8,13 +8,16 @@ import {
   confirmCheckout,
   chooseFreePackage,
   exchangeHandoff,
+  fetchBillingDetails,
   fetchBillingStatus,
   fetchMyPackages,
   openCheckout,
+  type BillingDetails,
   type BillingStatus,
   type InPageCheckout,
 } from '../api/billing'
 import { fetchPublicPackages, type PublicPackage } from '../api/packages'
+import { BillingDetailsForm, type BillingDetailsValues } from '../components/BillingDetailsForm'
 import { CardPayment, type PaymentEnd } from '../components/CardPayment'
 import { PayStatus } from '../components/PayStatus'
 import { PlanChange } from '../components/PlanChange'
@@ -30,6 +33,10 @@ const FROM_APP_KEY = 'sentra_from_app'
 const startedInApp = () => sessionStorage.getItem(FROM_APP_KEY) === '1'
 
 /** Israel is billed in shekels, everyone else in dollars; the server decides again. */
+/** The billing country when the account has none yet: the one the package is priced for. */
+const defaultCountry = (status: BillingStatus | null, packageCurrency: string) =>
+  status?.billingCountry ?? (packageCurrency === 'ILS' ? 'IL' : 'US')
+
 const currencyFor = (country?: string | null, lang?: string) =>
   country ? (country === 'IL' ? 'ILS' : 'USD') : lang === 'he' ? 'ILS' : 'USD'
 
@@ -72,7 +79,8 @@ export function PackagesPage() {
   const [chosenId, setChosenId] = useState<string | null>(() =>
     new URLSearchParams(window.location.search).get('package'),
   )
-  const [email, setEmail] = useState('')
+  // What the account holds for the billing form; null until asked, {} when nothing is held.
+  const [prefill, setPrefill] = useState<BillingDetails | null>(null)
   const [checkout, setCheckout] = useState<InPageCheckout | null>(null)
   // The open payment is an upgrade of the running subscription, not a first purchase.
   const [upgrading, setUpgrading] = useState(false)
@@ -164,15 +172,20 @@ export function PackagesPage() {
     }).format(amountCents / 100)
 
   const toCard = useCallback(
-    (packageId: string, packageCurrency: string, billingEmail?: string) => {
+    (packageId: string, packageCurrency: string, details: BillingDetailsValues) => {
       if (!auth || opening.current === packageId) return
       opening.current = packageId
       openCheckout(auth, {
         packageId,
         language: lang === 'he' ? 'he' : 'en',
-        billingCountry:
-          status?.billingCountry ?? (packageCurrency === 'ILS' ? 'IL' : 'US'),
-        email: billingEmail,
+        billingCountry: details.country || defaultCountry(status, packageCurrency),
+        email: details.email,
+        billingFirstName: details.firstName,
+        billingLastName: details.lastName,
+        billingPhone: details.phone,
+        billingAddress: details.address,
+        billingCity: details.city,
+        billingZip: details.zip,
       }).then(
         (opened) => opening.current === packageId && setCheckout(opened),
         (cause) => {
@@ -203,8 +216,15 @@ export function PackagesPage() {
       )
       return
     }
-    toCard(chosen.id, chosen.currency)
-  }, [chosen, status, current, checkout, outcome, toCard, auth, fail])
+    // A paid package: the billing details come first (see the form below).
+  }, [chosen, status, current, checkout, outcome, auth, fail])
+
+  // The billing form starts with what the account really holds.
+  const needsDetails = !!chosen && chosen.priceCents > 0 && !!auth && !current && !checkout && !outcome
+  useEffect(() => {
+    if (!needsDetails || !auth || prefill) return
+    fetchBillingDetails(auth).then(setPrefill, () => setPrefill({}))
+  }, [needsDetails, auth, prefill])
 
   const close = useCallback(() => {
     opening.current = null
@@ -532,30 +552,14 @@ export function PackagesPage() {
                   price={price(checkout.amountCents, checkout.currency)}
                   onEnded={ended}
                 />
-              ) : status?.needsEmail ? (
-                <form
-                  className="space-y-3"
-                  onSubmit={(event) => {
-                    event.preventDefault()
-                    toCard(chosen.id, chosen.currency, email.trim())
-                  }}
-                >
-                  <span className="sentra-label">{t('pay.email')}</span>
-                  <input
-                    type="email"
-                    dir="ltr"
-                    required
-                    autoComplete="email"
-                    aria-label={t('pay.email')}
-                    placeholder="name@example.com"
-                    value={email}
-                    onChange={(event) => setEmail(event.target.value)}
-                    className="sentra-field"
-                  />
-                  <button type="submit" className="sentra-btn-primary h-12 w-full">
-                    {t('pricing.continue')}
-                  </button>
-                </form>
+              ) : prefill && status ? (
+                <BillingDetailsForm
+                  prefill={prefill}
+                  needsEmail={status.needsEmail}
+                  fallbackCountry={defaultCountry(status, chosen.currency)}
+                  busy={opening.current === chosen.id}
+                  onSubmit={(details) => toCard(chosen.id, chosen.currency, details)}
+                />
               ) : (
                 <p className="py-6 text-center text-sm text-sentra-muted">
                   {t('pay.preparing')}

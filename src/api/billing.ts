@@ -31,10 +31,20 @@ export type InPageCheckout = {
   cardHolderName: string
   email: string
   country?: string
-  /** Payer details the account already holds: the card form sends them with the payment. */
+  /** The billing details this payment was opened with: the card form sends the same ones. */
+  billing?: BillingDetails
+}
+
+/** Billing details of one payment (free text: no country's format is assumed). */
+export type BillingDetails = {
+  firstName?: string
+  lastName?: string
+  email?: string
   phone?: string
+  country?: string
   address?: string
   city?: string
+  zip?: string
 }
 
 export class BillingError extends Error {
@@ -139,8 +149,18 @@ export const openCheckout = (
     language: 'he' | 'en'
     billingCountry?: string
     email?: string
+    billingFirstName?: string
+    billingLastName?: string
+    billingPhone?: string
+    billingAddress?: string
+    billingCity?: string
+    billingZip?: string
   },
 ) => request<InPageCheckout>('/billing/me/checkout/in-page', { auth, body })
+
+/** What the payment form starts with: only what the account really holds. */
+export const fetchBillingDetails = (auth: string) =>
+  request<BillingDetails>('/billing/me/billing-details', { auth })
 
 /** The card script's technical answer when a payment did not go through. No card data. */
 export type SdkReport = {

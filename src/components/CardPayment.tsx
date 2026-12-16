@@ -106,15 +106,17 @@ export function CardPayment({
         sessionToken: checkout.sessionToken,
         cardHolderName: name.trim(),
         paymentOption: card.current,
+        // The same billing details the order was opened with: what this call sends replaces
+        // what the order held, so none may be left out. The card's name is a separate field.
         billingAddress: {
           email: checkout.email,
           country: checkout.country,
-          firstName,
-          lastName: rest.join(' ') || firstName,
-          // What the account holds; left out when unknown (never filled in for the payer).
-          ...(checkout.phone && { phone: checkout.phone }),
-          ...(checkout.address && { address: checkout.address }),
-          ...(checkout.city && { city: checkout.city }),
+          firstName: checkout.billing?.firstName ?? firstName,
+          lastName: checkout.billing?.lastName ?? (rest.join(' ') || firstName),
+          ...(checkout.billing?.phone && { phone: checkout.billing.phone }),
+          ...(checkout.billing?.address && { address: checkout.billing.address }),
+          ...(checkout.billing?.city && { city: checkout.billing.city }),
+          ...(checkout.billing?.zip && { zip: checkout.billing.zip }),
         },
       },
       (result) => {
