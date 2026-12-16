@@ -10,12 +10,16 @@ export type PublicPackage = {
   billingCycle: 'MONTHLY' | 'YEARLY'
 }
 
-/** The packages on sale, as the server has them. */
+/** The packages on sale, and the currency each billing country pays in, as the server has them. */
+export type PackageList = {
+  packages: PublicPackage[]
+  countryCurrencies: Record<string, string>
+}
+
 export async function fetchPublicPackages(
   signal?: AbortSignal,
-): Promise<PublicPackage[]> {
+): Promise<PackageList> {
   const res = await fetch(`${BACKEND_URL}/billing/public/packages`, { signal })
   if (!res.ok) throw new Error(`Packages request failed: ${res.status}`)
-  const body = (await res.json()) as { packages: PublicPackage[] }
-  return body.packages
+  return (await res.json()) as PackageList
 }

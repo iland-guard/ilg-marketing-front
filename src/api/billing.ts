@@ -1,5 +1,5 @@
 import { BACKEND_URL } from '../constants/backend'
-import type { PublicPackage } from './packages'
+import type { PackageList, PublicPackage } from './packages'
 
 export type Profile = {
   displayName?: string
@@ -134,9 +134,8 @@ export const fetchProfile = (auth: string) =>
 export const fetchBillingStatus = (auth: string) =>
   request<BillingStatus>('/billing/me', { auth })
 
-export const fetchMyPackages = async (auth: string) =>
-  (await request<{ packages: PublicPackage[] }>('/billing/me/packages', { auth }))
-    .packages
+export const fetchMyPackages = (auth: string) =>
+  request<PackageList>('/billing/me/packages', { auth })
 
 /** The free package needs no payment: choosing it is one request. */
 export const chooseFreePackage = (auth: string, packageId: string) =>

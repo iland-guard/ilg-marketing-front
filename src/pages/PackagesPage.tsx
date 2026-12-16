@@ -16,7 +16,8 @@ import {
   type BillingStatus,
   type InPageCheckout,
 } from '../api/billing'
-import { fetchPublicPackages, type PublicPackage } from '../api/packages'
+import { fetchPublicPackages, type PackageList, type PublicPackage } from '../api/packages'
+import { LANG_DEFAULT_COUNTRY } from '../constants/phone'
 import { BillingDetailsForm, type BillingDetailsValues } from '../components/BillingDetailsForm'
 import { CardPayment, type PaymentEnd } from '../components/CardPayment'
 import { PayStatus } from '../components/PayStatus'
@@ -32,13 +33,25 @@ const FROM_APP_KEY = 'sentra_from_app'
 /** The purchase began in the app when the app opened this page with its one-time code. */
 const startedInApp = () => sessionStorage.getItem(FROM_APP_KEY) === '1'
 
-/** Israel is billed in shekels, everyone else in dollars; the server decides again. */
-/** The billing country when the account has none yet: the one the package is priced for. */
-const defaultCountry = (status: BillingStatus | null, packageCurrency: string) =>
-  status?.billingCountry ?? (packageCurrency === 'ILS' ? 'IL' : 'US')
+/** The billing country when the account has none yet: the one that pays in the package's currency. */
+const defaultCountry = (
+  status: BillingStatus | null,
+  countryCurrencies: Record<string, string>,
+  packageCurrency: string,
+) =>
+  status?.billingCountry ??
+  Object.keys(countryCurrencies).find((country) => countryCurrencies[country] === packageCurrency)
 
-const currencyFor = (country?: string | null, lang?: string) =>
-  country ? (country === 'IL' ? 'ILS' : 'USD') : lang === 'he' ? 'ILS' : 'USD'
+/**
+ * The currency of the packages shown: the one the server sets for the billing country, or for the
+ * country of the site language when the account has none yet. A country the server does not list
+ * may buy any currency, so nothing is filtered.
+ */
+const currencyFor = (
+  countryCurrencies: Record<string, string>,
+  country?: string | null,
+  lang?: string,
+) => countryCurrencies[(country ?? LANG_DEFAULT_COUNTRY[lang ?? ''] ?? '').toUpperCase()]
 
 type Why = 'auth' | 'declined' | 'start'
 
@@ -75,6 +88,7 @@ export function PackagesPage() {
   const auth = useBillingAuth()
   const [status, setStatus] = useState<BillingStatus | null>(null)
   const [packages, setPackages] = useState<PublicPackage[] | null>(null)
+  const [countryCurrencies, setCountryCurrencies] = useState<Record<string, string>>({})
   const [reload, setReload] = useState(0)
   const [chosenId, setChosenId] = useState<string | null>(() =>
     new URLSearchParams(window.location.search).get('package'),
@@ -131,14 +145,13 @@ export function PackagesPage() {
     let cancelled = false
     const load = auth
       ? Promise.all([fetchMyPackages(auth), fetchBillingStatus(auth)])
-      : fetchPublicPackages().then(
-          (list): [PublicPackage[], null] => [list, null],
-        )
+      : fetchPublicPackages().then((list): [PackageList, null] => [list, null])
     load.then(
-      ([list, billing]) => {
+      ([{ packages: list, countryCurrencies: currencies }, billing]) => {
         if (cancelled) return
         setLoadError(false)
         setPackages(list)
+        setCountryCurrencies(currencies ?? {})
         setStatus(billing)
       },
       (cause) => {
@@ -152,7 +165,7 @@ export function PackagesPage() {
     }
   }, [auth, reload, signIn])
 
-  const currency = currencyFor(status?.billingCountry, lang)
+  const currency = currencyFor(countryCurrencies, status?.billingCountry, lang)
   const inCurrency = packages?.filter((p) => p.currency === currency)
   const list = inCurrency?.length ? inCurrency : (packages ?? [])
   const chosen = list.find((p) => p.id === chosenId) ?? null
@@ -178,7 +191,7 @@ export function PackagesPage() {
       openCheckout(auth, {
         packageId,
         language: lang === 'he' ? 'he' : 'en',
-        billingCountry: details.country || defaultCountry(status, packageCurrency),
+        billingCountry: details.country || defaultCountry(status, countryCurrencies, packageCurrency),
         email: details.email,
         billingFirstName: details.firstName,
         billingLastName: details.lastName,
@@ -194,7 +207,7 @@ export function PackagesPage() {
         },
       )
     },
-    [auth, fail, lang, status],
+    [auth, countryCurrencies, fail, lang, status],
   )
 
   // Signed in and nothing to ask: the card fields open by themselves.
@@ -556,7 +569,7 @@ export function PackagesPage() {
                 <BillingDetailsForm
                   prefill={prefill}
                   needsEmail={status.needsEmail}
-                  fallbackCountry={defaultCountry(status, chosen.currency)}
+                  fallbackCountry={defaultCountry(status, countryCurrencies, chosen.currency) ?? ''}
                   busy={opening.current === chosen.id}
                   onSubmit={(details) => toCard(chosen.id, chosen.currency, details)}
                 />
