@@ -31,6 +31,10 @@ export type InPageCheckout = {
   cardHolderName: string
   email: string
   country?: string
+  /** Payer details the account already holds: the card form sends them with the payment. */
+  phone?: string
+  address?: string
+  city?: string
 }
 
 export class BillingError extends Error {

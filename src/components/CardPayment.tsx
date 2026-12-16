@@ -111,6 +111,10 @@ export function CardPayment({
           country: checkout.country,
           firstName,
           lastName: rest.join(' ') || firstName,
+          // What the account holds; left out when unknown (never filled in for the payer).
+          ...(checkout.phone && { phone: checkout.phone }),
+          ...(checkout.address && { address: checkout.address }),
+          ...(checkout.city && { city: checkout.city }),
         },
       },
       (result) => {
