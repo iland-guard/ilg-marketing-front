@@ -568,6 +568,7 @@
     "payNow": "Pay now",
     "startsOn": "Starts on",
     "newMonthly": "Every following month",
+    "newYearly": "Every following year",
     "nextBilling": "Next billing date",
     "upgradeNote": "You pay the price difference for the rest of this billing period. Your new camera limit starts as soon as the payment is confirmed. Your billing date does not change.",
     "downgradeNote": "Your current plan stays until {{date}}. Nothing is charged now and the current period is not refunded.",

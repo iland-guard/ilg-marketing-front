@@ -405,7 +405,7 @@ export function PackagesPage() {
   }
 
   return (
-    <section className="mx-auto max-w-4xl px-4 py-10 md:py-16">
+    <section className="mx-auto max-w-6xl px-4 py-10 md:py-16">
       <h1 className="text-center text-3xl font-bold tracking-tight md:text-5xl">
         {t('pricing.title')}
       </h1>
@@ -473,7 +473,7 @@ export function PackagesPage() {
       ) : list.length === 0 ? (
         <p className="mt-12 text-center text-sentra-muted">{t('pricing.empty')}</p>
       ) : (
-        <div className="mx-auto mt-10 grid max-w-md gap-4 md:max-w-none md:grid-cols-3">
+        <div className="mx-auto mt-10 flex max-w-md flex-col gap-4 md:max-w-none md:flex-row md:flex-wrap md:justify-center">
           {list.map((p) => (
             <button
               key={p.id}
@@ -486,7 +486,7 @@ export function PackagesPage() {
                 setOutcome(null)
                 setChosenId(p.id)
               }}
-              className="group relative flex cursor-pointer items-center justify-between gap-4 overflow-hidden rounded-3xl border border-sentra-line bg-gradient-to-b from-sentra-panel-2 to-sentra-panel p-5 text-start transition duration-200 hover:-translate-y-0.5 hover:border-sentra-blue/60 hover:shadow-[0_18px_50px_rgba(19,155,255,0.14)] active:scale-[0.98] disabled:cursor-default disabled:opacity-60 disabled:hover:translate-y-0 md:flex-col md:items-stretch md:p-7"
+              className="group relative flex cursor-pointer items-center justify-between gap-4 overflow-hidden rounded-3xl border border-sentra-line bg-gradient-to-b from-sentra-panel-2 to-sentra-panel p-5 text-start transition duration-200 md:w-64 hover:-translate-y-0.5 hover:border-sentra-blue/60 hover:shadow-[0_18px_50px_rgba(19,155,255,0.14)] active:scale-[0.98] disabled:cursor-default disabled:opacity-60 disabled:hover:translate-y-0 md:flex-col md:items-stretch md:p-7"
             >
               <span>
                 <span className="block text-lg font-semibold">{p.name}</span>

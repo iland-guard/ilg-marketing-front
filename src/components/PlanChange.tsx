@@ -102,7 +102,7 @@ export function PlanChange({
         </span>
         <span className="text-xl font-bold whitespace-nowrap">
           {price(preview.newMonthlyPriceCents, preview.currency)}
-          <span className="text-xs font-normal text-sentra-muted"> {t('pricing.perMonth')}</span>
+          <span className="text-xs font-normal text-sentra-muted"> {t(target.billingCycle === 'YEARLY' ? 'pricing.perYear' : 'pricing.perMonth')}</span>
         </span>
       </div>
 
@@ -110,7 +110,7 @@ export function PlanChange({
         {upgrade
           ? row(t('plan.payNow'), price(preview.immediateAmountCents, preview.currency))
           : row(t('plan.startsOn'), date(preview.effectiveAt))}
-        {row(t('plan.newMonthly'), price(preview.newMonthlyPriceCents, preview.currency))}
+        {row(t(target.billingCycle === 'YEARLY' ? 'plan.newYearly' : 'plan.newMonthly'), price(preview.newMonthlyPriceCents, preview.currency))}
         {row(t('plan.nextBilling'), date(preview.nextBillingDate))}
       </div>
 
