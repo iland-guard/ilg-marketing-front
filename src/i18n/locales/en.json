@@ -570,6 +570,7 @@
     "newMonthly": "Every following month",
     "newYearly": "Every following year",
     "nextBilling": "Next billing date",
+    "capacityNote": "Your new camera limit starts now. Nothing is charged, and your price and billing date do not change.",
     "upgradeNote": "You pay the price difference for the rest of this billing period. Your new camera limit starts as soon as the payment is confirmed. Your billing date does not change.",
     "downgradeNote": "Your current plan stays until {{date}}. Nothing is charged now and the current period is not refunded.",
     "overLimit": "You have {{used}} cameras, more than the {{limit}} in this plan. No camera is removed, but you cannot add more until you are below the limit.",

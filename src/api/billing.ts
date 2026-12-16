@@ -185,7 +185,7 @@ export const confirmCheckout = (
 
 /** What a change to this package costs and means, worked out by the server. */
 export type PlanChangePreview = {
-  kind: 'UPGRADE' | 'DOWNGRADE' | 'SAME' | 'CYCLE_CHANGE'
+  kind: 'UPGRADE' | 'CAPACITY_INCREASE' | 'DOWNGRADE' | 'RENEWAL_CHANGE' | 'SAME' | 'CYCLE_CHANGE'
   currency: string
   immediateAmountCents: number
   /** The price of every following period of the new package: a month or a year. */
@@ -208,9 +208,15 @@ export const fetchPlanChangePreview = (auth: string, packageId: string) =>
 export const openUpgrade = (auth: string, packageId: string) =>
   request<InPageCheckout>('/billing/me/upgrade/in-page', { auth, body: { packageId } })
 
-/** A downgrade: the lower package starts at the next renewal. */
+/**
+ * A change that is not a paid upgrade: more cameras for the same price starts now, every other change
+ * starts at the next renewal. Pressing confirm is the customer's acceptance of what the screen showed.
+ */
 export const scheduleDowngrade = (auth: string, packageId: string) =>
-  request<{ success: boolean }>('/billing/me/plan-change', { auth, body: { packageId } })
+  request<{ success: boolean }>('/billing/me/plan-change', {
+    auth,
+    body: { packageId, changeConsent: true },
+  })
 
 export const cancelPlanChange = (auth: string) =>
   request<{ success: boolean }>('/billing/me/plan-change/cancel', { auth, body: {} })

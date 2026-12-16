@@ -84,6 +84,14 @@ export function PlanChange({
   }
 
   const upgrade = preview.kind === 'UPGRADE'
+  const capacity = preview.kind === 'CAPACITY_INCREASE'
+  const note = upgrade
+    ? t('plan.upgradeNote')
+    : capacity
+      ? t('plan.capacityNote')
+      : t(preview.kind === 'DOWNGRADE' ? 'plan.downgradeNote' : 'plan.cycleChangeNote', {
+          date: date(preview.effectiveAt),
+        })
   const row = (label: string, value: string) => (
     <div className="flex items-center justify-between gap-3 py-2 text-sm">
       <span className="text-sentra-muted">{label}</span>
@@ -121,11 +129,7 @@ export function PlanChange({
       </div>
 
       <p className="mt-3 text-xs leading-relaxed text-sentra-muted">
-        {upgrade
-          ? t('plan.upgradeNote')
-          : t(preview.kind === 'CYCLE_CHANGE' ? 'plan.cycleChangeNote' : 'plan.downgradeNote', {
-              date: date(preview.effectiveAt),
-            })}
+        {note}
       </p>
       {preview.camerasOverNewLimit > 0 && (
         <p role="alert" className="mt-3 rounded-xl bg-amber-300/10 p-3 text-xs leading-relaxed text-amber-300">
