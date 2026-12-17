@@ -15,10 +15,22 @@ export type BillingStatus = {
   needsEmail: boolean
   current: {
     package: PublicPackage
+    status?: 'ACTIVE' | 'PAST_DUE' | 'SUSPENDED'
     currentPeriodEnd: string | null
+    /** The subscription ends at the period end and is not renewed. */
+    cancelAtPeriodEnd?: boolean
+    /** When the next charge is due; null when none is planned. */
+    nextBillingDate?: string | null
+    /** While PAST_DUE: the last day to pay before the service is suspended. */
+    gracePeriodEndsAt?: string | null
     canRenew: boolean
     /** A package that starts at the next renewal (a lower one, or one of the other billing cycle). */
     scheduledPackage: PublicPackage | null
+  } | null
+  /** A purchase waiting for its first payment; shown apart from the current package. */
+  pending?: {
+    package: PublicPackage
+    paymentStatus: 'NOT_STARTED' | 'AWAITING' | 'FAILED'
   } | null
 }
 

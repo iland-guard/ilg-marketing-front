@@ -68,6 +68,7 @@ export function PackagesPage() {
   const auth = useBillingAuth()
   const [status, setStatus] = useState<BillingStatus | null>(null)
   const [packages, setPackages] = useState<PublicPackage[] | null>(null)
+  const [singleMarket, setSingleMarket] = useState(false)
   // The billing country is the customer's own explicit choice: never taken from the page language.
   const [chosenCountry, setChosenCountry] = useState('')
   const [reload, setReload] = useState(0)
@@ -128,10 +129,11 @@ export function PackagesPage() {
       ? Promise.all([fetchMyPackages(auth, chosenCountry || undefined), fetchBillingStatus(auth)])
       : fetchPublicPackages(chosenCountry || undefined).then((list): [PackageList, null] => [list, null])
     load.then(
-      ([{ packages: list }, billing]) => {
+      ([{ packages: list, singleMarketCurrency }, billing]) => {
         if (cancelled) return
         setLoadError(false)
         setPackages(list)
+        setSingleMarket(!!singleMarketCurrency)
         setStatus(billing)
       },
       (cause) => {
@@ -178,10 +180,6 @@ export function PackagesPage() {
         email: details.email,
         billingFirstName: details.firstName,
         billingLastName: details.lastName,
-        billingPhone: details.phone,
-        billingAddress: details.address,
-        billingCity: details.city,
-        billingZip: details.zip,
       }).then(
         (opened) => opening.current === packageId && setCheckout(opened),
         (cause) => {
@@ -403,13 +401,21 @@ export function PackagesPage() {
             <p className="font-semibold">
               {t('pay.active')}: {current.package.name}
             </p>
-            {current.currentPeriodEnd && (
-              <p className="text-sm text-sentra-muted">
-                {t('pay.until', {
-                  date: new Date(current.currentPeriodEnd).toLocaleDateString(lang),
-                })}
-              </p>
-            )}
+            {(() => {
+              // One date, the one that matters: the payment deadline, the end, or the next billing.
+              const debtDate = current.status === 'PAST_DUE' ? current.gracePeriodEndsAt : null
+              const endDate = current.cancelAtPeriodEnd || !current.nextBillingDate ? current.currentPeriodEnd : null
+              const [key, date] = debtDate
+                ? (['pay.payBy', debtDate] as const)
+                : endDate
+                  ? (['pay.until', endDate] as const)
+                  : (['pay.nextBillingOn', current.nextBillingDate] as const)
+              return date ? (
+                <p className="text-sm text-sentra-muted">
+                  {t(key, { date: new Date(date).toLocaleDateString(lang) })}
+                </p>
+              ) : null
+            })()}
             {current.scheduledPackage && current.currentPeriodEnd && (
               <p className="text-sm text-amber-300">
                 {t('plan.scheduled', {
@@ -437,7 +443,29 @@ export function PackagesPage() {
         </div>
       )}
 
-      {!countryLocked && (
+      {status?.pending && (
+        <div className="mx-auto mt-4 flex max-w-md items-center gap-3 rounded-2xl border border-white/10 p-4">
+          <div className="min-w-0 flex-1">
+            <p className="text-sm font-semibold">
+              {t('pay.pendingTitle', { name: status.pending.package.name })}
+            </p>
+            <p className="text-xs text-sentra-muted">
+              {t(`pay.pending.${status.pending.paymentStatus}`)}
+            </p>
+          </div>
+          {status.pending.paymentStatus !== 'AWAITING' && (
+            <button
+              type="button"
+              onClick={() => setChosenId(status.pending!.package.id)}
+              className="shrink-0 cursor-pointer text-sm text-sentra-blue-2 underline underline-offset-4"
+            >
+              {t(status.pending.paymentStatus === 'FAILED' ? 'pay.pendingRetry' : 'pay.pendingContinue')}
+            </button>
+          )}
+        </div>
+      )}
+
+      {!countryLocked && !singleMarket && (
         <div className="mx-auto mt-8 max-w-xs">
           <CountrySelect
             value={billingCountry}
@@ -500,7 +528,7 @@ export function PackagesPage() {
               </span>
               <span className="text-end md:text-start">
                 <span className="block whitespace-nowrap text-3xl font-bold md:mt-5 md:text-4xl">
-                  {price(p.priceCents, p.currency)}
+                  {p.priceCents === 0 ? t('pricing.free') : price(p.priceCents, p.currency)}
                 </span>
                 {p.priceCents > 0 && (
                   <span className="block text-xs text-sentra-muted">

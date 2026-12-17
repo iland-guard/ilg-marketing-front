@@ -537,6 +537,16 @@
     "backToApp": "Back to the app",
     "active": "You have an active subscription",
     "until": "Valid until {{date}}",
+    "nextBillingOn": "Next billing on {{date}}",
+    "payBy": "Pay by {{date}} to keep the service",
+    "pendingTitle": "A purchase of {{name}} was not completed",
+    "pending": {
+      "NOT_STARTED": "No payment was made yet. Nothing was charged.",
+      "AWAITING": "The payment is being checked. There is no need to pay again.",
+      "FAILED": "The last payment did not go through. Nothing was charged."
+    },
+    "pendingContinue": "Continue to pay",
+    "pendingRetry": "Try again",
     "loadFailed": "The card form did not load. Please refresh.",
     "bySms": "Phone",
     "byEmail": "Email",

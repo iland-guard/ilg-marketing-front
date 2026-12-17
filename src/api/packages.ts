@@ -16,6 +16,8 @@ export type PublicPackage = {
 export type PackageList = {
   packages: PublicPackage[]
   countryCurrencies: Record<string, string>
+  /** Set while every country pays in this one currency: the list needs no billing country. */
+  singleMarketCurrency?: string | null
 }
 
 /** The price list of the market of `country`; the international default while the country is not chosen. */
