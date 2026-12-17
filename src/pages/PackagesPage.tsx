@@ -17,7 +17,7 @@ import {
   type InPageCheckout,
 } from '../api/billing'
 import { fetchPublicPackages, type PackageList, type PublicPackage } from '../api/packages'
-import { LANG_DEFAULT_COUNTRY } from '../constants/phone'
+import { CountrySelect } from '../components/CountrySelect'
 import { BillingDetailsForm, type BillingDetailsValues } from '../components/BillingDetailsForm'
 import { CardPayment, type PaymentEnd } from '../components/CardPayment'
 import { PayStatus } from '../components/PayStatus'
@@ -32,26 +32,6 @@ const SUPPORT_LINK = 'mailto:support@sentraai.ai'
 const FROM_APP_KEY = 'sentra_from_app'
 /** The purchase began in the app when the app opened this page with its one-time code. */
 const startedInApp = () => sessionStorage.getItem(FROM_APP_KEY) === '1'
-
-/** The billing country when the account has none yet: the one that pays in the package's currency. */
-const defaultCountry = (
-  status: BillingStatus | null,
-  countryCurrencies: Record<string, string>,
-  packageCurrency: string,
-) =>
-  status?.billingCountry ??
-  Object.keys(countryCurrencies).find((country) => countryCurrencies[country] === packageCurrency)
-
-/**
- * The currency of the packages shown: the one the server sets for the billing country, or for the
- * country of the site language when the account has none yet. A country the server does not list
- * may buy any currency, so nothing is filtered.
- */
-const currencyFor = (
-  countryCurrencies: Record<string, string>,
-  country?: string | null,
-  lang?: string,
-) => countryCurrencies[(country ?? LANG_DEFAULT_COUNTRY[lang ?? ''] ?? '').toUpperCase()]
 
 type Why = 'auth' | 'declined' | 'start'
 
@@ -88,7 +68,8 @@ export function PackagesPage() {
   const auth = useBillingAuth()
   const [status, setStatus] = useState<BillingStatus | null>(null)
   const [packages, setPackages] = useState<PublicPackage[] | null>(null)
-  const [countryCurrencies, setCountryCurrencies] = useState<Record<string, string>>({})
+  // The billing country is the customer's own explicit choice: never taken from the page language.
+  const [chosenCountry, setChosenCountry] = useState('')
   const [reload, setReload] = useState(0)
   const [chosenId, setChosenId] = useState<string | null>(() =>
     new URLSearchParams(window.location.search).get('package'),
@@ -144,14 +125,13 @@ export function PackagesPage() {
   useEffect(() => {
     let cancelled = false
     const load = auth
-      ? Promise.all([fetchMyPackages(auth), fetchBillingStatus(auth)])
-      : fetchPublicPackages().then((list): [PackageList, null] => [list, null])
+      ? Promise.all([fetchMyPackages(auth, chosenCountry || undefined), fetchBillingStatus(auth)])
+      : fetchPublicPackages(chosenCountry || undefined).then((list): [PackageList, null] => [list, null])
     load.then(
-      ([{ packages: list, countryCurrencies: currencies }, billing]) => {
+      ([{ packages: list }, billing]) => {
         if (cancelled) return
         setLoadError(false)
         setPackages(list)
-        setCountryCurrencies(currencies ?? {})
         setStatus(billing)
       },
       (cause) => {
@@ -163,11 +143,12 @@ export function PackagesPage() {
     return () => {
       cancelled = true
     }
-  }, [auth, reload, signIn])
+  }, [auth, chosenCountry, reload, signIn])
 
-  const currency = currencyFor(countryCurrencies, status?.billingCountry, lang)
-  const inCurrency = packages?.filter((p) => p.currency === currency)
-  const list = inCurrency?.length ? inCurrency : (packages ?? [])
+  // The server lists the packages of the market of the billing country only.
+  const list = packages ?? []
+  const countryLocked = status?.billingCountryLocked === true
+  const billingCountry = countryLocked ? (status?.billingCountry ?? '') : chosenCountry || (status?.billingCountry ?? '')
   // Every button keeps one look until some package is recommended: then the others step back.
   const hasFeatured = list.some((p) => p.isHighlighted === true)
   const chosen = list.find((p) => p.id === chosenId) ?? null
@@ -187,13 +168,13 @@ export function PackagesPage() {
     }).format(amountCents / 100)
 
   const toCard = useCallback(
-    (packageId: string, packageCurrency: string, details: BillingDetailsValues) => {
-      if (!auth || opening.current === packageId) return
+    (packageId: string, details: BillingDetailsValues) => {
+      if (!auth || opening.current === packageId || !details.country) return
       opening.current = packageId
       openCheckout(auth, {
         packageId,
         language: lang === 'he' ? 'he' : 'en',
-        billingCountry: details.country || defaultCountry(status, countryCurrencies, packageCurrency),
+        billingCountry: details.country,
         email: details.email,
         billingFirstName: details.firstName,
         billingLastName: details.lastName,
@@ -209,7 +190,7 @@ export function PackagesPage() {
         },
       )
     },
-    [auth, countryCurrencies, fail, lang, status],
+    [auth, fail, lang],
   )
 
   // Signed in and nothing to ask: the card fields open by themselves.
@@ -456,6 +437,17 @@ export function PackagesPage() {
         </div>
       )}
 
+      {!countryLocked && (
+        <div className="mx-auto mt-8 max-w-xs">
+          <CountrySelect
+            value={billingCountry}
+            onChange={setChosenCountry}
+            label={t('pricing.billingCountry')}
+            placeholder={t('pricing.chooseCountry')}
+          />
+        </div>
+      )}
+
       {packages === null ? (
         <p className="mt-12 text-center text-sm text-sentra-muted">
           {loadError ? (
@@ -587,9 +579,11 @@ export function PackagesPage() {
                 <BillingDetailsForm
                   prefill={prefill}
                   needsEmail={status.needsEmail}
-                  fallbackCountry={defaultCountry(status, countryCurrencies, chosen.currency) ?? ''}
+                  fallbackCountry={billingCountry}
+                  countryLocked={countryLocked}
+                  onCountryChange={setChosenCountry}
                   busy={opening.current === chosen.id}
-                  onSubmit={(details) => toCard(chosen.id, chosen.currency, details)}
+                  onSubmit={(details) => toCard(chosen.id, details)}
                 />
               ) : (
                 <p className="py-6 text-center text-sm text-sentra-muted">

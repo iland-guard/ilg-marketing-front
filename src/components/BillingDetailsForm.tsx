@@ -1,6 +1,6 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { COUNTRY_CODES } from '../constants/countries'
+import { CountrySelect } from './CountrySelect'
 import type { BillingDetails } from '../api/billing'
 
 export type BillingDetailsValues = Required<Omit<BillingDetails, 'email'>> & {
@@ -13,7 +13,11 @@ type Props = {
   prefill: BillingDetails | null
   /** The account has no real email yet: it is asked for here, once. */
   needsEmail: boolean
+  /** The billing country chosen so far; empty until the customer chooses it. */
   fallbackCountry: string
+  /** A verified payment was made: only the staff change the country now. */
+  countryLocked?: boolean
+  onCountryChange?: (country: string) => void
   busy: boolean
   onSubmit: (values: BillingDetailsValues) => void
 }
@@ -21,24 +25,27 @@ type Props = {
 const PHONE_MIN_DIGITS = 6
 
 /** The billing details of the payment: filled in from the account, completed by the payer. */
-export function BillingDetailsForm({ prefill, needsEmail, fallbackCountry, busy, onSubmit }: Props) {
-  const { t, i18n } = useTranslation()
+export function BillingDetailsForm({
+  prefill,
+  needsEmail,
+  fallbackCountry,
+  countryLocked,
+  onCountryChange,
+  busy,
+  onSubmit,
+}: Props) {
+  const { t } = useTranslation()
   const [values, setValues] = useState<BillingDetailsValues>(() => ({
     firstName: prefill?.firstName ?? '',
     lastName: prefill?.lastName ?? '',
     phone: prefill?.phone ?? '',
-    country: prefill?.country ?? fallbackCountry,
+    // Never guessed: the one the customer chose, or the one on record.
+    country: fallbackCountry,
     city: prefill?.city ?? '',
     zip: prefill?.zip ?? '',
     address: prefill?.address ?? '',
     email: needsEmail ? '' : undefined,
   }))
-  const countries = useMemo(() => {
-    const names = new Intl.DisplayNames([i18n.language], { type: 'region' })
-    return COUNTRY_CODES.map((code) => ({ code, name: names.of(code) ?? code })).sort((a, b) =>
-      a.name.localeCompare(b.name, i18n.language),
-    )
-  }, [i18n.language])
 
   const set = (key: keyof BillingDetailsValues) => (event: { target: { value: string } }) =>
     setValues((current) => ({ ...current, [key]: event.target.value }))
@@ -63,7 +70,7 @@ export function BillingDetailsForm({ prefill, needsEmail, fallbackCountry, busy,
       className="space-y-3"
       onSubmit={(event) => {
         event.preventDefault()
-        if (!phoneOk) return
+        if (!phoneOk || !values.country) return
         onSubmit({
           ...values,
           firstName: values.firstName.trim(),
@@ -92,19 +99,16 @@ export function BillingDetailsForm({ prefill, needsEmail, fallbackCountry, busy,
       })}
       <label className="block">
         <span className="sentra-label">{t('pay.country')}</span>
-        <select
-          required
-          aria-label={t('pay.country')}
+        <CountrySelect
           value={values.country}
-          onChange={set('country')}
-          className="sentra-field"
-        >
-          {countries.map((country) => (
-            <option key={country.code} value={country.code}>
-              {country.name}
-            </option>
-          ))}
-        </select>
+          onChange={(country) => {
+            setValues((current) => ({ ...current, country }))
+            onCountryChange?.(country)
+          }}
+          label={t('pay.country')}
+          placeholder={t('pricing.chooseCountry')}
+          disabled={countryLocked}
+        />
       </label>
       <div className="grid grid-cols-2 gap-3">
         {field('city', t('pay.city'), { autoComplete: 'address-level2', maxLength: 30 })}

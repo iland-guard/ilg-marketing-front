@@ -10,6 +10,8 @@ export type Profile = {
 export type BillingStatus = {
   suspendedByStaff: boolean
   billingCountry: string | null
+  /** A verified payment was made: only the staff change the billing country now. */
+  billingCountryLocked?: boolean
   needsEmail: boolean
   current: {
     package: PublicPackage
@@ -134,8 +136,8 @@ export const fetchProfile = (auth: string) =>
 export const fetchBillingStatus = (auth: string) =>
   request<BillingStatus>('/billing/me', { auth })
 
-export const fetchMyPackages = (auth: string) =>
-  request<PackageList>('/billing/me/packages', { auth })
+export const fetchMyPackages = (auth: string, country?: string) =>
+  request<PackageList>(`/billing/me/packages${country ? `?country=${encodeURIComponent(country)}` : ''}`, { auth })
 
 /** The free package needs no payment: choosing it is one request. */
 export const chooseFreePackage = (auth: string, packageId: string) =>
