@@ -9,6 +9,7 @@ import {
 import { LangLayout } from './components/LangLayout'
 import { HomePage } from './pages/HomePage'
 import { PaymentsPage } from './pages/PaymentsPage'
+import { PackagesPage } from './pages/PackagesPage'
 import { AccessibilityPage, TermsPage } from './pages/LegalPages'
 import { CancelTransactionPage } from './pages/CancelTransactionPage'
 import {
@@ -94,9 +95,13 @@ export default function App() {
               path="/cancel-transaction"
               element={<LangRedirect path="/cancel-transaction" />}
             />
+            <Route path="/pricing" element={<LangRedirect path="/packages" />} />
+            <Route path="/packages" element={<LangRedirect path="/packages" />} />
             <Route path="/:lang" element={<LangLayout />}>
               <Route index element={<HomePage />} />
               <Route path="payments" element={<PaymentsPage />} />
+              <Route path="packages" element={<PackagesPage />} />
+              <Route path="pricing" element={<MovedPage to="/packages" />} />
               <Route path="privacy-policy" element={<PrivacyPage />} />
               <Route path="terms" element={<TermsPage />} />
               <Route path="accessibility" element={<AccessibilityPage />} />

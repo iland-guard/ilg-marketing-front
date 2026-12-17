@@ -1,0 +1,599 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { useParams } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
+import { Camera, CheckCircle2, ShieldCheck } from 'lucide-react'
+import {
+  BillingError,
+  cancelPlanChange,
+  confirmCheckout,
+  chooseFreePackage,
+  exchangeHandoff,
+  fetchBillingDetails,
+  fetchBillingStatus,
+  fetchMyPackages,
+  openCheckout,
+  type BillingDetails,
+  type BillingStatus,
+  type InPageCheckout,
+} from '../api/billing'
+import { fetchPublicPackages, type PackageList, type PublicPackage } from '../api/packages'
+import { CountrySelect } from '../components/CountrySelect'
+import { BillingDetailsForm, type BillingDetailsValues } from '../components/BillingDetailsForm'
+import { CardPayment, type PaymentEnd } from '../components/CardPayment'
+import { PayStatus } from '../components/PayStatus'
+import { PlanChange } from '../components/PlanChange'
+import { Sheet } from '../components/Sheet'
+import { SignIn } from '../components/SignIn'
+import { setBillingAuth, useBillingAuth } from '../hooks/useBillingAuth'
+import { useScrollOnEnter } from '../hooks/useScrollOnEnter'
+
+const APP_LINK = 'sentraai://subscription'
+const SUPPORT_LINK = 'mailto:support@sentraai.ai'
+const FROM_APP_KEY = 'sentra_from_app'
+/** The purchase began in the app when the app opened this page with its one-time code. */
+const startedInApp = () => sessionStorage.getItem(FROM_APP_KEY) === '1'
+
+type Why = 'auth' | 'declined' | 'start'
+
+/**
+ * Where the purchase stands once the card script has answered.
+ * - review: sent, or unsettled; the page keeps asking and takes no second payment.
+ * - failed: shown only with `verified` when Nuvei itself said nothing was charged.
+ */
+type Outcome =
+  | { kind: 'confirming' }
+  | { kind: 'review' }
+  | { kind: 'free' }
+  | { kind: 'success' }
+  | { kind: 'failed'; why: Why; verified: boolean }
+  | { kind: 'suspended' }
+  | { kind: 'subscribed' }
+
+const whyFailed = (end: Extract<PaymentEnd, { kind: 'failed' }>): Why => {
+  if (end.result === 'DECLINED') return 'declined'
+  if (
+    end.cancelled ||
+    end.code === '1157' ||
+    /authenticat|3d.?secure|not verified/i.test(end.reason)
+  ) {
+    return 'auth'
+  }
+  return 'start'
+}
+
+export function PackagesPage() {
+  const { t } = useTranslation()
+  const { lang } = useParams()
+  useScrollOnEnter(true)
+  const auth = useBillingAuth()
+  const [status, setStatus] = useState<BillingStatus | null>(null)
+  const [packages, setPackages] = useState<PublicPackage[] | null>(null)
+  // The billing country is the customer's own explicit choice: never taken from the page language.
+  const [chosenCountry, setChosenCountry] = useState('')
+  const [reload, setReload] = useState(0)
+  const [chosenId, setChosenId] = useState<string | null>(() =>
+    new URLSearchParams(window.location.search).get('package'),
+  )
+  // What the account holds for the billing form; null until asked, {} when nothing is held.
+  const [prefill, setPrefill] = useState<BillingDetails | null>(null)
+  const [checkout, setCheckout] = useState<InPageCheckout | null>(null)
+  // The open payment is an upgrade of the running subscription, not a first purchase.
+  const [upgrading, setUpgrading] = useState(false)
+  const [outcome, setOutcome] = useState<Outcome | null>(null)
+  const [slow, setSlow] = useState(false)
+  const [loadError, setLoadError] = useState(false)
+  // One checkout is opened per chosen package, also when effects run twice.
+  const opening = useRef<string | null>(null)
+
+  const signIn = useCallback((value: string | null) => {
+    opening.current = null
+    setBillingAuth(value)
+    setStatus(null)
+    setCheckout(null)
+    setUpgrading(false)
+    setOutcome(null)
+  }, [])
+
+  /** A refused or failed request: what the customer sees, never a raw error. */
+  const fail = useCallback(
+    (cause: unknown) => {
+      const known = cause instanceof BillingError ? cause : null
+      // A session that ran out: the sheet simply asks to sign in again.
+      if (known?.status === 401) return signIn(null)
+      const code = known?.code
+      if (code === 'BILLING_ALREADY_SUBSCRIBED') return setOutcome({ kind: 'subscribed' })
+      if (code === 'BILLING_ACCOUNT_SUSPENDED') return setOutcome({ kind: 'suspended' })
+      if (code === 'BILLING_PAYMENT_IN_PROGRESS') return setOutcome({ kind: 'review' })
+      setOutcome({ kind: 'failed', why: 'start', verified: false })
+    },
+    [signIn],
+  )
+
+  // The app opens this page with a one-time code, so nobody signs in twice.
+  useEffect(() => {
+    const code = new URLSearchParams(window.location.hash.slice(1)).get('handoff')
+    if (!code) return
+    sessionStorage.setItem(FROM_APP_KEY, '1')
+    window.history.replaceState(
+      null,
+      '',
+      window.location.pathname + window.location.search,
+    )
+    exchangeHandoff(code).then(signIn, fail)
+  }, [fail, signIn])
+
+  useEffect(() => {
+    let cancelled = false
+    const load = auth
+      ? Promise.all([fetchMyPackages(auth, chosenCountry || undefined), fetchBillingStatus(auth)])
+      : fetchPublicPackages(chosenCountry || undefined).then((list): [PackageList, null] => [list, null])
+    load.then(
+      ([{ packages: list }, billing]) => {
+        if (cancelled) return
+        setLoadError(false)
+        setPackages(list)
+        setStatus(billing)
+      },
+      (cause) => {
+        if (cancelled) return
+        if (cause instanceof BillingError && cause.status === 401) return signIn(null)
+        setLoadError(true)
+      },
+    )
+    return () => {
+      cancelled = true
+    }
+  }, [auth, chosenCountry, reload, signIn])
+
+  // The server lists the packages of the market of the billing country only.
+  const list = packages ?? []
+  const countryLocked = status?.billingCountryLocked === true
+  const billingCountry = countryLocked ? (status?.billingCountry ?? '') : chosenCountry || (status?.billingCountry ?? '')
+  // Every button keeps one look until some package is recommended: then the others step back.
+  const hasFeatured = list.some((p) => p.isHighlighted === true)
+  const chosen = list.find((p) => p.id === chosenId) ?? null
+  // The free package is a free choice, not a subscription to protect: a paid one can replace it.
+  const current =
+    status?.current && !status.current.canRenew && status.current.package.priceCents > 0
+      ? status.current
+      : null
+  // A paid subscription in force can change to another package; the current one cannot be chosen.
+  const canChange = !!current
+
+  const price = (amountCents: number, code: string) =>
+    new Intl.NumberFormat(lang, {
+      style: 'currency',
+      currency: code,
+      minimumFractionDigits: amountCents % 100 ? 2 : 0,
+    }).format(amountCents / 100)
+
+  const toCard = useCallback(
+    (packageId: string, details: BillingDetailsValues) => {
+      if (!auth || opening.current === packageId || !details.country) return
+      opening.current = packageId
+      openCheckout(auth, {
+        packageId,
+        language: lang === 'he' ? 'he' : 'en',
+        billingCountry: details.country,
+        email: details.email,
+        billingFirstName: details.firstName,
+        billingLastName: details.lastName,
+        billingPhone: details.phone,
+        billingAddress: details.address,
+        billingCity: details.city,
+        billingZip: details.zip,
+      }).then(
+        (opened) => opening.current === packageId && setCheckout(opened),
+        (cause) => {
+          opening.current = null
+          fail(cause)
+        },
+      )
+    },
+    [auth, fail, lang],
+  )
+
+  // Signed in and nothing to ask: the card fields open by themselves.
+  useEffect(() => {
+    if (!chosen || !status || status.needsEmail || current || checkout || outcome) return
+    if (chosen.priceCents === 0) {
+      // The free package: no card, one request.
+      if (!auth || opening.current === chosen.id) return
+      opening.current = chosen.id
+      chooseFreePackage(auth, chosen.id).then(
+        () => {
+          setOutcome({ kind: 'free' })
+          setReload((n) => n + 1)
+        },
+        (cause) => {
+          opening.current = null
+          fail(cause)
+        },
+      )
+      return
+    }
+    // A paid package: the billing details come first (see the form below).
+  }, [chosen, status, current, checkout, outcome, auth, fail])
+
+  // The billing form starts with what the account really holds.
+  const needsDetails = !!chosen && chosen.priceCents > 0 && !!auth && !current && !checkout && !outcome
+  useEffect(() => {
+    if (!needsDetails || !auth || prefill) return
+    fetchBillingDetails(auth).then(setPrefill, () => setPrefill({}))
+  }, [needsDetails, auth, prefill])
+
+  const close = useCallback(() => {
+    opening.current = null
+    setChosenId(null)
+    setCheckout(null)
+    setUpgrading(false)
+    setOutcome(null)
+    setSlow(false)
+    setReload((n) => n + 1)
+  }, [])
+
+  /** Another payment attempt: a fresh checkout, never the one that just ended. */
+  const retry = useCallback(() => {
+    opening.current = null
+    setCheckout(null)
+    setUpgrading(false)
+    setOutcome(null)
+  }, [])
+
+  const succeeded = useCallback(() => {
+    setOutcome({ kind: 'success' })
+    setReload((n) => n + 1)
+  }, [])
+
+  /** Nuvei approved on the page; our server asks Nuvei itself before activating. */
+  const waitForPayment = async () => {
+    if (!auth || !checkout) return
+    setOutcome({ kind: 'confirming' })
+    for (let attempt = 0; attempt < 8; attempt += 1) {
+      try {
+        const result = await confirmCheckout(auth, checkout.transactionId)
+        if (result.status === 'PAID') return succeeded()
+      } catch {
+        // Asked again below.
+      }
+      await new Promise((resolve) => setTimeout(resolve, 3000))
+    }
+    setOutcome({ kind: 'review' })
+  }
+
+  const ended = (end: PaymentEnd) => {
+    if (!auth || !checkout) return
+    if (end.kind === 'approved') return void waitForPayment()
+    setOutcome({ kind: 'confirming' })
+    confirmCheckout(auth, checkout.transactionId, {
+      sessionToken: checkout.sessionToken,
+      sdkResult: end.result,
+      sdkErrorCode: end.code,
+      sdkReason: end.reason.slice(0, 200),
+    }).then(
+      ({ status: known }) =>
+        known === 'PAID'
+          ? succeeded()
+          : known === 'NOT_PAID'
+            ? setOutcome({ kind: 'failed', why: whyFailed(end), verified: true })
+            : setOutcome({ kind: 'review' }),
+      () => setOutcome({ kind: 'review' }),
+    )
+  }
+
+  // A payment whose result is not known: ask again, until it is, with no second payment.
+  const reviewing = outcome?.kind === 'review'
+  useEffect(() => {
+    if (!reviewing || !auth) return
+    const started = Date.now()
+    const slowTimer = setTimeout(() => setSlow(true), 45_000)
+    const timer = setInterval(async () => {
+      if (Date.now() - started > 20 * 60_000) return clearInterval(timer)
+      try {
+        const paid = checkout
+          ? (await confirmCheckout(auth, checkout.transactionId)).status === 'PAID'
+          : false
+        const billing = paid ? null : await fetchBillingStatus(auth)
+        // An upgrade is already subscribed: only its own payment settles it.
+        if (paid || (!upgrading && billing?.current && !billing.current.canRenew)) succeeded()
+      } catch {
+        // Asked again on the next round.
+      }
+    }, 8000)
+    return () => {
+      clearTimeout(slowTimer)
+      clearInterval(timer)
+    }
+  }, [reviewing, auth, checkout, upgrading, succeeded])
+
+  const manage = () => {
+    close()
+    window.dispatchEvent(new Event('sentra:open-account'))
+  }
+
+  const finished = (o: Outcome) => {
+    switch (o.kind) {
+      case 'confirming':
+        return <PayStatus tone="progress" title={t('pay.confirmingTitle')} text={t('pay.confirmingText')} />
+      case 'review':
+        return (
+          <PayStatus
+            tone="progress"
+            title={t('pay.reviewTitle')}
+            text={t(slow ? 'pay.reviewSlowText' : 'pay.reviewText')}
+            action={slow ? { label: t('pay.close'), onClick: close } : undefined}
+            secondary={slow ? { label: t('pay.contactSupport'), href: SUPPORT_LINK } : undefined}
+          />
+        )
+      case 'free':
+        return (
+          <PayStatus
+            tone="success"
+            title={t('pay.freeTitle')}
+            text={t('pay.freeText')}
+            action={
+              startedInApp()
+                ? { label: t('pay.backToApp'), href: APP_LINK }
+                : { label: t('pay.close'), onClick: close }
+            }
+          />
+        )
+      case 'success':
+        return (
+          <PayStatus
+            tone="success"
+            title={t('pay.successTitle')}
+            text={t('pay.successText')}
+            action={
+              startedInApp()
+                ? { label: t('pay.backToApp'), href: APP_LINK }
+                : { label: t('pay.manage'), onClick: manage }
+            }
+          />
+        )
+      case 'subscribed':
+        return (
+          <PayStatus
+            tone="success"
+            title={t('pay.subscribedTitle')}
+            text={t('pay.subscribedText')}
+            action={
+              startedInApp()
+                ? { label: t('pay.backToApp'), href: APP_LINK }
+                : { label: t('pay.manage'), onClick: manage }
+            }
+          />
+        )
+      case 'suspended':
+        return (
+          <PayStatus
+            tone="warning"
+            title={t('pay.suspendedTitle')}
+            text={t('pay.suspendedText')}
+            action={{ label: t('pay.contactSupport'), href: SUPPORT_LINK }}
+          />
+        )
+      case 'failed':
+        return (
+          <PayStatus
+            tone="warning"
+            title={t(`pay.${o.why}Title`)}
+            text={t(`pay.${o.why}Text`)}
+            note={o.verified ? t('pay.notCharged') : undefined}
+            action={{ label: t(`pay.${o.why}Action`), onClick: retry }}
+            secondary={{ label: t('pay.contactSupport'), href: SUPPORT_LINK }}
+          />
+        )
+    }
+  }
+
+  return (
+    <section className="mx-auto max-w-6xl px-4 py-10 md:py-16">
+      <h1 className="text-center text-3xl font-bold tracking-tight md:text-5xl">
+        {t('pricing.title')}
+      </h1>
+      <p className="mx-auto mt-3 max-w-xl text-center text-sm leading-relaxed text-sentra-muted md:text-base">
+        {t('pricing.subtitle')}
+      </p>
+
+      {current && (
+        <div className="mx-auto mt-8 flex max-w-md items-center gap-4 rounded-3xl border border-green-400/30 bg-gradient-to-b from-green-400/10 to-transparent p-5">
+          <CheckCircle2 className="size-9 shrink-0 text-green-400" aria-hidden />
+          <div className="min-w-0 flex-1">
+            <p className="font-semibold">
+              {t('pay.active')}: {current.package.name}
+            </p>
+            {current.currentPeriodEnd && (
+              <p className="text-sm text-sentra-muted">
+                {t('pay.until', {
+                  date: new Date(current.currentPeriodEnd).toLocaleDateString(lang),
+                })}
+              </p>
+            )}
+            {current.scheduledPackage && current.currentPeriodEnd && (
+              <p className="text-sm text-amber-300">
+                {t('plan.scheduled', {
+                  name: current.scheduledPackage.name,
+                  price: `${price(current.scheduledPackage.priceCents, current.scheduledPackage.currency)} ${t(current.scheduledPackage.billingCycle === 'YEARLY' ? 'pricing.perYear' : 'pricing.perMonth')}`,
+                  date: new Date(current.currentPeriodEnd).toLocaleDateString(lang),
+                })}
+              </p>
+            )}
+          </div>
+          {current.scheduledPackage && auth && (
+            <button
+              type="button"
+              onClick={() => cancelPlanChange(auth).then(close, fail)}
+              className="shrink-0 cursor-pointer text-xs text-sentra-blue-2 underline underline-offset-4"
+            >
+              {t('plan.keepCurrent')}
+            </button>
+          )}
+          {startedInApp() && (
+            <a href={APP_LINK} className="sentra-btn-primary shrink-0 !px-4 !py-2.5 text-sm">
+              {t('pay.backToApp')}
+            </a>
+          )}
+        </div>
+      )}
+
+      {!countryLocked && (
+        <div className="mx-auto mt-8 max-w-xs">
+          <CountrySelect
+            value={billingCountry}
+            onChange={setChosenCountry}
+            label={t('pricing.billingCountry')}
+            placeholder={t('pricing.chooseCountry')}
+          />
+        </div>
+      )}
+
+      {packages === null ? (
+        <p className="mt-12 text-center text-sm text-sentra-muted">
+          {loadError ? (
+            <>
+              {t('pricing.loadFailed')}{' '}
+              <button
+                type="button"
+                onClick={() => setReload((n) => n + 1)}
+                className="cursor-pointer text-sentra-blue-2 underline underline-offset-4"
+              >
+                {t('pay.tryAgain')}
+              </button>
+            </>
+          ) : (
+            t('pricing.loading')
+          )}
+        </p>
+      ) : list.length === 0 ? (
+        <p className="mt-12 text-center text-sentra-muted">{t('pricing.empty')}</p>
+      ) : (
+        <div className="mx-auto mt-10 flex max-w-md flex-col gap-4 md:max-w-none md:flex-row md:flex-wrap md:justify-center">
+          {list.map((p) => {
+            // The emphasis comes from the package itself (set by the staff), never from its name, id or place.
+            const featured = p.isHighlighted === true
+            return (
+            <button
+              key={p.id}
+              type="button"
+              disabled={
+                (!!current && !(canChange && p.id !== current.package.id)) ||
+                (p.priceCents === 0 && status?.current?.package.priceCents === 0 && !status.current.canRenew)
+              }
+              onClick={() => {
+                setOutcome(null)
+                setChosenId(p.id)
+              }}
+              className={`group relative flex cursor-pointer items-center justify-between gap-4 overflow-hidden rounded-3xl border ${featured ? 'border-sentra-blue shadow-[0_18px_60px_rgba(19,155,255,0.22)]' : 'border-sentra-line'} bg-gradient-to-b from-sentra-panel-2 to-sentra-panel p-5 text-start transition duration-200 md:w-64 hover:-translate-y-0.5 hover:border-sentra-blue/60 hover:shadow-[0_18px_50px_rgba(19,155,255,0.14)] active:scale-[0.98] disabled:cursor-default disabled:opacity-60 disabled:hover:translate-y-0 md:flex-col md:items-stretch md:p-7`}
+            >
+              {featured && (
+                <span className="absolute end-5 top-0 rounded-b-xl bg-sentra-blue px-3 py-0.5 text-[11px] font-semibold">
+                  {t('pricing.recommended')}
+                </span>
+              )}
+              <span>
+                <span className="block text-lg font-semibold">{p.name}</span>
+                <span className="mt-1 flex items-center gap-1.5 text-sm text-sentra-muted">
+                  <Camera className="size-4 text-sentra-blue-2" aria-hidden />
+                  {t('pricing.upTo', { cameras: p.maxCameras })}
+                </span>
+              </span>
+              <span className="text-end md:text-start">
+                <span className="block whitespace-nowrap text-3xl font-bold md:mt-5 md:text-4xl">
+                  {price(p.priceCents, p.currency)}
+                </span>
+                {p.priceCents > 0 && (
+                  <span className="block text-xs text-sentra-muted">
+                    {t(p.billingCycle === 'YEARLY' ? 'pricing.perYear' : 'pricing.perMonth')}
+                  </span>
+                )}
+              </span>
+              <span
+                className={`hidden rounded-xl py-2.5 text-center text-sm font-semibold transition group-hover:brightness-110 md:mt-6 md:block ${
+                  featured || !hasFeatured
+                    ? 'bg-sentra-blue'
+                    : 'border border-sentra-line bg-sentra-panel-2'
+                } ${featured ? 'shadow-[0_8px_24px_rgba(19,155,255,0.35)]' : ''}`}
+              >
+                {t('pay.choose')}
+              </span>
+            </button>
+            )
+          })}
+        </div>
+      )}
+
+      <p className="mt-8 flex items-center justify-center gap-2 text-center text-sm text-sentra-muted">
+        <ShieldCheck className="size-4 shrink-0 text-sentra-blue-2" aria-hidden />
+        {t('pricing.included')}
+      </p>
+
+      {chosen && (
+        <Sheet
+          title={t(auth ? 'pay.payment' : 'pay.signIn')}
+          subtitle={auth ? undefined : t('pay.toContinue')}
+          closeLabel={t('pay.close')}
+          onClose={close}
+        >
+          {outcome ? (
+            finished(outcome)
+          ) : current && !checkout && auth ? (
+            <PlanChange
+              key={chosen.id}
+              auth={auth}
+              target={chosen}
+              lang={lang}
+              price={price}
+              onUpgrade={(opened) => {
+                setUpgrading(true)
+                setCheckout(opened)
+              }}
+              onScheduled={close}
+              onFail={fail}
+            />
+          ) : (
+            <>
+              <div className="mb-4 flex items-center justify-between gap-3 rounded-2xl bg-[#151f35] p-3.5">
+                <span>
+                  <span className="block font-semibold">{chosen.name}</span>
+                  <span className="block text-xs text-sentra-muted">
+                    {t(chosen.billingCycle === 'YEARLY' ? 'pricing.perYear' : 'pricing.perMonth')}
+                    {' · '}
+                    {t('pricing.upTo', { cameras: chosen.maxCameras })}
+                  </span>
+                </span>
+                <span className="text-2xl font-bold whitespace-nowrap">
+                  {price(chosen.priceCents, chosen.currency)}
+                </span>
+              </div>
+              {!auth ? (
+                <SignIn onSignedIn={signIn} />
+              ) : checkout ? (
+                <CardPayment
+                  key={checkout.transactionId}
+                  checkout={checkout}
+                  price={price(checkout.amountCents, checkout.currency)}
+                  onEnded={ended}
+                />
+              ) : prefill && status ? (
+                <BillingDetailsForm
+                  prefill={prefill}
+                  needsEmail={status.needsEmail}
+                  fallbackCountry={billingCountry}
+                  countryLocked={countryLocked}
+                  onCountryChange={setChosenCountry}
+                  busy={opening.current === chosen.id}
+                  onSubmit={(details) => toCard(chosen.id, details)}
+                />
+              ) : (
+                <p className="py-6 text-center text-sm text-sentra-muted">
+                  {t('pay.preparing')}
+                </p>
+              )}
+            </>
+          )}
+        </Sheet>
+      )}
+    </section>
+  )
+}

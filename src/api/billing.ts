@@ -1,0 +1,224 @@
+import { BACKEND_URL } from '../constants/backend'
+import type { PackageList, PublicPackage } from './packages'
+
+export type Profile = {
+  displayName?: string
+  email?: string
+  phone?: string
+}
+
+export type BillingStatus = {
+  suspendedByStaff: boolean
+  billingCountry: string | null
+  /** A verified payment was made: only the staff change the billing country now. */
+  billingCountryLocked?: boolean
+  needsEmail: boolean
+  current: {
+    package: PublicPackage
+    currentPeriodEnd: string | null
+    canRenew: boolean
+    /** A package that starts at the next renewal (a lower one, or one of the other billing cycle). */
+    scheduledPackage: PublicPackage | null
+  } | null
+}
+
+export type InPageCheckout = {
+  transactionId: string
+  sessionToken: string
+  merchantId: string
+  merchantSiteId: string
+  env: 'prod' | 'int'
+  amountCents: number
+  currency: string
+  cardHolderName: string
+  email: string
+  country?: string
+  /** The billing details this payment was opened with: the card form sends the same ones. */
+  billing?: BillingDetails
+}
+
+/** Billing details of one payment (free text: no country's format is assumed). */
+export type BillingDetails = {
+  firstName?: string
+  lastName?: string
+  email?: string
+  phone?: string
+  country?: string
+  address?: string
+  city?: string
+  zip?: string
+}
+
+export class BillingError extends Error {
+  status: number
+  code?: string
+
+  constructor(status: number, code?: string) {
+    super(`Billing request failed: ${status}`)
+    this.status = status
+    this.code = code
+  }
+}
+
+async function request<T>(
+  path: string,
+  { auth, body }: { auth?: string; body?: unknown } = {},
+): Promise<T> {
+  const res = await fetch(`${BACKEND_URL}${path}`, {
+    method: body === undefined ? 'GET' : 'POST',
+    headers: {
+      ...(body === undefined ? {} : { 'Content-Type': 'application/json' }),
+      ...(auth ? { Authorization: auth } : {}),
+    },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  })
+  const data = await res.json().catch(() => ({}))
+  if (!res.ok) throw new BillingError(res.status, data?.errorCode)
+  return data as T
+}
+
+/** Sends the SMS code; the phone's account is created when there is none. */
+export const sendPhoneCode = (phone: string) =>
+  request<{ session: string }>('/mobile-auth/register', { body: { phone } })
+
+export async function verifyPhoneCode(
+  phone: string,
+  code: string,
+  session: string,
+): Promise<string> {
+  const res = await request<{ tokens: { accessToken: string } }>(
+    '/mobile-auth/verify-otp',
+    { body: { phone, code, session } },
+  )
+  return `Bearer ${res.tokens.accessToken}`
+}
+
+export const sendEmailCode = (email: string) =>
+  request<{ session: string }>('/mobile-auth/send-email-otp', {
+    body: { email },
+  })
+
+type Tokens = { tokens: { accessToken: string } }
+
+export async function verifyEmailCode(
+  email: string,
+  code: string,
+  session: string,
+): Promise<string> {
+  const res = await request<Tokens>('/mobile-auth/verify-email-otp', {
+    body: { email, code, session },
+  })
+  return `Bearer ${res.tokens.accessToken}`
+}
+
+export async function signInWithPassword(
+  email: string,
+  password: string,
+): Promise<string> {
+  const res = await request<Tokens>('/mobile-auth/login', {
+    body: { email, password },
+  })
+  return `Bearer ${res.tokens.accessToken}`
+}
+
+/** Signed in already in the app: its one-time code becomes a billing session. */
+export async function exchangeHandoff(code: string): Promise<string> {
+  const res = await request<{ sessionToken: string }>(
+    '/billing/handoff/exchange',
+    { body: { code } },
+  )
+  return `BillingSession ${res.sessionToken}`
+}
+
+export const fetchProfile = (auth: string) =>
+  request<Profile>('/customers/me', { auth })
+
+export const fetchBillingStatus = (auth: string) =>
+  request<BillingStatus>('/billing/me', { auth })
+
+export const fetchMyPackages = (auth: string, country?: string) =>
+  request<PackageList>(`/billing/me/packages${country ? `?country=${encodeURIComponent(country)}` : ''}`, { auth })
+
+/** The free package needs no payment: choosing it is one request. */
+export const chooseFreePackage = (auth: string, packageId: string) =>
+  request<unknown>('/billing/me/choose-free-package', { auth, body: { packageId } })
+
+export const openCheckout = (
+  auth: string,
+  body: {
+    packageId: string
+    language: 'he' | 'en'
+    billingCountry?: string
+    email?: string
+    billingFirstName?: string
+    billingLastName?: string
+    billingPhone?: string
+    billingAddress?: string
+    billingCity?: string
+    billingZip?: string
+  },
+) => request<InPageCheckout>('/billing/me/checkout/in-page', { auth, body })
+
+/** What the payment form starts with: only what the account really holds. */
+export const fetchBillingDetails = (auth: string) =>
+  request<BillingDetails>('/billing/me/billing-details', { auth })
+
+/** The card script's technical answer when a payment did not go through. No card data. */
+export type SdkReport = {
+  sessionToken: string
+  sdkResult?: string
+  sdkErrorCode?: string
+  sdkReason?: string
+}
+
+/**
+ * PAID: confirmed. NOT_PAID: Nuvei itself says nothing was charged. PENDING: not
+ * known yet. Only NOT_PAID may be shown as "not charged".
+ */
+export const confirmCheckout = (
+  auth: string,
+  transactionId: string,
+  report?: SdkReport,
+) =>
+  request<{ status: 'PAID' | 'PENDING' | 'NOT_PAID' }>(
+    `/billing/me/checkout/${encodeURIComponent(transactionId)}/confirm`,
+    { auth, body: report ?? {} },
+  )
+
+/** What a change to this package costs and means, worked out by the server. */
+export type PlanChangePreview = {
+  kind: 'UPGRADE' | 'CAPACITY_INCREASE' | 'DOWNGRADE' | 'RENEWAL_CHANGE' | 'SAME' | 'CYCLE_CHANGE'
+  currency: string
+  immediateAmountCents: number
+  /** The price of every following period of the new package: a month or a year. */
+  newMonthlyPriceCents: number
+  newBillingCycle: 'MONTHLY' | 'YEARLY'
+  newMaxCameras: number
+  effectiveAt: string
+  nextBillingDate: string
+  camerasUsed: number
+  camerasOverNewLimit: number
+}
+
+export const fetchPlanChangePreview = (auth: string, packageId: string) =>
+  request<PlanChangePreview>(
+    `/billing/me/plan-change-preview?packageId=${encodeURIComponent(packageId)}`,
+    { auth },
+  )
+
+/** Opens the payment of an upgrade; the package changes only after it is verified. */
+export const openUpgrade = (auth: string, packageId: string) =>
+  request<InPageCheckout>('/billing/me/upgrade/in-page', { auth, body: { packageId } })
+
+/**
+ * A change that is not a paid upgrade: more cameras for the same price starts now, every other change
+ * starts at the next renewal. Pressing confirm is the customer's acceptance of what the screen showed.
+ */
+export const scheduleDowngrade = (auth: string, packageId: string) =>
+  request<{ success: boolean }>('/billing/me/plan-change', {
+    auth,
+    body: { packageId, changeConsent: true },
+  })
+
+export const cancelPlanChange = (auth: string) =>
+  request<{ success: boolean }>('/billing/me/plan-change/cancel', { auth, body: {} })
