@@ -68,6 +68,7 @@ export function PackagesPage() {
   const auth = useBillingAuth()
   const [status, setStatus] = useState<BillingStatus | null>(null)
   const [packages, setPackages] = useState<PublicPackage[] | null>(null)
+  const [singleMarket, setSingleMarket] = useState(false)
   // The billing country is the customer's own explicit choice: never taken from the page language.
   const [chosenCountry, setChosenCountry] = useState('')
   const [reload, setReload] = useState(0)
@@ -128,10 +129,11 @@ export function PackagesPage() {
       ? Promise.all([fetchMyPackages(auth, chosenCountry || undefined), fetchBillingStatus(auth)])
       : fetchPublicPackages(chosenCountry || undefined).then((list): [PackageList, null] => [list, null])
     load.then(
-      ([{ packages: list }, billing]) => {
+      ([{ packages: list, singleMarketCurrency }, billing]) => {
         if (cancelled) return
         setLoadError(false)
         setPackages(list)
+        setSingleMarket(!!singleMarketCurrency)
         setStatus(billing)
       },
       (cause) => {
@@ -178,10 +180,6 @@ export function PackagesPage() {
         email: details.email,
         billingFirstName: details.firstName,
         billingLastName: details.lastName,
-        billingPhone: details.phone,
-        billingAddress: details.address,
-        billingCity: details.city,
-        billingZip: details.zip,
       }).then(
         (opened) => opening.current === packageId && setCheckout(opened),
         (cause) => {
@@ -437,7 +435,7 @@ export function PackagesPage() {
         </div>
       )}
 
-      {!countryLocked && (
+      {!countryLocked && !singleMarket && (
         <div className="mx-auto mt-8 max-w-xs">
           <CountrySelect
             value={billingCountry}
@@ -500,7 +498,7 @@ export function PackagesPage() {
               </span>
               <span className="text-end md:text-start">
                 <span className="block whitespace-nowrap text-3xl font-bold md:mt-5 md:text-4xl">
-                  {price(p.priceCents, p.currency)}
+                  {p.priceCents === 0 ? t('pricing.free') : price(p.priceCents, p.currency)}
                 </span>
                 {p.priceCents > 0 && (
                   <span className="block text-xs text-sentra-muted">
