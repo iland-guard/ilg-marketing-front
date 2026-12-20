@@ -507,6 +507,7 @@
     "pay": "{{price}} zahlen",
     "paying": "Zahlung läuft…",
     "bankWaiting": "Ihre Bank kann Sie bitten, die Zahlung in ihrer App zu bestätigen. Bestätigen Sie dort und kehren Sie hierher zurück. Bitte schließen Sie die Seite nicht und zahlen Sie nicht erneut.",
+    "notStarted": "Die Zahlung konnte nicht gestartet werden, und es wurde nichts abgebucht. Bitte versuchen Sie es erneut.",
     "secure": "Die Kartendaten gehen direkt an das Zahlungsunternehmen. Wir speichern sie nie.",
     "confirmingTitle": "Zahlung wird bestätigt",
     "confirmingText": "Einen Moment, das dauert nicht lange.",

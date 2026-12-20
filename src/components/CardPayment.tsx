@@ -41,8 +41,8 @@ export function CardPayment({
 }: {
   checkout: InPageCheckout
   price: string
-  /** Called once per payment attempt, just before the card script is started. */
-  onStart: () => void
+  /** Called once per payment attempt before the card script is started; the card starts only when it resolves. */
+  onStart: () => Promise<unknown>
   /** Called once per payment attempt, when the card script has its answer. */
   onEnded: (end: PaymentEnd) => void
 }) {
@@ -97,12 +97,9 @@ export function CardPayment({
     }
   }, [checkout, i18n.language, t])
 
-  const pay = () => {
-    if (submitted.current || !client.current || !card.current || !name.trim()) return
-    submitted.current = true
-    setPaying(true)
-    setError(null)
-    onStart()
+  /** Starts the card script. Only after the server confirmed that the payment is starting. */
+  const begin = () => {
+    if (!client.current || !card.current) return
     const [firstName, ...rest] = name.trim().split(/\s+/)
     let answered = false
     client.current.createPayment(
@@ -129,6 +126,20 @@ export function CardPayment({
         onEnded(endOf(result))
       },
     )
+  }
+
+  const pay = () => {
+    if (submitted.current || !client.current || !card.current || !name.trim()) return
+    submitted.current = true
+    setPaying(true)
+    setError(null)
+    // The server must hold "this payment started" before the card is charged: if that cannot be
+    // saved, the payment does not start (and a new try is possible).
+    onStart().then(begin, () => {
+      submitted.current = false
+      setPaying(false)
+      setError(t('pay.notStarted'))
+    })
   }
 
   const box =

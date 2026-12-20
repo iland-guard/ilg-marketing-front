@@ -128,7 +128,7 @@ async function open() {
   const { browserContextId } = await send('Target.createBrowserContext')
   const { targetId } = await send('Target.createTarget', { url: 'about:blank', browserContextId })
   const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true })
-  const server = { status: 'PENDING', confirm: 'PENDING', statusCode: 200, opened: 0, calls: [] }
+  const server = { status: 'PENDING', confirm: 'PENDING', statusCode: 200, submittedStatus: 200, submittedDelay: 0, opened: 0, calls: [] }
   const to = (method, params) => send(method, params, sessionId)
   const respond = (requestId, status, body, contentType = 'application/json') =>
     to('Fetch.fulfillRequest', {
@@ -162,7 +162,9 @@ async function open() {
         return void respond(requestId, 200, checkoutOf(server.opened))
       }
       if (route.endsWith('/status')) return void respond(requestId, server.statusCode, { status: server.status })
-      if (route.endsWith('/submitted')) return void respond(requestId, 200, { success: true })
+      if (route.endsWith('/submitted')) {
+        return void setTimeout(() => respond(requestId, server.submittedStatus, { success: server.submittedStatus === 200 }), server.submittedDelay)
+      }
       if (route.endsWith('/confirm')) return void respond(requestId, 200, { status: server.confirm })
       return void respond(requestId, 404, {})
     }
@@ -319,5 +321,36 @@ describe('a payment is found again after a refresh or a visit to the bank app (r
     await sleep(1500)
     assert.ok(!(await page.storage()).includes('"old"'))
     assert.ok(!(await page.text()).includes('Payment under review'))
+  })
+
+  scenario('the card starts only after the server confirmed the start, and not at all when it cannot', async (page) => {
+    page.server.submittedDelay = 1500
+    await page.goto(`${site}/en/packages?package=pkg-1`)
+    assert.ok(await page.waitText('Cameras 4'))
+    await sleep(500)
+    await page.run(`document.querySelector('form button[type=submit]')?.click()`)
+    assert.ok(await page.waitFor(`/Pay /.test(document.body.innerText)`))
+    await page.click('Pay ')
+    await sleep(600)
+    assert.equal(await page.creates(), 0, 'the card started before the server answered')
+    assert.ok(await page.waitFor('window.__creates === 1'), 'the card did not start after the confirmation')
+    assert.ok(page.server.calls.some((call) => call.endsWith('/txn-1/submitted')))
+  })
+
+  scenario('the start cannot be saved: nothing is started, a message shows, and a new try works', async (page) => {
+    page.server.submittedStatus = 500
+    await page.goto(`${site}/en/packages?package=pkg-1`)
+    assert.ok(await page.waitText('Cameras 4'))
+    await sleep(500)
+    await page.run(`document.querySelector('form button[type=submit]')?.click()`)
+    assert.ok(await page.waitFor(`/Pay /.test(document.body.innerText)`))
+    await page.click('Pay ')
+    assert.ok(await page.waitText('We could not start the payment, and you were not charged'))
+    await sleep(500)
+    assert.equal(await page.creates(), 0, 'the card started although the start was not saved')
+    page.server.submittedStatus = 200
+    await page.click('Pay ')
+    assert.ok(await page.waitFor('window.__creates === 1'), 'a new try did not start the card')
+    assert.equal(page.server.opened, 1, 'a new order was opened')
   })
 })

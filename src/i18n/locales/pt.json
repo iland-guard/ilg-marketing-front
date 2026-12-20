@@ -507,6 +507,7 @@
     "pay": "Pagar {{price}}",
     "paying": "Pagando…",
     "bankWaiting": "O seu banco pode pedir que aprove o pagamento na aplicação dele. Aprove lá e volte aqui. Não feche esta página nem pague novamente.",
+    "notStarted": "Não foi possível iniciar o pagamento e nada foi cobrado. Tente novamente.",
     "secure": "Os dados do cartão vão direto para a empresa de pagamento. Nunca os guardamos.",
     "confirmingTitle": "Confirmando o seu pagamento",
     "confirmingText": "Um momento, não vai demorar.",

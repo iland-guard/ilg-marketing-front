@@ -507,6 +507,7 @@
     "pay": "Payer {{price}}",
     "paying": "Paiement en cours…",
     "bankWaiting": "Votre banque peut vous demander de valider le paiement dans son application. Validez-le là-bas, puis revenez ici. Ne fermez pas cette page et ne payez pas une seconde fois.",
+    "notStarted": "Le paiement n'a pas pu démarrer et vous n'avez pas été débité. Veuillez réessayer.",
     "secure": "Les données de la carte vont directement à la société de paiement. Nous ne les conservons jamais.",
     "confirmingTitle": "Confirmation de votre paiement",
     "confirmingText": "Un instant, cela ne sera pas long.",
