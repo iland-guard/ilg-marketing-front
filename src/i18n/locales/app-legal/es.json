@@ -178,6 +178,9 @@
               "Gestionar la suscripción y el pago: cobro inicial y cobros recurrentes, verificación del resultado del pago con el procesador de pagos, envío de la confirmación de pago y de avisos sobre un próximo cobro, un cambio, un fallo o una cancelación, tramitación de cancelaciones y reembolsos, y conservación de los registros exigidos por la ley.",
               "Prevenir el fraude y el uso indebido en los pagos."
             ]
+          },
+          {
+            "p": "Para las condiciones de facturación, cancelación y reembolso, consulte las Condiciones de uso, las Condiciones de cobro recurrente y la Política de cancelación y reembolso (sección 8 de las Condiciones de uso)."
           }
         ]
       },

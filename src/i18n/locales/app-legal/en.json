@@ -178,6 +178,9 @@
               "Manage the subscription and payment: initial and recurring charges, verifying the payment result with the payment processor, sending a payment confirmation and notices about an upcoming charge, change, failure or cancellation, handling cancellations and refunds, and keeping records required by law.",
               "Prevent fraud and misuse in payments."
             ]
+          },
+          {
+            "p": "For the terms of billing, cancellation and refunds, see the Terms of Use, the Recurring Billing Terms and the Cancellation and Refund Policy (section 8 of the Terms of Use)."
           }
         ]
       },
