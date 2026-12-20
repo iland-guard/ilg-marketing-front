@@ -305,7 +305,8 @@
       {
         "title": "6. Alertas y monitoreo",
         "paragraphs": [
-          "Las alertas por teléfono/mensajería son opcionales y no están garantizadas. El monitoreo humano opcional no garantiza detectar cada incidente."
+          "Las alertas por teléfono y mensajería son opcionales y dependen de la disponibilidad de la red del operador. No se garantiza su entrega. Usted es responsable de mantener actualizadas las listas de contactos y de actuar ante las alertas.",
+          "La supervisión humana opcional no garantiza la detección ni la prevención de todos los incidentes. Los tiempos de respuesta y la cobertura varían según el plan y las condiciones operativas."
         ]
       },
       {

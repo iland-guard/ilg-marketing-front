@@ -305,7 +305,8 @@
       {
         "title": "6. Alertes et monitoring",
         "paragraphs": [
-          "Les alertes téléphone/messagerie sont optionnelles et non garanties. Le monitoring humain optionnel ne garantit pas la détection de chaque incident."
+          "Les alertes par téléphone et par messagerie sont facultatives et dépendent de la disponibilité du réseau de l'opérateur. Leur remise n'est pas garantie. Vous êtes responsable de la mise à jour des listes de contacts et de la suite donnée aux alertes.",
+          "La surveillance humaine facultative ne garantit pas la détection ni la prévention de tous les incidents. Les délais de réaction et la couverture varient selon le forfait et les conditions opérationnelles."
         ]
       },
       {
