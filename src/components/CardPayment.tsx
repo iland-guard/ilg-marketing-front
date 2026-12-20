@@ -36,10 +36,13 @@ const endOf = (result: PaymentResult): PaymentEnd =>
 export function CardPayment({
   checkout,
   price,
+  onStart,
   onEnded,
 }: {
   checkout: InPageCheckout
   price: string
+  /** Called once per payment attempt, just before the card script is started. */
+  onStart: () => void
   /** Called once per payment attempt, when the card script has its answer. */
   onEnded: (end: PaymentEnd) => void
 }) {
@@ -99,6 +102,7 @@ export function CardPayment({
     submitted.current = true
     setPaying(true)
     setError(null)
+    onStart()
     const [firstName, ...rest] = name.trim().split(/\s+/)
     let answered = false
     client.current.createPayment(

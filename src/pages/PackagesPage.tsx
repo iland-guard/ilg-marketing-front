@@ -8,6 +8,7 @@ import {
   confirmCheckout,
   chooseFreePackage,
   fetchCheckoutStatus,
+  markCheckoutSubmitted,
   exchangeHandoff,
   fetchBillingDetails,
   fetchBillingStatus,
@@ -689,6 +690,7 @@ export function PackagesPage() {
                   key={checkout.transactionId}
                   checkout={checkout}
                   price={price(checkout.amountCents, checkout.currency)}
+                  onStart={() => void markCheckoutSubmitted(auth, checkout.transactionId).catch(() => undefined)}
                   onEnded={ended}
                 />
               ) : prefill && status ? (

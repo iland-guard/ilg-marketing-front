@@ -207,6 +207,13 @@ export const fetchCheckoutStatus = (auth: string, transactionId: string) =>
     { auth },
   )
 
+/** Tells the server the card payment is starting, so a silent Nuvei is never read as "not paid". */
+export const markCheckoutSubmitted = (auth: string, transactionId: string) =>
+  request<{ success: boolean }>(`/billing/me/checkout/${encodeURIComponent(transactionId)}/submitted`, {
+    auth,
+    body: {},
+  })
+
 /** What a change to this package costs and means, worked out by the server. */
 export type PlanChangePreview = {
   kind: 'UPGRADE' | 'CAPACITY_INCREASE' | 'DOWNGRADE' | 'RENEWAL_CHANGE' | 'SAME' | 'CYCLE_CHANGE'
