@@ -274,7 +274,7 @@
   "terms": {
     "title": "Terms of Use and Payment",
     "lastUpdated": "Last updated: December 9, 2026",
-    "intro": "These Terms of Use and Payment govern access to the {{brand}} website ({{siteDomain}}), applications and related services for AI camera analytics, optional phone/messaging notifications, optional human monitoring and camera viewing, future paid subscriptions, and payments made through the site.",
+    "intro": "These Terms of Use and Payment govern access to the {{brand}} website ({{siteDomain}}), applications and related services for AI camera analytics, optional phone/messaging notifications, optional human monitoring and camera viewing, paid subscriptions, and payments made through the site.",
     "sections": [
       {
         "id": "general",
@@ -331,20 +331,30 @@
         "id": "payment",
         "title": "7. Subscriptions and payments",
         "paragraphs": [
-          "Paid plans, trials and checkout will be offered under pricing shown at purchase. By subscribing you authorize recurring charges until cancellation according to the plan terms. Taxes may apply. Cancellation and refunds are described in section 8."
+          "The price, currency and billing cycle of each package are shown before payment. The amount shown on the payment page is the amount that will be charged, and no additional amount will be added to it. The recurring billing terms are set out on the “Recurring billing terms” page, and cancellation of a transaction and refunds are set out in section 8."
         ],
         "items": [
           "The amount and currency shown before you proceed to payment are the amount and currency that will be charged.",
-          "Payments are processed on the secure payment page of the payment processor {{paymentProcessor}}. Your card details do not reach us and are not stored by us.",
+          "Payment is made in secure card fields of the payment processor {{paymentProcessor}}, embedded in our page, or on the payment processor's payment page. The full card number and the security code (CVV) are entered only there, and do not reach us and are not stored by us. We store a token of the payment method, the last four digits, the card type and the card expiry date.",
+          "For the payment, your first and last name, billing country, email address, IP address, the amount and the currency are sent to the payment processor. We store the transaction records, the payment processor's responses, the payer's IP address and the record of your consent to recurring billing. Personal information related to the payment is processed as described in the Privacy Policy.",
+          "Your bank may require additional authentication of the card, for example in the bank's app. Successful authentication with the bank is not final approval of the payment. The payment is considered complete only after the payment processor has approved it and we have verified the final result with it.",
           "If your card is in a different currency, your bank or card issuer may charge a conversion or foreign transaction fee. These fees are beyond our control.",
           "By paying, you confirm that you are authorized to use the card and that the details you provided are correct.",
-          "After a successful payment you will receive a confirmation email with the transaction details and a reference number. The invoice or receipt is issued separately, as required by law.",
-          "A declined or incomplete payment is not charged. Questions about a charge? Contact us first and we will check right away."
+          "Recurring billing. A package marked “renews automatically” renews at the end of each billing period and is charged to the saved payment method, in the amount, cycle and on the dates shown before payment and approved by you in the consent box, until you stop the renewal. The full recurring billing terms are on the “Recurring billing terms” page. You can stop the renewal at any time (section 8.5), with no need to give a reason.",
+          "Notices before renewal. You will be sent an email before each renewal charge, stating the amount, the charge date and how to cancel, at least 7 days before the charge. For an annual package, an earlier notice is also sent, before the end of the period, stating the end date of the period and the option to cancel.",
+          "Payment result. A declined payment is not charged. If the result of a payment is uncertain, we check it with the payment processor, and the subscription is not activated until the payment is approved. If you were charged and the subscription was not activated, contact us and we will handle it.",
+          "Payment confirmation. After the payment is finally approved, a payment confirmation is sent to you by email, with the transaction details, the package name, the amount, the currency, the charge date and the last four digits of the card, and, for recurring billing, also the indication “recurring billing”, the billing cycle, the next charge date and how to cancel. The payment confirmation is not a tax invoice. To request an invoice or receipt, contact us as set out in section 16.",
+          "Failed recurring charge. If a renewal charge fails, we will try to collect it again and will notify you in writing, and you will be given a reasonable opportunity to pay with another payment method. The service may be restricted if the payment is not completed.",
+          "Subscription price and terms. The price and billing terms of the package apply to your subscription as presented and approved at the time of purchase. If we offer a new price or new terms, they will apply to you only if you approve them yourself.",
+          "Upgrade and move to a lower package. An upgrade to a higher package takes effect immediately after payment, and the proportional difference until the end of the current period is charged. The billing date is kept, and the next renewal is at the price of the new package. A move to a lower package takes effect on the next renewal date, and until then the current package remains in effect. A planned move can be cancelled before the renewal date."
         ]
       },
       {
         "id": "cancellation",
-        "title": "8. Cancellation and refunds",
+        "title": "8. Cancellation, stopping renewal and refunds",
+        "paragraphs": [
+          "You can stop automatic renewal at any time yourself (section 8.5). This is separate from cancelling a transaction and from a refund under the law (sections 8.1 to 8.4), which are not limited because you stopped the renewal. If you asked to cancel a transaction and for a refund, we will handle the request according to the law and will stop the future renewal at the same time."
+        ],
         "subsections": [
           {
             "title": "8.1 Private customers (consumers) in Israel",
@@ -352,10 +362,10 @@
               "Under the Consumer Protection Law, 5741-1981, and the Consumer Protection (Cancellation of Transaction) Regulations, 5771-2010:"
             ],
             "items": [
-              "You may cancel a transaction made on the website, by phone or by any other distance method within 14 days. The period starts on the day of the transaction or on the day you received the transaction confirmation with the disclosure details, whichever is later.",
+              "You may cancel a transaction made on the website or by any other distance method within 14 days. The period starts on the day of the transaction or on the day you received the transaction confirmation with the disclosure details, whichever is later.",
               "For a person with a disability, a senior citizen (aged 65 or over) and a new immigrant (within five years of immigration), the cancellation period is 4 months, provided the transaction included a conversation with the Company, including a conversation by electronic communication. For such a request we will ask for a document proving eligibility.",
-              "The refund is made within 14 days of receiving the cancellation notice, to the same payment method. A cancellation fee of {{cancellationFeePercent}}% of the transaction price or ₪{{cancellationFeeMaxIls}}, whichever is lower, is deducted from the refund. Where the law permits, payment for service actually provided until the cancellation is also deducted.",
-              "For an ongoing service, you may also cancel at any time by notice. The cancellation takes effect within 3 business days, and you are charged only until then."
+              "The refund is made within 14 days of receiving the cancellation notice, to the same payment method. A cancellation fee of {{cancellationFeePercent}}% of the transaction price or ₪{{cancellationFeeMaxIls}}, whichever is lower, is deducted from the refund, and in a contract for an ongoing service that has begun to be provided, the consumer pays the proportional consideration for the service provided until the cancellation. No cancellation fee applies where the cancellation results from a defect in the service, its non-supply or a breach on our part.",
+              "An ongoing transaction (subscription) can be cancelled at any time by notice in any of the ways in section 8.4. The engagement ends within three business days of the cancellation notice being delivered (six business days if sent by registered mail). You will not be charged for service provided after the end date, and the balance paid for the period after it will be refunded to you."
             ]
           },
           {
@@ -364,6 +374,7 @@
               "You may cancel the service contract within 14 days of the day it was concluded, without giving a reason.",
               "If you expressly asked us to start providing the service before the cancellation period ended, you pay only for the proportional part of the service provided until you notified us of the cancellation. If the service was fully provided at your express request, and you acknowledged that in this case you lose the right to cancel, you can no longer cancel.",
               "The refund is made within 14 days of receiving your notice, to the same payment method and without a fee.",
+              "You may also cancel through the “Withdraw from the contract here” button on the website. The button is displayed prominently and accessibly throughout the cancellation period, without having to sign in to an account. In the button you fill in or confirm your name, the identification of the contract and the email address at which to receive the confirmation, and then click “Confirm withdrawal”. A confirmation of receipt of the withdrawal is sent to you by email without delay, with the content of the notice and the date and time.",
               "You may use this wording (optional): “I hereby give notice that I cancel my contract for the provision of the following service: ___, ordered on ___. Name: ___, Address: ___, Date: ___.”"
             ]
           },
@@ -376,16 +387,28 @@
           {
             "title": "8.4 How to cancel",
             "paragraphs": [
-              "You can cancel in any of these ways. Please state your name, phone number and the reference number from the payment confirmation, or the date and amount of the transaction."
+              "You can cancel in any of these ways. State your name, the email or phone number with which you registered, and the date and amount of the transaction."
             ],
             "items": [
-              "Through the cancellation form on the website ({{siteDomain}}/cancel-transaction).",
+              "Through the transaction cancellation form on the website, which also appears in the footer of every page.",
               "By email: {{email}}",
               "By phone: {{phone}}",
               "By registered mail: {{officeAddress}}"
             ],
             "after": [
-              "We confirm receipt of every cancellation request."
+              "We send a confirmation of receipt for every cancellation request."
+            ]
+          },
+          {
+            "title": "8.5 Stopping automatic renewal",
+            "paragraphs": [
+              "If your package renews automatically, you can stop the renewal at any time, yourself, on the packages page of the website after signing in to your account, without giving a reason and without contacting us. After you stop it, no further renewal charges will be made, and the package remains in effect until the end of the paid period. You can resume automatic renewal before the end of the period. Stopping renewal is not a cancellation of a transaction and does not delete the account or the data. Your rights to cancel the transaction and to a refund under the law, as set out in sections 8.1 to 8.4, remain in effect. We will send you an email confirming that the renewal was stopped."
+            ]
+          },
+          {
+            "title": "8.6 How a refund is made",
+            "paragraphs": [
+              "Refunds are made to the same payment method with which the payment was made, through the payment processor. The refund is recorded by us, and how long it takes to appear in the card account depends on the bank and the card issuer. For every refund request we send you a confirmation that it was received and that the refund was made."
             ]
           }
         ]
@@ -473,13 +496,16 @@
     "name": "Full name",
     "email": "Email",
     "phone": "Phone number",
-    "details": "Which transaction to cancel? (reference number from the payment confirmation, date and amount)",
+    "details": "Which contract or transaction? (package name, date and amount, or the reference number from the payment confirmation)",
     "privacyNote": "The details are used only to handle the cancellation request, as described in the <privacy>Privacy Policy</privacy>.",
-    "send": "Send cancellation request",
-    "sent": "Your cancellation request was received. We will confirm receipt shortly.",
+    "send": "Withdraw from the contract here",
+    "sent": "Your withdrawal was received and recorded on {{time}}. We will send a written acknowledgement.",
     "error": "Something went wrong. Please try again, or contact us by email or phone.",
     "nameRequired": "Please enter your full name.",
-    "detailsRequired": "Please tell us which transaction to cancel."
+    "detailsRequired": "Please tell us which transaction to cancel.",
+    "confirm": "Confirm withdrawal",
+    "reviewTitle": "Check your details and confirm",
+    "edit": "Edit details"
   },
   "accessibility": {
     "title": "Accessibility Statement",
@@ -598,5 +624,78 @@
     "unavailable": "A plan change is not available right now.",
     "inProgress": "A payment for this change is already open. Try again in a few minutes.",
     "scheduledDone": "The change is scheduled"
+  },
+  "recurringTerms": {
+    "title": "Recurring billing terms",
+    "lastUpdated": "Last updated: December 9, 2026",
+    "intro": "These terms apply to a package that renews automatically, and are shown separately from the general terms of use.",
+    "sections": [
+      {
+        "title": "1. The service and the price",
+        "paragraphs": [
+          "The description of the package and what it includes, the price, the currency and the billing cycle are shown on the payment page before payment."
+        ]
+      },
+      {
+        "title": "2. Billing dates",
+        "paragraphs": [
+          "The first charge is made on the date of payment. Each recurring charge is made on the date on which the next period begins, once a month or once a year, depending on the package, and the next charge date is shown on the payment page and in the payment confirmation."
+        ]
+      },
+      {
+        "title": "3. How the payment method is used",
+        "paragraphs": [
+          "The payment method is stored with the payment processor as a token, and we will charge it only in the amount, cycle and on the dates you approved, without your being present for each charge."
+        ]
+      },
+      {
+        "title": "4. Duration of the consent",
+        "paragraphs": [
+          "The consent is valid until you stop the renewal or until the subscription ends."
+        ]
+      },
+      {
+        "title": "5. Cancellation and refunds",
+        "paragraphs": [
+          "You can stop the renewal at any time on the packages page. Cancellation of a transaction and refunds are set out in the cancellation and refunds policy."
+        ]
+      },
+      {
+        "title": "6. Notices",
+        "paragraphs": [
+          "We will send you an email before each charge, at least 7 days in advance, stating the amount, the date and how to cancel."
+        ]
+      },
+      {
+        "title": "7. Confirmation",
+        "paragraphs": [
+          "After payment we will send you an email with a copy of these terms, the subscription start date, the amount, the billing cycle, the last four digits of the card and a link to stop the renewal."
+        ]
+      },
+      {
+        "title": "8. Who bills you",
+        "paragraphs": [
+          "The company name, company number, registered office and actual office appear in section 1 of the terms of use and in the footer, and the contact details are on the support page."
+        ]
+      }
+    ]
+  },
+  "consent": {
+    "text": "I approve a recurring charge to my credit card of {{amount}} {{cycle}}. The charge renews until I stop the renewal, which I can do at any time on the packages page.",
+    "eachMonth": "every month",
+    "eachYear": "every year",
+    "read": "I read and agree to:",
+    "terms": "Terms of Use and Payment",
+    "recurring": "Recurring billing terms",
+    "cancellation": "Cancellation and refunds policy",
+    "privacy": "Privacy Policy",
+    "cardNote": "The full card number and security code do not reach us and are not stored by us."
+  },
+  "renewal": {
+    "stop": "Stop automatic renewal",
+    "resume": "Resume automatic renewal",
+    "resumeTitle": "Resume automatic renewal",
+    "resumeText": "The package will renew again at the end of the paid period and be charged to your saved payment method, until you stop it. Please confirm the consent below.",
+    "resumeConfirm": "Resume renewal"
   }
 }

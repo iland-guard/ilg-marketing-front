@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { CountrySelect } from './CountrySelect'
 import type { BillingDetails } from '../api/billing'
@@ -19,6 +19,9 @@ type Props = {
   countryLocked?: boolean
   onCountryChange?: (country: string) => void
   busy: boolean
+  /** The consent box of a recurring package, shown above the button; the button waits for it. */
+  consent?: ReactNode
+  consentMissing?: boolean
   onSubmit: (values: BillingDetailsValues) => void
 }
 
@@ -30,6 +33,8 @@ export function BillingDetailsForm({
   countryLocked,
   onCountryChange,
   busy,
+  consent,
+  consentMissing,
   onSubmit,
 }: Props) {
   const { t } = useTranslation()
@@ -63,7 +68,7 @@ export function BillingDetailsForm({
       className="space-y-3"
       onSubmit={(event) => {
         event.preventDefault()
-        if (!values.country) return
+        if (!values.country || consentMissing) return
         onSubmit({
           ...values,
           firstName: values.firstName.trim(),
@@ -93,7 +98,8 @@ export function BillingDetailsForm({
         />
       </label>
       <p className="text-xs text-sentra-muted">{t('pay.billingNote')}</p>
-      <button type="submit" disabled={busy} className="sentra-btn-primary h-12 w-full">
+      {consent}
+      <button type="submit" disabled={busy || consentMissing} className="sentra-btn-primary h-12 w-full disabled:opacity-60">
         {t('pay.toCard')}
       </button>
     </form>

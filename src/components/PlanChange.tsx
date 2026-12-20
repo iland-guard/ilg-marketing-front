@@ -10,6 +10,7 @@ import {
   type PlanChangePreview,
 } from '../api/billing'
 import type { PublicPackage } from '../api/packages'
+import { RecurringConsent } from './RecurringConsent'
 
 /**
  * What changing to another package means, shown before anything is confirmed.
@@ -24,6 +25,8 @@ export function PlanChange({
   price,
   onUpgrade,
   onScheduled,
+  consentRequired,
+  documentsVersion,
   onFail,
 }: {
   auth: string
@@ -32,12 +35,16 @@ export function PlanChange({
   price: (amountCents: number, currency: string) => string
   onUpgrade: (checkout: InPageCheckout) => void
   onScheduled: () => void
+  /** Automatic charging is on: a change to a paid package needs the ticked consent. */
+  consentRequired: boolean
+  documentsVersion?: string
   onFail: (cause: unknown) => void
 }) {
   const { t } = useTranslation()
   const [preview, setPreview] = useState<PlanChangePreview | 'unavailable' | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [agreed, setAgreed] = useState(false)
 
   useEffect(() => {
     let cancelled = false
@@ -58,12 +65,14 @@ export function PlanChange({
 
   const confirm = async () => {
     if (busy || !preview || preview === 'unavailable') return
+    if (needsConsent && !agreed) return
+    const consent = { accepted: agreed, language: lang ?? 'en', documentsVersion }
     setBusy(true)
     setError(null)
     try {
-      if (preview.kind === 'UPGRADE') onUpgrade(await openUpgrade(auth, target.id))
+      if (preview.kind === 'UPGRADE') onUpgrade(await openUpgrade(auth, target.id, consent))
       else {
-        await scheduleDowngrade(auth, target.id)
+        await scheduleDowngrade(auth, target.id, consent)
         onScheduled()
       }
     } catch (cause) {
@@ -84,6 +93,8 @@ export function PlanChange({
   }
 
   const upgrade = preview.kind === 'UPGRADE'
+  // A change that keeps the price (more cameras) and a free package record no new recurring charge.
+  const needsConsent = consentRequired && target.priceCents > 0 && preview.kind !== 'CAPACITY_INCREASE'
   const capacity = preview.kind === 'CAPACITY_INCREASE'
   const note = upgrade
     ? t('plan.upgradeNote')
@@ -136,13 +147,21 @@ export function PlanChange({
           {t('plan.overLimit', { used: preview.camerasUsed, limit: preview.newMaxCameras })}
         </p>
       )}
+      {needsConsent && (
+        <RecurringConsent
+          checked={agreed}
+          onChange={setAgreed}
+          amount={price(preview.newMonthlyPriceCents, preview.currency)}
+          cycle={target.billingCycle}
+        />
+      )}
       {error && (
         <p role="alert" className="mt-3 text-center text-sm text-amber-300">
           {error}
         </p>
       )}
 
-      <button type="button" onClick={confirm} disabled={busy} className="sentra-btn-primary mt-5 h-12 w-full disabled:opacity-60">
+      <button type="button" onClick={confirm} disabled={busy || (needsConsent && !agreed)} className="sentra-btn-primary mt-5 h-12 w-full disabled:opacity-60">
         {upgrade ? t('plan.confirmUpgrade') : t('plan.confirmDowngrade')}
       </button>
     </div>

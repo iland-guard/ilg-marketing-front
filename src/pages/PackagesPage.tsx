@@ -5,6 +5,8 @@ import { Camera, CheckCircle2, ShieldCheck } from 'lucide-react'
 import {
   BillingError,
   cancelPlanChange,
+  cancelRenewal,
+  resumeRenewal,
   confirmCheckout,
   chooseFreePackage,
   fetchCheckoutStatus,
@@ -22,6 +24,7 @@ import { fetchPublicPackages, type PackageList, type PublicPackage } from '../ap
 import { CountrySelect } from '../components/CountrySelect'
 import { BillingDetailsForm, type BillingDetailsValues } from '../components/BillingDetailsForm'
 import { CardPayment, type PaymentEnd } from '../components/CardPayment'
+import { RecurringConsent } from '../components/RecurringConsent'
 import { PayStatus } from '../components/PayStatus'
 import { PlanChange } from '../components/PlanChange'
 import { Sheet } from '../components/Sheet'
@@ -79,6 +82,12 @@ export function PackagesPage() {
   const [status, setStatus] = useState<BillingStatus | null>(null)
   const [packages, setPackages] = useState<PublicPackage[] | null>(null)
   const [singleMarket, setSingleMarket] = useState(false)
+  // Automatic charging is on: a payment needs the ticked consent. Never ticked in advance.
+  const [consentRequired, setConsentRequired] = useState(false)
+  const [agreed, setAgreed] = useState(false)
+  const [documentsVersion, setDocumentsVersion] = useState<string | undefined>()
+  const [renewalBusy, setRenewalBusy] = useState(false)
+  const [resumingRenewal, setResumingRenewal] = useState(false)
   // The billing country is the customer's own explicit choice: never taken from the page language.
   const [chosenCountry, setChosenCountry] = useState('')
   const [reload, setReload] = useState(0)
@@ -112,6 +121,7 @@ export function PackagesPage() {
     setCheckout(null)
     setUpgrading(false)
     setOutcome(null)
+    setAgreed(false)
   }, [])
 
   /** A refused or failed request: what the customer sees, never a raw error. */
@@ -124,6 +134,8 @@ export function PackagesPage() {
       if (code === 'BILLING_ALREADY_SUBSCRIBED') return setOutcome({ kind: 'subscribed' })
       if (code === 'BILLING_ACCOUNT_SUSPENDED') return setOutcome({ kind: 'suspended' })
       if (code === 'BILLING_PAYMENT_IN_PROGRESS') return setOutcome({ kind: 'review' })
+      // The legal documents changed while the page was open: the new version is loaded and accepted again.
+      if (code === 'BILLING_LEGAL_DOCUMENTS_OUTDATED') return (setAgreed(false), setReload((n) => n + 1))
       setOutcome({ kind: 'failed', why: 'start', verified: false })
     },
     [signIn],
@@ -148,11 +160,13 @@ export function PackagesPage() {
       ? Promise.all([fetchMyPackages(auth, chosenCountry || undefined), fetchBillingStatus(auth)])
       : fetchPublicPackages(chosenCountry || undefined).then((list): [PackageList, null] => [list, null])
     load.then(
-      ([{ packages: list, singleMarketCurrency }, billing]) => {
+      ([{ packages: list, singleMarketCurrency, recurringConsentRequired, legalDocumentsVersion }, billing]) => {
         if (cancelled) return
         setLoadError(false)
         setPackages(list)
         setSingleMarket(!!singleMarketCurrency)
+        setConsentRequired(!!recurringConsentRequired)
+        setDocumentsVersion(legalDocumentsVersion)
         setStatus(billing)
       },
       (cause) => {
@@ -206,6 +220,8 @@ export function PackagesPage() {
       openCheckout(auth, {
         packageId,
         language: lang === 'he' ? 'he' : 'en',
+        recurringConsent: agreed,
+        documentsVersion,
         billingCountry: details.country,
         email: details.email,
         billingFirstName: details.firstName,
@@ -218,7 +234,7 @@ export function PackagesPage() {
         },
       )
     },
-    [auth, fail, lang, startCheckout],
+    [auth, agreed, documentsVersion, fail, lang, startCheckout],
   )
 
   // Signed in and nothing to ask: the card fields open by themselves.
@@ -257,6 +273,8 @@ export function PackagesPage() {
     setUpgrading(false)
     setOutcome(null)
     setSlow(false)
+    setAgreed(false)
+    setResumingRenewal(false)
     setReload((n) => n + 1)
   }, [])
 
@@ -474,6 +492,35 @@ export function PackagesPage() {
     }
   }
 
+  // Stopping and resuming the automatic renewal, on the page the customer already manages the package in.
+  const stopRenewal = () => {
+    if (!auth || renewalBusy) return
+    setRenewalBusy(true)
+    cancelRenewal(auth).then(
+      () => (setRenewalBusy(false), setReload((n) => n + 1)),
+      (cause) => (setRenewalBusy(false), fail(cause)),
+    )
+  }
+  const startRenewal = () => {
+    if (!auth || renewalBusy || (consentRequired && !agreed)) return
+    setRenewalBusy(true)
+    resumeRenewal(auth, { accepted: agreed, language: lang ?? 'en', documentsVersion }).then(
+      () => (setRenewalBusy(false), setResumingRenewal(false), setAgreed(false), setReload((n) => n + 1)),
+      (cause) => (setRenewalBusy(false), fail(cause)),
+    )
+  }
+  const renewalControls =
+    consentRequired && auth && current && current.package.priceCents > 0 && current.status === 'ACTIVE' ? (
+      <button
+        type="button"
+        disabled={renewalBusy}
+        onClick={current.cancelAtPeriodEnd ? () => setResumingRenewal(true) : stopRenewal}
+        className="shrink-0 cursor-pointer text-xs text-sentra-blue-2 underline underline-offset-4 disabled:opacity-60"
+      >
+        {t(current.cancelAtPeriodEnd ? 'renewal.resume' : 'renewal.stop')}
+      </button>
+    ) : null
+
   return (
     <section className="mx-auto max-w-6xl px-4 py-10 md:py-16">
       <h1 className="text-center text-3xl font-bold tracking-tight md:text-5xl">
@@ -524,6 +571,7 @@ export function PackagesPage() {
               {t('plan.keepCurrent')}
             </button>
           )}
+          {renewalControls}
           {startedInApp() && (
             <a href={APP_LINK} className="sentra-btn-primary shrink-0 !px-4 !py-2.5 text-sm">
               {t('pay.backToApp')}
@@ -661,6 +709,8 @@ export function PackagesPage() {
               target={chosen}
               lang={lang}
               price={price}
+              consentRequired={consentRequired}
+              documentsVersion={documentsVersion}
               onUpgrade={(opened) => {
                 setUpgrading(true)
                 startCheckout(opened, chosen.id, true)
@@ -701,6 +751,17 @@ export function PackagesPage() {
                   countryLocked={countryLocked}
                   onCountryChange={setChosenCountry}
                   busy={opening.current === chosen.id}
+                  consent={
+                    consentRequired && chosen.priceCents > 0 ? (
+                      <RecurringConsent
+                        checked={agreed}
+                        onChange={setAgreed}
+                        amount={price(chosen.priceCents, chosen.currency)}
+                        cycle={chosen.billingCycle}
+                      />
+                    ) : undefined
+                  }
+                  consentMissing={consentRequired && chosen.priceCents > 0 && !agreed}
                   onSubmit={(details) => toCard(chosen.id, details)}
                 />
               ) : (
@@ -710,6 +771,25 @@ export function PackagesPage() {
               )}
             </>
           )}
+        </Sheet>
+      )}
+      {resumingRenewal && current && (
+        <Sheet title={t('renewal.resumeTitle')} closeLabel={t('pay.close')} onClose={() => (setResumingRenewal(false), setAgreed(false))}>
+          <p className="text-sm leading-relaxed text-sentra-muted">{t('renewal.resumeText')}</p>
+          <RecurringConsent
+            checked={agreed}
+            onChange={setAgreed}
+            amount={price(current.package.priceCents, current.package.currency)}
+            cycle={current.package.billingCycle}
+          />
+          <button
+            type="button"
+            onClick={startRenewal}
+            disabled={renewalBusy || !agreed}
+            className="sentra-btn-primary mt-5 h-12 w-full disabled:opacity-60"
+          >
+            {t('renewal.resumeConfirm')}
+          </button>
         </Sheet>
       )}
     </section>

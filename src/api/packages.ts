@@ -18,6 +18,10 @@ export type PackageList = {
   countryCurrencies: Record<string, string>
   /** Set while every country pays in this one currency: the list needs no billing country. */
   singleMarketCurrency?: string | null
+  /** Automatic charging is on: a payment needs the ticked consent to the recurring charge. */
+  recurringConsentRequired?: boolean
+  /** The version of the legal documents the consent box refers to; sent back with the consent. */
+  legalDocumentsVersion?: string
 }
 
 /** The price list of the market of `country`; the international default while the country is not chosen. */

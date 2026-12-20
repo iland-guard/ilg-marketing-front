@@ -10,7 +10,7 @@ import { LangLayout } from './components/LangLayout'
 import { HomePage } from './pages/HomePage'
 import { PaymentsPage } from './pages/PaymentsPage'
 import { PackagesPage } from './pages/PackagesPage'
-import { AccessibilityPage, TermsPage } from './pages/LegalPages'
+import { AccessibilityPage, RecurringTermsPage, TermsPage } from './pages/LegalPages'
 import { CancelTransactionPage } from './pages/CancelTransactionPage'
 import {
   DeleteAccountPage,
@@ -104,6 +104,7 @@ export default function App() {
               <Route path="pricing" element={<MovedPage to="/packages" />} />
               <Route path="privacy-policy" element={<PrivacyPage />} />
               <Route path="terms" element={<TermsPage />} />
+              <Route path="recurring-terms" element={<RecurringTermsPage />} />
               <Route path="accessibility" element={<AccessibilityPage />} />
               <Route path="delete-account" element={<DeleteAccountPage />} />
               <Route path="support" element={<SupportPage />} />

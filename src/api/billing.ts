@@ -160,6 +160,10 @@ export const openCheckout = (
   body: {
     packageId: string
     language: 'he' | 'en'
+    /** The ticked consent to the recurring charge; the server refuses a payment without it. */
+    recurringConsent?: boolean
+    /** The version of the legal documents the page showed next to the box (from the price list). */
+    documentsVersion?: string
     billingCountry?: string
     email?: string
     billingFirstName?: string
@@ -236,18 +240,35 @@ export const fetchPlanChangePreview = (auth: string, packageId: string) =>
   )
 
 /** Opens the payment of an upgrade; the package changes only after it is verified. */
-export const openUpgrade = (auth: string, packageId: string) =>
-  request<InPageCheckout>('/billing/me/upgrade/in-page', { auth, body: { packageId } })
+export const openUpgrade = (auth: string, packageId: string, consent: Consent) =>
+  request<InPageCheckout>('/billing/me/upgrade/in-page', {
+    auth,
+    body: { packageId, changeConsent: consent.accepted, language: consent.language, documentsVersion: consent.documentsVersion },
+  })
 
 /**
  * A change that is not a paid upgrade: more cameras for the same price starts now, every other change
  * starts at the next renewal. Pressing confirm is the customer's acceptance of what the screen showed.
  */
-export const scheduleDowngrade = (auth: string, packageId: string) =>
+export const scheduleDowngrade = (auth: string, packageId: string, consent: Consent) =>
   request<{ success: boolean }>('/billing/me/plan-change', {
     auth,
-    body: { packageId, changeConsent: true },
+    body: { packageId, changeConsent: consent.accepted, language: consent.language, documentsVersion: consent.documentsVersion },
   })
 
 export const cancelPlanChange = (auth: string) =>
   request<{ success: boolean }>('/billing/me/plan-change/cancel', { auth, body: {} })
+
+/** The customer's answer to the recurring-charge consent box, and the language it was shown in. */
+export type Consent = { accepted: boolean; language: string; documentsVersion?: string }
+
+/** Stops the automatic renewal: the package stays until the end of the paid period. */
+export const cancelRenewal = (auth: string) =>
+  request<{ success: boolean }>('/billing/me/cancel-renewal', { auth, body: {} })
+
+/** Turns the automatic renewal back on: a new consent to the recurring charge is needed. */
+export const resumeRenewal = (auth: string, consent: Consent) =>
+  request<{ success: boolean }>('/billing/me/resume-renewal', {
+    auth,
+    body: { recurringConsent: consent.accepted, language: consent.language, documentsVersion: consent.documentsVersion },
+  })
