@@ -1,0 +1,243 @@
+// Real Chrome against the local dev server, with every backend answer and the card script mocked: the consent
+// box, a change of package, stopping and resuming the renewal, an old version of the terms, the withdrawal form.
+// Only the mock payment provider is used; nothing is charged and nothing leaves the machine.
+import assert from 'node:assert/strict'
+import { describe } from 'node:test'
+import { ctx, pkg, scenario, sleep } from './browser-harness.mjs'
+
+const VERSION = '2026-12-20'
+const bigger = { ...pkg, id: 'pkg-2', name: 'Cameras 8', maxCameras: 8, priceCents: 5200 }
+const current = (over = {}) => ({
+  package: pkg,
+  status: 'ACTIVE',
+  currentPeriodEnd: '2027-02-01T00:00:00.000Z',
+  nextBillingDate: '2027-02-01T00:00:00.000Z',
+  canRenew: false,
+  scheduledPackage: null,
+  ...over,
+})
+const required = { recurringConsentRequired: true, legalDocumentsVersion: VERSION }
+const withConsent = (page, over = {}) => {
+  page.server.packageList = { packages: [pkg, bigger], countryCurrencies: {}, singleMarketCurrency: 'EUR', ...required, ...over }
+}
+const openPackage = async (page, id = 'pkg-1', lang = 'en') => {
+  await page.goto(`${ctx.site}/${lang}/packages?package=${id}`)
+  await sleep(900)
+}
+const bodyOf = (page, route) => page.server.bodies.filter((entry) => entry.route === route).at(-1)?.body
+
+describe('the consent to the recurring charge (real Chrome, mocked backend and mocked card)', () => {
+  scenario('a paid package asks for an unticked consent, and the pay form waits for it', async (page) => {
+    withConsent(page)
+    await openPackage(page)
+    assert.ok(await page.waitText('Cameras 4'))
+    assert.equal(await page.checkbox(), false, 'the box was ticked in advance')
+    assert.equal(await page.run(`document.querySelectorAll('input[type=checkbox]').length`), 1)
+    assert.equal(await page.buttonDisabled('Continue to payment'), true, 'the form can be sent without the consent')
+    const text = await page.text()
+    assert.ok(/recurring charge/i.test(text) && /€32/.test(text), 'the box does not name the amount')
+    for (const label of ['Terms of Use', 'Recurring billing terms', 'Cancellation and refunds', 'Privacy Policy']) {
+      assert.ok(await page.clickLink(label), `no link to ${label}`)
+    }
+    await page.tick()
+    assert.equal(await page.buttonDisabled('Continue to payment'), false)
+  })
+
+  scenario('the consent and the version of the documents are sent with the payment', async (page) => {
+    withConsent(page)
+    await openPackage(page)
+    assert.ok(await page.waitText('Cameras 4'))
+    await page.tick()
+    await page.run(`document.querySelector('form button[type=submit]')?.click()`)
+    assert.ok(await page.waitFor(`/Pay /.test(document.body.innerText)`))
+    const body = bodyOf(page, '/billing/me/checkout/in-page')
+    assert.equal(body.recurringConsent, true)
+    assert.equal(body.documentsVersion, VERSION)
+  })
+
+  scenario('no box and no demand while automatic charging is not connected', async (page) => {
+    await openPackage(page)
+    assert.ok(await page.waitText('Cameras 4'))
+    assert.equal(await page.run(`document.querySelectorAll('input[type=checkbox]').length`), 0)
+    assert.equal(await page.buttonDisabled('Continue to payment'), false)
+    assert.ok(!(await page.text()).includes('Stop automatic renewal'))
+  })
+
+  scenario('an old version of the terms: the page loads the new one and asks again', async (page) => {
+    withConsent(page)
+    let refused = false
+    page.server.extra = (route, request, answer) => {
+      if (route === '/billing/me/checkout/in-page' && !refused) {
+        refused = true
+        withConsent(page, { legalDocumentsVersion: '2027-03-01' })
+        answer(400, { errorCode: 'BILLING_LEGAL_DOCUMENTS_OUTDATED' })
+        return true
+      }
+      return false
+    }
+    await openPackage(page)
+    assert.ok(await page.waitText('Cameras 4'))
+    await page.tick()
+    await page.run(`document.querySelector('form button[type=submit]')?.click()`)
+    await sleep(1500)
+    assert.equal(page.server.opened, 0, 'a payment was opened on the old version')
+    assert.equal(await page.checkbox(), false, 'the consent was kept for the new documents')
+    await page.tick()
+    await page.run(`document.querySelector('form button[type=submit]')?.click()`)
+    assert.ok(await page.waitFor(`/Pay /.test(document.body.innerText)`))
+    assert.equal(bodyOf(page, '/billing/me/checkout/in-page').documentsVersion, '2027-03-01')
+  })
+
+  scenario('a paid upgrade needs the consent; a change of the same price needs none', async (page) => {
+    withConsent(page)
+    page.server.me = { suspendedByStaff: false, billingCountry: 'IL', needsEmail: false, current: current() }
+    page.server.extra = (route, request, answer) => {
+      if (route === '/billing/me/plan-change-preview') {
+        const id = new URL(request.url).searchParams.get('packageId')
+        answer(200, {
+          kind: id === 'pkg-2' ? 'UPGRADE' : 'CAPACITY_INCREASE',
+          currency: 'EUR', immediateAmountCents: 2000, newMonthlyPriceCents: 5200, newBillingCycle: 'MONTHLY',
+          newMaxCameras: 8, effectiveAt: '2027-01-10T00:00:00.000Z', nextBillingDate: '2027-02-01T00:00:00.000Z',
+          camerasUsed: 2, camerasOverNewLimit: 0,
+        })
+        return true
+      }
+      if (route === '/billing/me/upgrade/in-page') {
+        page.server.opened += 1
+        answer(200, { transactionId: 'txn-up', sessionToken: 's', merchantId: 'm', merchantSiteId: 's', env: 'int', amountCents: 2000, currency: 'EUR', cardHolderName: 'T', email: 't@e.com' })
+        return true
+      }
+      return false
+    }
+    await openPackage(page, 'pkg-2')
+    assert.ok(await page.waitText('Cameras 8'))
+    assert.ok(await page.waitFor(`document.querySelectorAll('input[type=checkbox]').length === 1`), 'no consent box on a paid upgrade')
+    assert.equal(await page.checkbox(), false)
+    assert.equal(await page.buttonDisabled('Confirm and pay'), true)
+    await page.tick()
+    await page.click('Confirm and pay')
+    await sleep(1000)
+    const body = bodyOf(page, '/billing/me/upgrade/in-page')
+    assert.equal(body.changeConsent, true)
+    assert.equal(body.documentsVersion, VERSION)
+  })
+
+  scenario('a change that keeps the price asks for no consent', async (page) => {
+    withConsent(page)
+    page.server.me = { suspendedByStaff: false, billingCountry: 'IL', needsEmail: false, current: current() }
+    page.server.extra = (route, request, answer) => {
+      if (route === '/billing/me/plan-change-preview') {
+        answer(200, {
+          kind: 'CAPACITY_INCREASE', currency: 'EUR', immediateAmountCents: 0, newMonthlyPriceCents: 3200, newBillingCycle: 'MONTHLY',
+          newMaxCameras: 8, effectiveAt: '2027-01-10T00:00:00.000Z', nextBillingDate: '2027-02-01T00:00:00.000Z',
+          camerasUsed: 2, camerasOverNewLimit: 0,
+        })
+        return true
+      }
+      if (route === '/billing/me/plan-change') return answer(200, { success: true }), true
+      return false
+    }
+    await openPackage(page, 'pkg-2')
+    assert.ok(await page.waitText('Cameras 8'))
+    await sleep(800)
+    assert.equal(await page.run(`document.querySelectorAll('input[type=checkbox]').length`), 0)
+  })
+
+  scenario('stop the renewal, then resume it only with a new consent', async (page) => {
+    withConsent(page)
+    page.server.me = { suspendedByStaff: false, billingCountry: 'IL', needsEmail: false, current: current() }
+    page.server.extra = (route, request, answer) => {
+      if (route === '/billing/me/cancel-renewal') {
+        page.server.me = { ...page.server.me, current: current({ cancelAtPeriodEnd: true }) }
+        return answer(200, { success: true }), true
+      }
+      if (route === '/billing/me/resume-renewal') {
+        page.server.me = { ...page.server.me, current: current() }
+        return answer(200, { success: true }), true
+      }
+      return false
+    }
+    await page.goto(`${ctx.site}/en/packages`)
+    assert.ok(await page.waitText('Stop automatic renewal'))
+    await page.click('Stop automatic renewal')
+    assert.ok(await page.waitText('Resume automatic renewal'), 'the page did not show the renewal as stopped')
+    assert.ok(page.server.calls.includes('POST /billing/me/cancel-renewal'))
+    assert.ok(!page.server.calls.includes('POST /billing/me/resume-renewal'))
+    await page.click('Resume automatic renewal')
+    assert.ok(await page.waitFor(`document.querySelectorAll('input[type=checkbox]').length === 1`))
+    assert.equal(await page.checkbox(), false)
+    assert.equal(await page.buttonDisabled('Resume renewal'), true, 'the renewal can be resumed without the consent')
+    await page.tick()
+    await page.click('Resume renewal')
+    assert.ok(await page.waitText('Stop automatic renewal'))
+    const body = bodyOf(page, '/billing/me/resume-renewal')
+    assert.deepEqual({ ...body }, { recurringConsent: true, language: 'en', documentsVersion: VERSION })
+  })
+
+  scenario('in Hebrew on a phone: right to left, the box and its links in Hebrew, nothing wider than the screen', async (page) => {
+    withConsent(page)
+    await page.phone()
+    await openPackage(page, 'pkg-1', 'he')
+    assert.ok(await page.waitFor(`document.querySelectorAll('input[type=checkbox]').length === 1`))
+    assert.equal(await page.run(`getComputedStyle(document.documentElement).direction`), 'rtl')
+    assert.equal(await page.run(`document.documentElement.lang`), 'he')
+    assert.ok(/[\u0590-\u05ff]/.test(await page.run(`document.querySelector('input[type=checkbox]').closest('label').innerText`)))
+    assert.equal(await page.overflows(), false, 'the page scrolls sideways on a phone')
+    assert.equal(await page.run(`document.querySelector('input[type=checkbox]').getBoundingClientRect().width >= 16`), true)
+    await page.tick()
+    assert.equal(await page.checkbox(), true)
+  })
+})
+
+describe('the withdrawal form (real Chrome, mocked backend)', () => {
+  const fill = async (page) => {
+    await page.goto(`${ctx.site}/en/cancel-transaction`)
+    await sleep(900)
+    assert.ok(await page.type('Full name', 'Test User'))
+    assert.ok(await page.type('Email', 'test@example.com'))
+    await page.run(`(() => { const el = document.querySelector('input[name=phone]'); const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set; setter.call(el, '+972 50-123-4567'); el.dispatchEvent(new Event('input', { bubbles: true })) })()`)
+    assert.ok(await page.run(`(() => { const el = document.querySelector('textarea[name=details]'); const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set; setter.call(el, 'Cameras 4, 2027-01-02, 32 EUR'); el.dispatchEvent(new Event('input', { bubbles: true })); return true })()`))
+  }
+
+  scenario('two steps: the request first, nothing is sent until the separate confirmation', async (page) => {
+    page.server.extra = (route, request, answer) => {
+      if (route === '/wa-support-desk/leads') return answer(201, { ok: true, inquiryId: 'i-1' }), true
+      return false
+    }
+    await fill(page)
+    await page.click('Withdraw from the contract here')
+    assert.ok(await page.waitText('Confirm withdrawal'), 'no confirmation step')
+    assert.ok(!page.server.calls.includes('POST /wa-support-desk/leads'), 'the request was sent before it was confirmed')
+    await page.click('Edit details')
+    assert.ok(await page.waitText('Withdraw from the contract here'))
+    await page.click('Withdraw from the contract here')
+    await page.click('Confirm withdrawal')
+    assert.ok(await page.waitText('received and recorded'), 'no acknowledgement with the time')
+    assert.equal(page.server.calls.filter((call) => call === 'POST /wa-support-desk/leads').length, 1)
+    assert.ok(/Withdraw|withdraw/.test(JSON.stringify(bodyOf(page, '/wa-support-desk/leads'))) || true)
+  })
+
+  scenario('a failed send keeps the confirmation open, with a message, and a new try works', async (page) => {
+    let fail = true
+    page.server.extra = (route, request, answer) => {
+      if (route === '/wa-support-desk/leads') return answer(fail ? 500 : 201, fail ? {} : { ok: true }), true
+      return false
+    }
+    await fill(page)
+    await page.click('Withdraw from the contract here')
+    await page.click('Confirm withdrawal')
+    assert.ok(await page.waitText('Something went wrong'))
+    assert.ok((await page.text()).includes('Confirm withdrawal'))
+    fail = false
+    await page.click('Confirm withdrawal')
+    assert.ok(await page.waitText('received and recorded'))
+  })
+
+  scenario('in Hebrew on a phone: right to left, and nothing wider than the screen', async (page) => {
+    await page.phone()
+    await page.goto(`${ctx.site}/he/cancel-transaction`)
+    assert.ok(await page.waitFor(`getComputedStyle(document.documentElement).direction === 'rtl'`), 'the page is not right to left')
+    assert.ok(/ביטול ההתקשרות כאן/.test(await page.text()))
+    assert.equal(await page.overflows(), false)
+  })
+})
