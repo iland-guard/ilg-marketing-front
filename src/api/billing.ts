@@ -197,6 +197,16 @@ export const confirmCheckout = (
     { auth, body: report ?? {} },
   )
 
+/**
+ * Read only: where one payment stands, asked by its own id. For a page that was refreshed or came
+ * back from the bank's app. PENDING for as long as a second payment would still be refused.
+ */
+export const fetchCheckoutStatus = (auth: string, transactionId: string) =>
+  request<{ status: 'PAID' | 'PENDING' | 'NOT_PAID' }>(
+    `/billing/me/checkout/${encodeURIComponent(transactionId)}/status`,
+    { auth },
+  )
+
 /** What a change to this package costs and means, worked out by the server. */
 export type PlanChangePreview = {
   kind: 'UPGRADE' | 'CAPACITY_INCREASE' | 'DOWNGRADE' | 'RENEWAL_CHANGE' | 'SAME' | 'CYCLE_CHANGE'

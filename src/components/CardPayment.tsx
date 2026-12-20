@@ -171,6 +171,11 @@ export function CardPayment({
         />
       </label>
       {error && <p className="text-sm text-amber-300">{error}</p>}
+      {paying && (
+        <p role="status" className="text-center text-sm leading-relaxed text-sentra-muted">
+          {t('pay.bankWaiting')}
+        </p>
+      )}
       <button
         type="submit"
         disabled={!ready || paying || !name.trim()}

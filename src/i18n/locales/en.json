@@ -507,6 +507,7 @@
     "holder": "Name on the card",
     "pay": "Pay {{price}}",
     "paying": "Paying…",
+    "bankWaiting": "Your bank may ask you to approve the payment in its app. Approve it there, then come back here. Please don't close this page or pay again.",
     "secure": "Card details go straight to the payment company. We never store them.",
     "confirmingTitle": "Confirming your payment",
     "confirmingText": "One moment, this will not take long.",

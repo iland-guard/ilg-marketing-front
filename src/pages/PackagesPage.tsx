@@ -7,6 +7,7 @@ import {
   cancelPlanChange,
   confirmCheckout,
   chooseFreePackage,
+  fetchCheckoutStatus,
   exchangeHandoff,
   fetchBillingDetails,
   fetchBillingStatus,
@@ -26,12 +27,20 @@ import { Sheet } from '../components/Sheet'
 import { SignIn } from '../components/SignIn'
 import { setBillingAuth, useBillingAuth } from '../hooks/useBillingAuth'
 import { useScrollOnEnter } from '../hooks/useScrollOnEnter'
+import {
+  forgetOpenPayment,
+  onPageReturn,
+  recoverOpenPayment,
+  rememberOpenPayment,
+} from '../utils/paymentRecovery'
 
 const APP_LINK = 'sentraai://subscription'
 const SUPPORT_LINK = 'mailto:support@sentraai.ai'
 const FROM_APP_KEY = 'sentra_from_app'
 /** The purchase began in the app when the app opened this page with its one-time code. */
 const startedInApp = () => sessionStorage.getItem(FROM_APP_KEY) === '1'
+// What survives a refresh, a discarded tab or a visit to the bank's app: only the payment's own id.
+const openPayments = window.localStorage
 
 type Why = 'auth' | 'declined' | 'start'
 
@@ -85,9 +94,18 @@ export function PackagesPage() {
   const [loadError, setLoadError] = useState(false)
   // One checkout is opened per chosen package, also when effects run twice.
   const opening = useRef<string | null>(null)
+  // A payment found again after a refresh: it is asked about by its id, without the card fields.
+  const [resumedId, setResumedId] = useState<string | null>(null)
+  const resumed = useRef(false)
+  // Once a payment is settled, a late answer of the card script changes nothing.
+  const settled = useRef(false)
 
   const signIn = useCallback((value: string | null) => {
     opening.current = null
+    resumed.current = false
+    settled.current = false
+    setResumedId(null)
+    forgetOpenPayment(openPayments)
     setBillingAuth(value)
     setStatus(null)
     setCheckout(null)
@@ -169,6 +187,17 @@ export function PackagesPage() {
       minimumFractionDigits: amountCents % 100 ? 2 : 0,
     }).format(amountCents / 100)
 
+  /** A payment window opened: only its id is remembered, so a refresh can find it again. */
+  const startCheckout = useCallback((opened: InPageCheckout, packageId: string, upgrade: boolean) => {
+    settled.current = false
+    rememberOpenPayment(openPayments, {
+      transactionId: opened.transactionId,
+      packageId,
+      upgrading: upgrade,
+    })
+    setCheckout(opened)
+  }, [])
+
   const toCard = useCallback(
     (packageId: string, details: BillingDetailsValues) => {
       if (!auth || opening.current === packageId || !details.country) return
@@ -181,14 +210,14 @@ export function PackagesPage() {
         billingFirstName: details.firstName,
         billingLastName: details.lastName,
       }).then(
-        (opened) => opening.current === packageId && setCheckout(opened),
+        (opened) => opening.current === packageId && startCheckout(opened, packageId, false),
         (cause) => {
           opening.current = null
           fail(cause)
         },
       )
     },
-    [auth, fail, lang],
+    [auth, fail, lang, startCheckout],
   )
 
   // Signed in and nothing to ask: the card fields open by themselves.
@@ -233,12 +262,17 @@ export function PackagesPage() {
   /** Another payment attempt: a fresh checkout, never the one that just ended. */
   const retry = useCallback(() => {
     opening.current = null
+    settled.current = false
+    setResumedId(null)
+    forgetOpenPayment(openPayments)
     setCheckout(null)
     setUpgrading(false)
     setOutcome(null)
   }, [])
 
   const succeeded = useCallback(() => {
+    settled.current = true
+    forgetOpenPayment(openPayments)
     setOutcome({ kind: 'success' })
     setReload((n) => n + 1)
   }, [])
@@ -260,7 +294,7 @@ export function PackagesPage() {
   }
 
   const ended = (end: PaymentEnd) => {
-    if (!auth || !checkout) return
+    if (!auth || !checkout || settled.current) return
     if (end.kind === 'approved') return void waitForPayment()
     setOutcome({ kind: 'confirming' })
     confirmCheckout(auth, checkout.transactionId, {
@@ -273,11 +307,39 @@ export function PackagesPage() {
         known === 'PAID'
           ? succeeded()
           : known === 'NOT_PAID'
-            ? setOutcome({ kind: 'failed', why: whyFailed(end), verified: true })
+            ? (forgetOpenPayment(openPayments), setOutcome({ kind: 'failed', why: whyFailed(end), verified: true }))
             : setOutcome({ kind: 'review' }),
       () => setOutcome({ kind: 'review' }),
     )
   }
+
+  const paymentId = checkout?.transactionId ?? resumedId
+
+  /**
+   * Asks the server where the open payment stands (by its id; read only). While the card script is
+   * still waiting (`live`), only "paid" matters: nothing is ended or restarted from here.
+   */
+  const settle = useCallback(
+    async (live = false) => {
+      if (!auth || settled.current) return
+      try {
+        const state = paymentId ? (await fetchCheckoutStatus(auth, paymentId)).status : null
+        if (state === 'PAID') return succeeded()
+        if (live) return
+        if (state === 'NOT_PAID') {
+          settled.current = true
+          forgetOpenPayment(openPayments)
+          return setOutcome({ kind: 'failed', why: 'start', verified: true })
+        }
+        // An upgrade is already subscribed: only its own payment settles it.
+        const billing = state ? null : await fetchBillingStatus(auth)
+        if (!upgrading && billing?.current && !billing.current.canRenew) succeeded()
+      } catch {
+        // Asked again on the next round.
+      }
+    },
+    [auth, paymentId, upgrading, succeeded],
+  )
 
   // A payment whose result is not known: ask again, until it is, with no second payment.
   const reviewing = outcome?.kind === 'review'
@@ -285,24 +347,50 @@ export function PackagesPage() {
     if (!reviewing || !auth) return
     const started = Date.now()
     const slowTimer = setTimeout(() => setSlow(true), 45_000)
-    const timer = setInterval(async () => {
+    const timer = setInterval(() => {
       if (Date.now() - started > 20 * 60_000) return clearInterval(timer)
-      try {
-        const paid = checkout
-          ? (await confirmCheckout(auth, checkout.transactionId)).status === 'PAID'
-          : false
-        const billing = paid ? null : await fetchBillingStatus(auth)
-        // An upgrade is already subscribed: only its own payment settles it.
-        if (paid || (!upgrading && billing?.current && !billing.current.canRenew)) succeeded()
-      } catch {
-        // Asked again on the next round.
-      }
+      void settle()
     }, 8000)
     return () => {
       clearTimeout(slowTimer)
       clearInterval(timer)
     }
-  }, [reviewing, auth, checkout, upgrading, succeeded])
+  }, [reviewing, auth, settle])
+
+  /** After a refresh or a return from another app: the remembered payment is found again. */
+  const resume = useCallback(async () => {
+    if (!auth) return
+    const found = await recoverOpenPayment(
+      openPayments,
+      async (id) => (await fetchCheckoutStatus(auth, id)).status,
+      (cause) => cause instanceof BillingError && cause.status === 404,
+    )
+    if (found.kind === 'paid') return succeeded()
+    if (found.kind === 'notPaid') return setOutcome({ kind: 'failed', why: 'start', verified: true })
+    if (found.kind === 'review') {
+      setChosenId(found.payment.packageId)
+      setUpgrading(found.payment.upgrading)
+      setResumedId(found.payment.transactionId)
+      setOutcome({ kind: 'review' })
+    }
+  }, [auth, succeeded])
+
+  const idle = !checkout && !outcome
+  useEffect(() => {
+    if (!auth || !idle || resumed.current) return
+    resumed.current = true
+    void resume()
+  }, [auth, idle, resume])
+
+  // Back from the background or from the bank's app: ask the server, never end or restart the card.
+  useEffect(() => {
+    if (!auth) return
+    return onPageReturn(window, document, () => {
+      if (reviewing) void settle()
+      else if (checkout && !outcome) void settle(true)
+      else if (!checkout && !outcome) void resume()
+    })
+  }, [auth, reviewing, checkout, outcome, settle, resume])
 
   const manage = () => {
     close()
@@ -574,7 +662,7 @@ export function PackagesPage() {
               price={price}
               onUpgrade={(opened) => {
                 setUpgrading(true)
-                setCheckout(opened)
+                startCheckout(opened, chosen.id, true)
               }}
               onScheduled={close}
               onFail={fail}
