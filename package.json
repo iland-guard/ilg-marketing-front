@@ -8,6 +8,7 @@
     "build": "tsc -b && vite build && node scripts/generate-app-links.mjs",
     "lint": "oxlint",
     "test": "node --test src/utils/paymentRecovery.test.ts",
+    "test:browser": "node --test scripts/payment-recovery.browser.test.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
