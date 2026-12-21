@@ -6,8 +6,8 @@ import {
   fetchPlanChangePreview,
   openUpgrade,
   scheduleDowngrade,
-  type InPageCheckout,
   type PlanChangePreview,
+  type CheckoutOpened,
 } from '../api/billing'
 import type { PublicPackage } from '../api/packages'
 import { RecurringConsent } from './RecurringConsent'
@@ -33,7 +33,7 @@ export function PlanChange({
   target: PublicPackage
   lang: string | undefined
   price: (amountCents: number, currency: string) => string
-  onUpgrade: (checkout: InPageCheckout) => void
+  onUpgrade: (opened: CheckoutOpened) => void
   onScheduled: () => void
   /** Automatic charging is on: a change to a paid package needs the ticked consent. */
   consentRequired: boolean
@@ -77,7 +77,9 @@ export function PlanChange({
       }
     } catch (cause) {
       const code = cause instanceof BillingError ? cause.code : undefined
-      if (code === 'BILLING_UPGRADE_IN_PROGRESS') setError(t('plan.inProgress'))
+      // With a time: the page shows when another payment can be opened.
+      if (cause instanceof BillingError && cause.pageOpenUntil) onFail(cause)
+      else if (code === 'BILLING_UPGRADE_IN_PROGRESS') setError(t('plan.inProgress'))
       else if (code === 'BILLING_PLAN_CHANGE_NOT_AVAILABLE') setError(t('plan.unavailable'))
       else if (cause instanceof BillingError && cause.status === 401) onFail(cause)
       else setError(t('plan.failed'))

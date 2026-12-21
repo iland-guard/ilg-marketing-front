@@ -20,7 +20,7 @@ const memoryStore = () => {
   }
 }
 const gone = (cause: unknown) => (cause as { status?: number })?.status === 404
-const answer = (state: PaymentState) => async () => state
+const answer = (state: PaymentState) => async () => ({ status: state })
 
 describe('what the browser remembers of an open payment', () => {
   it('keeps only the payment id, the package and whether it is an upgrade, never a card-script session', () => {
@@ -72,14 +72,14 @@ describe('finding the payment again after a refresh', () => {
   it('a payment that finished while the page was away is paid, and forgotten', async () => {
     const store = remembered()
 
-    assert.deepEqual(await recoverOpenPayment(store, answer('PAID'), gone), { kind: 'paid' })
+    assert.deepEqual(await recoverOpenPayment(store, answer('PAID'), gone), { kind: 'paid', payment: { transactionId: 'txn-1', packageId: 'pkg-1', upgrading: false } })
     assert.equal(readOpenPayment(store), null)
   })
 
   it('a payment the server says was not made is shown as such, and forgotten', async () => {
     const store = remembered()
 
-    assert.deepEqual(await recoverOpenPayment(store, answer('NOT_PAID'), gone), { kind: 'notPaid' })
+    assert.deepEqual(await recoverOpenPayment(store, answer('NOT_PAID'), gone), { kind: 'notPaid', payment: { transactionId: 'txn-1', packageId: 'pkg-1', upgrading: false } })
     assert.equal(readOpenPayment(store), null)
   })
 
@@ -124,7 +124,7 @@ describe('finding the payment again after a refresh', () => {
   it('a late answer: pending now, paid on the next ask', async () => {
     const store = remembered()
     const states: PaymentState[] = ['PENDING', 'PAID']
-    const ask = async () => states.shift() as PaymentState
+    const ask = async () => ({ status: states.shift() as PaymentState })
 
     assert.equal((await recoverOpenPayment(store, ask, gone)).kind, 'review')
     assert.equal((await recoverOpenPayment(store, ask, gone)).kind, 'paid')

@@ -61,14 +61,22 @@ export type BillingDetails = {
   zip?: string
 }
 
+/** Where the card is entered is the server's decision: Nuvei's page, or the card form in this page. */
+export type CheckoutOpened =
+  | { mode: 'HOSTED'; transactionId: string; paymentUrl: string }
+  | (InPageCheckout & { mode: 'IN_PAGE' })
+
 export class BillingError extends Error {
   status: number
   code?: string
+  /** A payment page is still open: until when it blocks another one. */
+  pageOpenUntil?: string
 
-  constructor(status: number, code?: string) {
+  constructor(status: number, code?: string, pageOpenUntil?: string) {
     super(`Billing request failed: ${status}`)
     this.status = status
     this.code = code
+    this.pageOpenUntil = pageOpenUntil
   }
 }
 
@@ -85,7 +93,7 @@ async function request<T>(
     body: body === undefined ? undefined : JSON.stringify(body),
   })
   const data = await res.json().catch(() => ({}))
-  if (!res.ok) throw new BillingError(res.status, data?.errorCode)
+  if (!res.ok) throw new BillingError(res.status, data?.errorCode, data?.pageOpenUntil)
   return data as T
 }
 
@@ -174,7 +182,7 @@ export const openCheckout = (
     billingCity?: string
     billingZip?: string
   },
-) => request<InPageCheckout>('/billing/me/checkout/in-page', { auth, body })
+) => request<CheckoutOpened>('/billing/me/checkout', { auth, body })
 
 /** What the payment form starts with: only what the account really holds. */
 export const fetchBillingDetails = (auth: string) =>
@@ -207,7 +215,7 @@ export const confirmCheckout = (
  * back from the bank's app. PENDING for as long as a second payment would still be refused.
  */
 export const fetchCheckoutStatus = (auth: string, transactionId: string) =>
-  request<{ status: 'PAID' | 'PENDING' | 'NOT_PAID' }>(
+  request<{ status: 'PAID' | 'PENDING' | 'NOT_PAID'; pageOpenUntil?: string }>(
     `/billing/me/checkout/${encodeURIComponent(transactionId)}/status`,
     { auth },
   )
@@ -242,7 +250,7 @@ export const fetchPlanChangePreview = (auth: string, packageId: string) =>
 
 /** Opens the payment of an upgrade; the package changes only after it is verified. */
 export const openUpgrade = (auth: string, packageId: string, consent: Consent) =>
-  request<InPageCheckout>('/billing/me/upgrade/in-page', {
+  request<CheckoutOpened>('/billing/me/upgrade', {
     auth,
     body: { packageId, changeConsent: consent.accepted, language: consent.language, documentsVersion: consent.documentsVersion },
   })

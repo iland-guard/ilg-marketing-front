@@ -18,6 +18,7 @@ import {
   openCheckout,
   type BillingDetails,
   type BillingStatus,
+  type CheckoutOpened,
   type InPageCheckout,
 } from '../api/billing'
 import { fetchPublicPackages, type PackageList, type PublicPackage } from '../api/packages'
@@ -46,7 +47,8 @@ const startedInApp = () => sessionStorage.getItem(FROM_APP_KEY) === '1'
 // What survives a refresh, a discarded tab or a visit to the bank's app: only the payment's own id.
 const openPayments = window.localStorage
 
-type Why = 'auth' | 'declined' | 'start'
+/** `start`: no payment could be opened. The others: a payment was opened and Nuvei says nothing was charged. */
+type Why = 'auth' | 'declined' | 'failed' | 'start'
 
 /**
  * Where the purchase stands once the card script has answered.
@@ -56,6 +58,8 @@ type Why = 'auth' | 'declined' | 'start'
 type Outcome =
   | { kind: 'confirming' }
   | { kind: 'review' }
+  /** A payment page was opened and nothing is known to be paid; another one waits until then. */
+  | { kind: 'open'; until: string }
   | { kind: 'free' }
   | { kind: 'success' }
   | { kind: 'failed'; why: Why; verified: boolean }
@@ -71,7 +75,7 @@ const whyFailed = (end: Extract<PaymentEnd, { kind: 'failed' }>): Why => {
   ) {
     return 'auth'
   }
-  return 'start'
+  return 'failed'
 }
 
 export function PackagesPage() {
@@ -133,7 +137,10 @@ export function PackagesPage() {
       const code = known?.code
       if (code === 'BILLING_ALREADY_SUBSCRIBED') return setOutcome({ kind: 'subscribed' })
       if (code === 'BILLING_ACCOUNT_SUSPENDED') return setOutcome({ kind: 'suspended' })
-      if (code === 'BILLING_PAYMENT_IN_PROGRESS') return setOutcome({ kind: 'review' })
+      if (known?.pageOpenUntil) return setOutcome({ kind: 'open', until: known.pageOpenUntil })
+      if (code === 'BILLING_PAYMENT_IN_PROGRESS' || code === 'BILLING_UPGRADE_IN_PROGRESS') {
+        return setOutcome({ kind: 'review' })
+      }
       // The legal documents changed while the page was open: the new version is loaded and accepted again.
       if (code === 'BILLING_LEGAL_DOCUMENTS_OUTDATED') return (setAgreed(false), setReload((n) => n + 1))
       setOutcome({ kind: 'failed', why: 'start', verified: false })
@@ -202,15 +209,17 @@ export function PackagesPage() {
       minimumFractionDigits: amountCents % 100 ? 2 : 0,
     }).format(amountCents / 100)
 
-  /** A payment window opened: only its id is remembered, so a refresh can find it again. */
-  const startCheckout = useCallback((opened: InPageCheckout, packageId: string, upgrade: boolean) => {
+  /** A payment opened: only its id is remembered, so a refresh or a return can find it again. */
+  const startCheckout = useCallback((opened: CheckoutOpened, packageId: string, upgrade: boolean) => {
     settled.current = false
     rememberOpenPayment(openPayments, {
       transactionId: opened.transactionId,
       packageId,
       upgrading: upgrade,
     })
-    setCheckout(opened)
+    // Nuvei's page sends the browser back here, where the remembered payment is asked about.
+    if (opened.mode === 'HOSTED') window.location.assign(opened.paymentUrl)
+    else setCheckout(opened)
   }, [])
 
   const toCard = useCallback(
@@ -343,13 +352,15 @@ export function PackagesPage() {
     async (live = false) => {
       if (!auth || settled.current) return
       try {
-        const state = paymentId ? (await fetchCheckoutStatus(auth, paymentId)).status : null
+        const answer = paymentId ? await fetchCheckoutStatus(auth, paymentId) : null
+        const state = answer?.status ?? null
         if (state === 'PAID') return succeeded()
         if (live) return
+        if (answer?.pageOpenUntil) return setOutcome({ kind: 'open', until: answer.pageOpenUntil })
         if (state === 'NOT_PAID') {
           settled.current = true
           forgetOpenPayment(openPayments)
-          return setOutcome({ kind: 'failed', why: 'start', verified: true })
+          return setOutcome({ kind: 'failed', why: 'failed', verified: true })
         }
         // An upgrade is already subscribed: only its own payment settles it.
         const billing = state ? null : await fetchBillingStatus(auth)
@@ -362,7 +373,7 @@ export function PackagesPage() {
   )
 
   // A payment whose result is not known: ask again, until it is, with no second payment.
-  const reviewing = outcome?.kind === 'review'
+  const reviewing = outcome?.kind === 'review' || outcome?.kind === 'open'
   useEffect(() => {
     if (!reviewing || !auth) return
     const started = Date.now()
@@ -382,17 +393,17 @@ export function PackagesPage() {
     if (!auth) return
     const found = await recoverOpenPayment(
       openPayments,
-      async (id) => (await fetchCheckoutStatus(auth, id)).status,
+      (id) => fetchCheckoutStatus(auth, id),
       (cause) => cause instanceof BillingError && cause.status === 404,
     )
+    if (found.kind === 'none') return
+    // The sheet of the package that was being bought is opened again, with what became of it.
+    setChosenId(found.payment.packageId)
+    setUpgrading(found.payment.upgrading)
     if (found.kind === 'paid') return succeeded()
-    if (found.kind === 'notPaid') return setOutcome({ kind: 'failed', why: 'start', verified: true })
-    if (found.kind === 'review') {
-      setChosenId(found.payment.packageId)
-      setUpgrading(found.payment.upgrading)
-      setResumedId(found.payment.transactionId)
-      setOutcome({ kind: 'review' })
-    }
+    if (found.kind === 'notPaid') return setOutcome({ kind: 'failed', why: 'failed', verified: true })
+    setResumedId(found.payment.transactionId)
+    setOutcome(found.pageOpenUntil ? { kind: 'open', until: found.pageOpenUntil } : { kind: 'review' })
   }, [auth, succeeded])
 
   const idle = !checkout && !outcome
@@ -429,6 +440,22 @@ export function PackagesPage() {
             text={t(slow ? 'pay.reviewSlowText' : 'pay.reviewText')}
             action={slow ? { label: t('pay.close'), onClick: close } : undefined}
             secondary={slow ? { label: t('pay.contactSupport'), href: SUPPORT_LINK } : undefined}
+          />
+        )
+      case 'open':
+        return (
+          <PayStatus
+            tone="warning"
+            title={t('pay.openTitle')}
+            text={t('pay.openText', {
+              time: new Date(o.until).toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' }),
+            })}
+            action={
+              startedInApp()
+                ? { label: t('pay.backToApp'), href: APP_LINK }
+                : { label: t('pay.close'), onClick: close }
+            }
+            secondary={{ label: t('pay.contactSupport'), href: SUPPORT_LINK }}
           />
         )
       case 'free':
