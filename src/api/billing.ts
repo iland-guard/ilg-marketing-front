@@ -159,7 +159,8 @@ export const openCheckout = (
   auth: string,
   body: {
     packageId: string
-    language: 'he' | 'en'
+    /** The page's language, one of the site's eight: the consent record keeps the documents in it. */
+    language: string
     /** The ticked consent to the recurring charge; the server refuses a payment without it. */
     recurringConsent?: boolean
     /** The version of the legal documents the page showed next to the box (from the price list). */

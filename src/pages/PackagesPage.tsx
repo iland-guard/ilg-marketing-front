@@ -219,7 +219,8 @@ export function PackagesPage() {
       opening.current = packageId
       openCheckout(auth, {
         packageId,
-        language: lang === 'he' ? 'he' : 'en',
+        // The language the consent and the documents were shown in: kept with the consent record.
+        language: lang ?? 'en',
         recurringConsent: agreed,
         documentsVersion,
         billingCountry: details.country,
