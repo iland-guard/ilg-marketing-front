@@ -559,9 +559,9 @@ export function PackagesPage() {
       </p>
 
       {current && (
-        <div className="mx-auto mt-8 flex max-w-md items-center gap-4 rounded-3xl border border-green-400/30 bg-gradient-to-b from-green-400/10 to-transparent p-5">
+        <div className="mx-auto mt-8 flex max-w-md flex-wrap items-center gap-4 rounded-3xl border border-green-400/30 bg-gradient-to-b from-green-400/10 to-transparent p-5">
           <CheckCircle2 className="size-9 shrink-0 text-green-400" aria-hidden />
-          <div className="min-w-0 flex-1">
+          <div className="min-w-0 flex-1 basis-48">
             <p className="font-semibold">
               {t('pay.active')}: {current.package.name}
             </p>
