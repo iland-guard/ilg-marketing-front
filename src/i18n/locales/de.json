@@ -558,6 +558,8 @@
     "declinedAction": "Zahlungsart ändern",
     "openTitle": "Die Zahlung ist noch nicht abgeschlossen",
     "openText": "Uns ist keine Zahlung bekannt. Falls Sie nicht bezahlt haben, können Sie ab {{time}} eine neue starten.",
+    "uncheckedTitle": "Der Zahlungsstatus kann derzeit nicht geprüft werden",
+    "uncheckedText": "Um eine doppelte Abbuchung zu vermeiden, ist derzeit keine weitere Zahlung möglich. Bitte versuchen Sie es später erneut.",
     "failedTitle": "Die Zahlung war nicht erfolgreich",
     "failedText": "Sie können es erneut versuchen oder eine andere Zahlungsart wählen.",
     "failedAction": "Erneut versuchen",

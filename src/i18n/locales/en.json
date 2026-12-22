@@ -559,6 +559,8 @@
     "declinedAction": "Update payment method",
     "openTitle": "The payment is not completed yet",
     "openText": "We know of no payment. If you did not pay, you can open a new one from {{time}}.",
+    "uncheckedTitle": "The payment status cannot be checked right now",
+    "uncheckedText": "To prevent a double charge, another payment cannot be made at this stage. Please try again later.",
     "failedTitle": "The payment did not go through",
     "failedText": "You can try again, or use another payment method.",
     "failedAction": "Try again",

@@ -558,6 +558,8 @@
     "declinedAction": "Atualizar forma de pagamento",
     "openTitle": "O pagamento ainda não foi concluído",
     "openText": "Não temos registo de nenhum pagamento. Se não pagou, pode abrir um novo a partir das {{time}}.",
+    "uncheckedTitle": "Não é possível verificar o estado do pagamento agora",
+    "uncheckedText": "Para evitar uma cobrança dupla, não é possível fazer outro pagamento nesta fase. Tente novamente mais tarde.",
     "failedTitle": "O pagamento não foi efetuado",
     "failedText": "Pode tentar novamente ou usar outro método de pagamento.",
     "failedAction": "Tentar novamente",

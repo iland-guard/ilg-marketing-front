@@ -558,6 +558,8 @@
     "declinedAction": "Actualizar método de pago",
     "openTitle": "El pago aún no se ha completado",
     "openText": "No tenemos constancia de ningún pago. Si no ha pagado, podrá abrir uno nuevo a partir de las {{time}}.",
+    "uncheckedTitle": "No se puede comprobar ahora el estado del pago",
+    "uncheckedText": "Para evitar un cobro doble, no se puede realizar otro pago en este momento. Inténtelo de nuevo más tarde.",
     "failedTitle": "El pago no se ha realizado",
     "failedText": "Puede volver a intentarlo o usar otro método de pago.",
     "failedAction": "Reintentar",

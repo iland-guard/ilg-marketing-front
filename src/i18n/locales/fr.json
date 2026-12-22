@@ -558,6 +558,8 @@
     "declinedAction": "Modifier le moyen de paiement",
     "openTitle": "Le paiement n'est pas encore terminé",
     "openText": "Nous n'avons connaissance d'aucun paiement. Si vous n'avez pas payé, vous pourrez en ouvrir un nouveau à partir de {{time}}.",
+    "uncheckedTitle": "Impossible de vérifier l'état du paiement pour le moment",
+    "uncheckedText": "Pour éviter un double prélèvement, un autre paiement ne peut pas être effectué à ce stade. Veuillez réessayer plus tard.",
     "failedTitle": "Le paiement n'a pas abouti",
     "failedText": "Vous pouvez réessayer ou utiliser un autre moyen de paiement.",
     "failedAction": "Réessayer",

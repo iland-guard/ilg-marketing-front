@@ -58,6 +58,8 @@ type Why = 'auth' | 'declined' | 'failed' | 'start'
 type Outcome =
   | { kind: 'confirming' }
   | { kind: 'review' }
+  /** The server could not tell where an earlier payment stands, so it opened no new one. Nothing is claimed about a charge. */
+  | { kind: 'unchecked' }
   /** A payment page was opened and nothing is known to be paid; another one waits until then. */
   | { kind: 'open'; until: string }
   | { kind: 'free' }
@@ -139,7 +141,7 @@ export function PackagesPage() {
       if (code === 'BILLING_ACCOUNT_SUSPENDED') return setOutcome({ kind: 'suspended' })
       if (known?.pageOpenUntil) return setOutcome({ kind: 'open', until: known.pageOpenUntil })
       if (code === 'BILLING_PAYMENT_IN_PROGRESS' || code === 'BILLING_UPGRADE_IN_PROGRESS') {
-        return setOutcome({ kind: 'review' })
+        return setOutcome({ kind: 'unchecked' })
       }
       // The legal documents changed while the page was open: the new version is loaded and accepted again.
       if (code === 'BILLING_LEGAL_DOCUMENTS_OUTDATED') return (setAgreed(false), setReload((n) => n + 1))
@@ -440,6 +442,16 @@ export function PackagesPage() {
             text={t(slow ? 'pay.reviewSlowText' : 'pay.reviewText')}
             action={slow ? { label: t('pay.close'), onClick: close } : undefined}
             secondary={slow ? { label: t('pay.contactSupport'), href: SUPPORT_LINK } : undefined}
+          />
+        )
+      case 'unchecked':
+        return (
+          <PayStatus
+            tone="warning"
+            title={t('pay.uncheckedTitle')}
+            text={t('pay.uncheckedText')}
+            action={{ label: t('pay.close'), onClick: close }}
+            secondary={{ label: t('pay.contactSupport'), href: SUPPORT_LINK }}
           />
         )
       case 'open':
