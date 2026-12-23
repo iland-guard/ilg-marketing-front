@@ -40,7 +40,8 @@ export function PlanChange({
   currentExtra: number
   lang: string | undefined
   price: (amountCents: number, currency: string) => string
-  onUpgrade: (opened: CheckoutOpened) => void
+  /** The upgrade's payment is open; `terms` are what the new plan costs every period, from the server's preview. */
+  onUpgrade: (opened: CheckoutOpened, terms: { priceCents: number; maxCameras: number }) => void
   onScheduled: () => void
   /** Automatic charging is on: a change to a paid package needs the ticked consent. */
   consentRequired: boolean
@@ -82,7 +83,12 @@ export function PlanChange({
     setBusy(true)
     setError(null)
     try {
-      if (preview.kind === 'UPGRADE') onUpgrade(await openUpgrade(auth, target.id, consent, extra))
+      if (preview.kind === 'UPGRADE') {
+        onUpgrade(await openUpgrade(auth, target.id, consent, extra), {
+          priceCents: preview.newMonthlyPriceCents,
+          maxCameras: preview.newMaxCameras,
+        })
+      }
       else {
         await scheduleDowngrade(auth, target.id, consent, extra)
         onScheduled()

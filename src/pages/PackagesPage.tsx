@@ -117,6 +117,8 @@ export function PackagesPage() {
   const [checkout, setCheckout] = useState<InPageCheckout | null>(null)
   // The open payment is an upgrade of the running subscription, not a first purchase.
   const [upgrading, setUpgrading] = useState(false)
+  // What the upgrade's plan costs every period (the card button shows only the amount due now), tied to its payment.
+  const [upgradeTerms, setUpgradeTerms] = useState<{ transactionId: string; priceCents: number; maxCameras: number } | null>(null)
   const [outcome, setOutcome] = useState<Outcome | null>(null)
   const [slow, setSlow] = useState(false)
   const [loadError, setLoadError] = useState(false)
@@ -231,6 +233,8 @@ export function PackagesPage() {
   const chosen = list.find((p) => p.id === chosenId) ?? null
   // What the chosen package comes to with the cameras added (a preview; the server prices the payment).
   const chosenTerms = chosen ? termsWithExtra(chosen, extra) : null
+  // Paying an upgrade: the sheet shows the new plan's real price and quota, and what is due now apart from them.
+  const upgradeShown = upgrading && checkout && upgradeTerms?.transactionId === checkout.transactionId ? upgradeTerms : null
   // A purchase waiting for its payment keeps its quantity on the server: after a refresh or a return from the
   // payment page the page starts from that, never from nothing (a retry would buy too few cameras).
   const pendingExtra = (packageId: string) => (status?.pending?.package.id === packageId ? (status.pending.extraCameras ?? 0) : 0)
@@ -879,7 +883,8 @@ export function PackagesPage() {
               price={price}
               consentRequired={consentRequired}
               documentsVersion={documentsVersion}
-              onUpgrade={(opened) => {
+              onUpgrade={(opened, terms) => {
+                setUpgradeTerms({ transactionId: opened.transactionId, ...terms })
                 setUpgrading(true)
                 startCheckout(opened, chosen.id, true)
               }}
@@ -894,11 +899,16 @@ export function PackagesPage() {
                   <span className="block text-xs text-sentra-muted">
                     {t(chosen.billingCycle === 'YEARLY' ? 'pricing.perYear' : 'pricing.perMonth')}
                     {' · '}
-                    {t('pricing.upTo', { cameras: chosenTerms?.maxCameras ?? chosen.maxCameras })}
+                    {t('pricing.upTo', { cameras: upgradeShown?.maxCameras ?? chosenTerms?.maxCameras ?? chosen.maxCameras })}
                   </span>
+                  {upgradeShown && checkout && (
+                    <span className="block text-xs text-sentra-muted">
+                      {t('plan.payNow')}: {price(checkout.amountCents, checkout.currency)}
+                    </span>
+                  )}
                 </span>
                 <span className="text-2xl font-bold whitespace-nowrap">
-                  {price(chosenTerms?.priceCents ?? chosen.priceCents, chosen.currency)}
+                  {price(upgradeShown?.priceCents ?? chosenTerms?.priceCents ?? chosen.priceCents, chosen.currency)}
                 </span>
               </div>
               {allowsExtraCameras(chosen) && !checkout && (

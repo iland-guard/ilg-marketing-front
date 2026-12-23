@@ -324,6 +324,37 @@ describe('the consent to the recurring charge (real Chrome, mocked backend and m
     assert.ok((await page.text()).includes('€42'))
   })
 
+  scenario('paying an upgrade: the sheet shows the new plan price with its extra cameras, and what is due now apart', async (page) => {
+    const withExtras = { ...bigger, extraCameraPriceCents: 500, maxExtraCameras: 5 }
+    withConsent(page, { packages: [pkg, withExtras] })
+    page.server.me = { suspendedByStaff: false, billingCountry: 'IL', needsEmail: false, current: current() }
+    page.server.extra = (route, request, answer) => {
+      if (route === '/billing/me/plan-change-preview') {
+        const extra = Number(new URL(request.url).searchParams.get('extraCameras') ?? 0)
+        return answer(200, {
+          kind: 'UPGRADE', currency: 'EUR', immediateAmountCents: 2500, newMonthlyPriceCents: 5200 + extra * 500, newBillingCycle: 'MONTHLY',
+          newMaxCameras: 8 + extra, effectiveAt: '2027-01-10T00:00:00.000Z', nextBillingDate: '2027-02-01T00:00:00.000Z', camerasUsed: 2, camerasOverNewLimit: 0,
+        }), true
+      }
+      if (route === '/billing/me/upgrade') {
+        return answer(200, { mode: 'IN_PAGE', transactionId: 'txn-up', sessionToken: 's', merchantId: 'm', merchantSiteId: 's', env: 'int', amountCents: 2500, currency: 'EUR', cardHolderName: 'T', email: 't@e.com' }), true
+      }
+      return false
+    }
+    await openPackage(page, 'pkg-2')
+    assert.ok(await page.waitFor(`!!document.querySelector('button[aria-label="One more extra camera"]')`))
+    await page.run(`document.querySelector('button[aria-label="One more extra camera"]')?.click()`)
+    assert.ok(await page.waitText('€57'))
+    await page.tick()
+    await page.click('Confirm and pay')
+    assert.ok(await page.waitFor(`/Pay €25/.test(document.body.innerText)`), 'the card form did not open')
+    // The packages behind the sheet still list their own base prices: only the sheet is read.
+    const sheet = (await page.text()).split('×').at(-1)
+    assert.ok(sheet.includes('€57') && /up to 9 cameras/i.test(sheet), 'the header does not show the new plan with its extra camera')
+    assert.ok(sheet.includes('Pay now: €25'), 'the amount due now is not shown apart')
+    assert.ok(!sheet.includes('€52'), 'the base price is shown above the prorated button')
+  })
+
   scenario('in Hebrew on a phone: right to left, the box and its links in Hebrew, nothing wider than the screen', async (page) => {
     withConsent(page)
     await page.phone()
