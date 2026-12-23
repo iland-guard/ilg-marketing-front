@@ -210,6 +210,36 @@ describe('the consent to the recurring charge (real Chrome, mocked backend and m
     assert.ok(!(await page.run(`document.body.innerText + [...document.querySelectorAll('input')].map((x) => x.value).join(' ')`)).includes('Alice'))
   })
 
+  scenario('a failed stop, resume or keep-my-plan says so and leaves the page as the server holds it', async (page) => {
+    withConsent(page)
+    const yearly = { ...pkg, id: 'pkg-3', name: 'Cameras 8 yearly', maxCameras: 8, priceCents: 30000, billingCycle: 'YEARLY' }
+    page.server.me = { suspendedByStaff: false, billingCountry: 'IL', needsEmail: false, current: current({ scheduledPackage: yearly }) }
+    page.server.extra = (route, request, answer) => {
+      if (['/billing/me/cancel-renewal', '/billing/me/resume-renewal', '/billing/me/plan-change/cancel'].includes(route)) return answer(500, {}), true
+      return false
+    }
+    const alertText = () => page.run(`[...document.querySelectorAll('[role=alert]')].map((x) => x.innerText).join(' ')`)
+    await page.goto(`${ctx.site}/en/packages`)
+    assert.ok(await page.waitText('Stop automatic renewal'))
+    await page.click('Stop automatic renewal')
+    assert.ok(await page.waitFor(`document.body.innerText.includes('We could not complete this')`), 'a failed stop was silent')
+    assert.ok((await page.text()).includes('Stop automatic renewal'), 'the page claims the renewal was stopped')
+    await page.click('Keep my current plan')
+    assert.ok(await page.waitFor(`document.body.innerText.includes('We could not complete this')`), 'a failed keep-my-plan was silent')
+    assert.ok((await page.text()).includes('Keep my current plan'), 'the page claims the scheduled change was cancelled')
+    // Resume: the renewal is stopped on the server, the sheet stays open with the message.
+    page.server.me = { suspendedByStaff: false, billingCountry: 'IL', needsEmail: false, current: current({ cancelAtPeriodEnd: true }) }
+    await page.reload()
+    assert.ok(await page.waitText('Resume automatic renewal'))
+    await page.click('Resume automatic renewal')
+    assert.ok(await page.waitFor(`document.querySelectorAll('input[type=checkbox]').length === 1`))
+    await page.tick()
+    await page.click('Resume renewal')
+    assert.ok(await page.waitFor(`document.body.innerText.includes('We could not complete this')`), 'a failed resume was silent')
+    assert.ok(await page.run(`document.querySelectorAll('input[type=checkbox]').length === 1`), 'the resume sheet closed as if it worked')
+    assert.ok((await alertText()).includes('Nothing was changed'))
+  })
+
   scenario('in Hebrew on a phone: right to left, the box and its links in Hebrew, nothing wider than the screen', async (page) => {
     withConsent(page)
     await page.phone()

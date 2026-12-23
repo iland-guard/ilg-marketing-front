@@ -98,6 +98,8 @@ export function PackagesPage() {
   const [agreed, setAgreed] = useState(false)
   const [documentsVersion, setDocumentsVersion] = useState<string | undefined>()
   const [renewalBusy, setRenewalBusy] = useState(false)
+  // A failed stop / resume / keep-my-plan: said next to the buttons, never silent.
+  const [actionError, setActionError] = useState<string | null>(null)
   const [trialBusy, setTrialBusy] = useState(false)
   // Cameras above the chosen package's quota (a first purchase or a free trial); a change of the running plan has its own in PlanChange.
   const [extra, setExtra] = useState(0)
@@ -138,6 +140,8 @@ export function PackagesPage() {
     setOutcome(null)
     setAgreed(false)
     setResumingRenewal(false)
+    setRenewalBusy(false)
+    setActionError(null)
   }, [])
 
   const signIn = useCallback(
@@ -594,28 +598,40 @@ export function PackagesPage() {
   }
 
   // Stopping and resuming the automatic renewal, on the page the customer already manages the package in.
+  /** The page is read again after a failure, so what it shows is what the server really holds. */
+  const actionFailed = (cause: unknown) => {
+    setRenewalBusy(false)
+    if (cause instanceof BillingError && cause.status === 401) return signIn(null)
+    setActionError(t('plan.failed'))
+    setReload((n) => n + 1)
+  }
   const stopRenewal = () => {
     if (!auth || renewalBusy) return
     setRenewalBusy(true)
-    cancelRenewal(auth).then(
-      () => (setRenewalBusy(false), setReload((n) => n + 1)),
-      (cause) => (setRenewalBusy(false), fail(cause)),
-    )
+    setActionError(null)
+    cancelRenewal(auth).then(() => (setRenewalBusy(false), setReload((n) => n + 1)), actionFailed)
   }
   const startRenewal = () => {
     if (!auth || renewalBusy || (consentRequired && !agreed)) return
     setRenewalBusy(true)
+    setActionError(null)
     resumeRenewal(auth, { accepted: agreed, language: lang ?? 'en', documentsVersion }).then(
       () => (setRenewalBusy(false), setResumingRenewal(false), setAgreed(false), setReload((n) => n + 1)),
-      (cause) => (setRenewalBusy(false), fail(cause)),
+      actionFailed,
     )
+  }
+  const keepCurrentPlan = () => {
+    if (!auth || renewalBusy) return
+    setRenewalBusy(true)
+    setActionError(null)
+    cancelPlanChange(auth).then(() => (setRenewalBusy(false), close()), actionFailed)
   }
   const renewalControls =
     consentRequired && auth && current && current.package.priceCents > 0 && current.status === 'ACTIVE' ? (
       <button
         type="button"
         disabled={renewalBusy}
-        onClick={current.cancelAtPeriodEnd ? () => setResumingRenewal(true) : stopRenewal}
+        onClick={current.cancelAtPeriodEnd ? () => (setActionError(null), setResumingRenewal(true)) : stopRenewal}
         className="shrink-0 cursor-pointer text-xs text-sentra-blue-2 underline underline-offset-4 disabled:opacity-60"
       >
         {t(current.cancelAtPeriodEnd ? 'renewal.resume' : 'renewal.stop')}
@@ -675,13 +691,19 @@ export function PackagesPage() {
           {current.scheduledPackage && auth && (
             <button
               type="button"
-              onClick={() => cancelPlanChange(auth).then(close, fail)}
-              className="shrink-0 cursor-pointer text-xs text-sentra-blue-2 underline underline-offset-4"
+              disabled={renewalBusy}
+              onClick={keepCurrentPlan}
+              className="shrink-0 cursor-pointer text-xs text-sentra-blue-2 underline underline-offset-4 disabled:opacity-60"
             >
               {t('plan.keepCurrent')}
             </button>
           )}
           {renewalControls}
+          {actionError && (
+            <p role="alert" className="basis-full text-sm text-amber-300">
+              {actionError}
+            </p>
+          )}
           {startedInApp() && (
             <a href={APP_LINK} className="sentra-btn-primary shrink-0 !px-4 !py-2.5 text-sm">
               {t('pay.backToApp')}
@@ -937,7 +959,7 @@ export function PackagesPage() {
         const amount = price(next.priceCents, next.package.currency)
         const cycle = t(next.package.billingCycle === 'YEARLY' ? 'pricing.perYear' : 'pricing.perMonth')
         return (
-          <Sheet title={t('renewal.resumeTitle')} closeLabel={t('pay.close')} onClose={() => (setResumingRenewal(false), setAgreed(false))}>
+          <Sheet title={t('renewal.resumeTitle')} closeLabel={t('pay.close')} onClose={() => (setResumingRenewal(false), setAgreed(false), setActionError(null))}>
             <p className="text-sm leading-relaxed text-sentra-muted">{t('renewal.resumeText')}</p>
             <div className="mt-4 rounded-2xl bg-[#151f35] p-3.5">
               <p className="font-semibold">{next.package.name}</p>
@@ -947,6 +969,11 @@ export function PackagesPage() {
               </p>
             </div>
             <RecurringConsent checked={agreed} onChange={setAgreed} amount={amount} cycle={next.package.billingCycle} />
+            {actionError && (
+              <p role="alert" className="mt-3 text-center text-sm text-amber-300">
+                {actionError}
+              </p>
+            )}
             <button
               type="button"
               onClick={startRenewal}
