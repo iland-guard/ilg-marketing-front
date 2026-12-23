@@ -712,5 +712,19 @@
     "resumeTitle": "Retomar a renovação automática",
     "resumeText": "O plano voltará a ser renovado ao final do período pago e será cobrado no seu meio de pagamento salvo, até que você o interrompa. Confirme o consentimento abaixo.",
     "resumeConfirm": "Retomar a renovação"
+  },
+  "extra": {
+    "title": "Câmeras adicionais",
+    "perExtra": "{{price}} por câmera adicional, {{cycle}}",
+    "total": "Total: {{price}} {{cycle}}",
+    "withCameras": "até {{cameras}} câmeras",
+    "more": "Mais uma câmera adicional",
+    "fewer": "Uma câmera adicional a menos",
+    "ceiling": "Até {{max}} câmeras adicionais",
+    "trialNote": "O teste gratuito inclui as câmeras adicionais escolhidas, sem cobrança.",
+    "trialNoCeiling": "O teste gratuito não pode incluir câmeras adicionais neste pacote. Defina as câmeras adicionais como 0 para iniciar o teste.",
+    "current": "Câmeras adicionais: {{count}}",
+    "scheduled": "A partir da próxima renovação: {{count}} câmeras adicionais",
+    "change": "Alterar o número de câmeras adicionais"
   }
 }

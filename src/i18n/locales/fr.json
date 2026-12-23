@@ -712,5 +712,19 @@
     "resumeTitle": "Reprendre le renouvellement automatique",
     "resumeText": "L’offre se renouvellera de nouveau à la fin de la période payée et sera débitée sur votre moyen de paiement enregistré, jusqu’à ce que vous l’arrêtiez. Veuillez confirmer le consentement ci-dessous.",
     "resumeConfirm": "Reprendre le renouvellement"
+  },
+  "extra": {
+    "title": "Caméras supplémentaires",
+    "perExtra": "{{price}} par caméra supplémentaire, {{cycle}}",
+    "total": "Total : {{price}} {{cycle}}",
+    "withCameras": "jusqu’à {{cameras}} caméras",
+    "more": "Une caméra supplémentaire de plus",
+    "fewer": "Une caméra supplémentaire de moins",
+    "ceiling": "Jusqu’à {{max}} caméras supplémentaires",
+    "trialNote": "L’essai gratuit inclut les caméras supplémentaires choisies, sans frais.",
+    "trialNoCeiling": "L’essai gratuit ne peut pas inclure de caméras supplémentaires pour ce forfait. Mettez les caméras supplémentaires à 0 pour démarrer l’essai.",
+    "current": "Caméras supplémentaires : {{count}}",
+    "scheduled": "À partir du prochain renouvellement : {{count}} caméras supplémentaires",
+    "change": "Modifier le nombre de caméras supplémentaires"
   }
 }

@@ -10,6 +10,10 @@ export type PublicPackage = {
   billingCycle: 'MONTHLY' | 'YEARLY'
   /** The package the shop marks as recommended (set per package by the staff; absent on an older server). */
   isHighlighted?: boolean
+  /** Price of each camera above `maxCameras`, per billing cycle; absent or null = the package takes no extra cameras. */
+  extraCameraPriceCents?: number | null
+  /** Most extra cameras one subscription may add; absent or null = no ceiling. */
+  maxExtraCameras?: number | null
 }
 
 /** The packages on sale, and the currency each billing country pays in, as the server has them. */

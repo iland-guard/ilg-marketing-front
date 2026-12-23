@@ -712,5 +712,19 @@
     "resumeTitle": "Reanudar la renovación automática",
     "resumeText": "El paquete volverá a renovarse al final del periodo pagado y se cobrará a tu medio de pago guardado, hasta que lo detengas. Confirma el consentimiento que aparece a continuación.",
     "resumeConfirm": "Reanudar la renovación"
+  },
+  "extra": {
+    "title": "Cámaras adicionales",
+    "perExtra": "{{price}} por cámara adicional, {{cycle}}",
+    "total": "Total: {{price}} {{cycle}}",
+    "withCameras": "hasta {{cameras}} cámaras",
+    "more": "Una cámara adicional más",
+    "fewer": "Una cámara adicional menos",
+    "ceiling": "Hasta {{max}} cámaras adicionales",
+    "trialNote": "La prueba gratuita incluye las cámaras adicionales que elegiste, sin cargo.",
+    "trialNoCeiling": "La prueba gratuita no puede incluir cámaras adicionales en este paquete. Pon las cámaras adicionales en 0 para iniciar la prueba.",
+    "current": "Cámaras adicionales: {{count}}",
+    "scheduled": "Desde la próxima renovación: {{count}} cámaras adicionales",
+    "change": "Cambiar el número de cámaras adicionales"
   }
 }

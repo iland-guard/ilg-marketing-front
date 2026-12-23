@@ -713,5 +713,19 @@
     "resumeTitle": "Resume automatic renewal",
     "resumeText": "The package will renew again at the end of the paid period and be charged to your saved payment method, until you stop it. Please confirm the consent below.",
     "resumeConfirm": "Resume renewal"
+  },
+  "extra": {
+    "title": "Extra cameras",
+    "perExtra": "{{price}} per extra camera, {{cycle}}",
+    "total": "Total: {{price}} {{cycle}}",
+    "withCameras": "up to {{cameras}} cameras",
+    "more": "One more extra camera",
+    "fewer": "One fewer extra camera",
+    "ceiling": "Up to {{max}} extra cameras",
+    "trialNote": "The free trial includes the extra cameras you chose, at no charge.",
+    "trialNoCeiling": "The free trial cannot include extra cameras for this package. Set the extra cameras to 0 to start the trial.",
+    "current": "Extra cameras: {{count}}",
+    "scheduled": "From the next renewal: {{count}} extra cameras",
+    "change": "Change the number of extra cameras"
   }
 }

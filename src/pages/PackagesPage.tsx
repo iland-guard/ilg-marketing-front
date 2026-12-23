@@ -29,6 +29,8 @@ import { CardPayment, type PaymentEnd } from '../components/CardPayment'
 import { RecurringConsent } from '../components/RecurringConsent'
 import { PayStatus } from '../components/PayStatus'
 import { PlanChange } from '../components/PlanChange'
+import { ExtraCamerasPicker } from '../components/ExtraCamerasPicker'
+import { allowsExtraCameras, termsWithExtra } from '../utils/extraCameras'
 import { Sheet } from '../components/Sheet'
 import { SignIn } from '../components/SignIn'
 import { setBillingAuth, useBillingAuth } from '../hooks/useBillingAuth'
@@ -97,6 +99,8 @@ export function PackagesPage() {
   const [documentsVersion, setDocumentsVersion] = useState<string | undefined>()
   const [renewalBusy, setRenewalBusy] = useState(false)
   const [trialBusy, setTrialBusy] = useState(false)
+  // Cameras above the chosen package's quota (a first purchase or a free trial); a change of the running plan has its own in PlanChange.
+  const [extra, setExtra] = useState(0)
   const [resumingRenewal, setResumingRenewal] = useState(false)
   // The billing country is the customer's own explicit choice: never taken from the page language.
   const [chosenCountry, setChosenCountry] = useState('')
@@ -201,6 +205,8 @@ export function PackagesPage() {
   // Every button keeps one look until some package is recommended: then the others step back.
   const hasFeatured = list.some((p) => p.isHighlighted === true)
   const chosen = list.find((p) => p.id === chosenId) ?? null
+  // What the chosen package comes to with the cameras added (a preview; the server prices the payment).
+  const chosenTerms = chosen ? termsWithExtra(chosen, extra) : null
   // The free package is a free choice, not a subscription to protect: a paid one can replace it.
   const current =
     status?.current && !status.current.canRenew && status.current.package.priceCents > 0
@@ -235,6 +241,7 @@ export function PackagesPage() {
       opening.current = packageId
       openCheckout(auth, {
         packageId,
+        ...(extra > 0 ? { extraCameras: extra } : {}),
         // The language the consent and the documents were shown in: kept with the consent record.
         language: lang ?? 'en',
         recurringConsent: agreed,
@@ -251,7 +258,7 @@ export function PackagesPage() {
         },
       )
     },
-    [auth, agreed, documentsVersion, fail, lang, startCheckout],
+    [auth, agreed, documentsVersion, extra, fail, lang, startCheckout],
   )
 
   // Signed in and nothing to ask: the card fields open by themselves.
@@ -286,6 +293,7 @@ export function PackagesPage() {
   const close = useCallback(() => {
     opening.current = null
     setChosenId(null)
+    setExtra(0)
     setCheckout(null)
     setUpgrading(false)
     setOutcome(null)
@@ -604,6 +612,15 @@ export function PackagesPage() {
             <p className="font-semibold">
               {t('pay.active')}: {current.package.name}
             </p>
+            {(current.extraCameras ?? 0) > 0 && (
+              <p className="text-sm text-sentra-muted">
+                {t('extra.current', { count: current.extraCameras })}
+                {current.maxCameras ? ` · ${t('pricing.upTo', { cameras: current.maxCameras })}` : ''}
+              </p>
+            )}
+            {current.scheduledExtraCameras !== null && current.scheduledExtraCameras !== undefined && (
+              <p className="text-sm text-amber-300">{t('extra.scheduled', { count: current.scheduledExtraCameras })}</p>
+            )}
             {(() => {
               // One date, the one that matters: the payment deadline, the end, or the next billing.
               const debtDate = current.status === 'PAST_DUE' ? current.gracePeriodEndsAt : null
@@ -660,7 +677,7 @@ export function PackagesPage() {
           {status.pending.paymentStatus !== 'AWAITING' && (
             <button
               type="button"
-              onClick={() => setChosenId(status.pending!.package.id)}
+              onClick={() => (setExtra(status.pending!.extraCameras ?? 0), setChosenId(status.pending!.package.id))}
               className="shrink-0 cursor-pointer text-sm text-sentra-blue-2 underline underline-offset-4"
             >
               {t(status.pending.paymentStatus === 'FAILED' ? 'pay.pendingRetry' : 'pay.pendingContinue')}
@@ -709,11 +726,13 @@ export function PackagesPage() {
               key={p.id}
               type="button"
               disabled={
-                (!!current && !(canChange && p.id !== current.package.id)) ||
+                // The running package can be opened again only to change its extra cameras.
+                (!!current && !(canChange && (p.id !== current.package.id || allowsExtraCameras(p)))) ||
                 (p.priceCents === 0 && status?.current?.package.priceCents === 0 && !status.current.canRenew)
               }
               onClick={() => {
                 setOutcome(null)
+                setExtra(0)
                 setChosenId(p.id)
               }}
               className={`group relative flex cursor-pointer items-center justify-between gap-4 overflow-hidden rounded-3xl border ${featured ? 'border-sentra-blue shadow-[0_18px_60px_rgba(19,155,255,0.22)]' : 'border-sentra-line'} bg-gradient-to-b from-sentra-panel-2 to-sentra-panel p-5 text-start transition duration-200 md:w-64 hover:-translate-y-0.5 hover:border-sentra-blue/60 hover:shadow-[0_18px_50px_rgba(19,155,255,0.14)] active:scale-[0.98] disabled:cursor-default disabled:opacity-60 disabled:hover:translate-y-0 md:flex-col md:items-stretch md:p-7`}
@@ -737,6 +756,14 @@ export function PackagesPage() {
                 {p.priceCents > 0 && (
                   <span className="block text-xs text-sentra-muted">
                     {t(p.billingCycle === 'YEARLY' ? 'pricing.perYear' : 'pricing.perMonth')}
+                  </span>
+                )}
+                {allowsExtraCameras(p) && (
+                  <span className="mt-1 block text-xs text-sentra-muted">
+                    {t('extra.perExtra', {
+                      price: price(p.extraCameraPriceCents ?? 0, p.currency),
+                      cycle: t(p.billingCycle === 'YEARLY' ? 'pricing.perYear' : 'pricing.perMonth'),
+                    })}
                   </span>
                 )}
               </span>
@@ -774,6 +801,8 @@ export function PackagesPage() {
               key={chosen.id}
               auth={auth}
               target={chosen}
+              currentPackageId={current.package.id}
+              currentExtra={current.extraCameras ?? 0}
               lang={lang}
               price={price}
               consentRequired={consentRequired}
@@ -793,13 +822,16 @@ export function PackagesPage() {
                   <span className="block text-xs text-sentra-muted">
                     {t(chosen.billingCycle === 'YEARLY' ? 'pricing.perYear' : 'pricing.perMonth')}
                     {' · '}
-                    {t('pricing.upTo', { cameras: chosen.maxCameras })}
+                    {t('pricing.upTo', { cameras: chosenTerms?.maxCameras ?? chosen.maxCameras })}
                   </span>
                 </span>
                 <span className="text-2xl font-bold whitespace-nowrap">
-                  {price(chosen.priceCents, chosen.currency)}
+                  {price(chosenTerms?.priceCents ?? chosen.priceCents, chosen.currency)}
                 </span>
               </div>
+              {allowsExtraCameras(chosen) && !checkout && (
+                <ExtraCamerasPicker pkg={chosen} value={extra} onChange={setExtra} price={price} />
+              )}
               {!auth ? (
                 <SignIn onSignedIn={signIn} />
               ) : checkout ? (
@@ -816,13 +848,18 @@ export function PackagesPage() {
                     <div className="mb-5 rounded-2xl border border-sentra-line p-4">
                       <p className="font-semibold">{t('trial.offerTitle')}</p>
                       <p className="mt-1 text-sm leading-relaxed text-sentra-muted">{t('trial.offerText')}</p>
+                      {extra > 0 && (
+                        <p className="mt-2 text-xs text-sentra-muted">
+                          {chosen.maxExtraCameras ? t('extra.trialNote') : t('extra.trialNoCeiling')}
+                        </p>
+                      )}
                       <button
                         type="button"
-                        disabled={trialBusy}
+                        disabled={trialBusy || (extra > 0 && !chosen.maxExtraCameras)}
                         onClick={() => {
-                          if (!auth || trialBusy) return
+                          if (!auth || trialBusy || (extra > 0 && !chosen.maxExtraCameras)) return
                           setTrialBusy(true)
-                          startPlanTrial(auth, chosen.id).then(
+                          startPlanTrial(auth, chosen.id, extra).then(
                             () => (setTrialBusy(false), setOutcome({ kind: 'trial' }), setReload((n) => n + 1)),
                             (cause) => (setTrialBusy(false), fail(cause)),
                           )
@@ -845,7 +882,7 @@ export function PackagesPage() {
                       <RecurringConsent
                         checked={agreed}
                         onChange={setAgreed}
-                        amount={price(chosen.priceCents, chosen.currency)}
+                        amount={price(chosenTerms?.priceCents ?? chosen.priceCents, chosen.currency)}
                         cycle={chosen.billingCycle}
                       />
                     ) : undefined
@@ -869,7 +906,7 @@ export function PackagesPage() {
           <RecurringConsent
             checked={agreed}
             onChange={setAgreed}
-            amount={price(current.package.priceCents, current.package.currency)}
+            amount={price(current.priceCents ?? current.package.priceCents, current.package.currency)}
             cycle={current.package.billingCycle}
           />
           <button

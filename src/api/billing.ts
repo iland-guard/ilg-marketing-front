@@ -17,6 +17,12 @@ export type BillingStatus = {
     package: PublicPackage
     status?: 'ACTIVE' | 'PAST_DUE' | 'SUSPENDED'
     currentPeriodEnd: string | null
+    /** The quantity, the quota and the price the subscription really has (package + extra cameras). */
+    extraCameras?: number
+    maxCameras?: number
+    priceCents?: number
+    /** The quantity that applies from the next renewal, when it differs. */
+    scheduledExtraCameras?: number | null
     /** The subscription ends at the period end and is not renewed. */
     cancelAtPeriodEnd?: boolean
     /** When the next charge is due; null when none is planned. */
@@ -31,11 +37,12 @@ export type BillingStatus = {
   plan?: {
     tier: 'BASIC' | 'TRIAL' | 'PREMIUM'
     trialEligible: boolean
-    trial: { status: 'WAITING' | 'ACTIVE' | 'ENDED'; packageName: string; endsAt: string | null; daysLeft: number | null } | null
+    trial: { status: 'WAITING' | 'ACTIVE' | 'ENDED'; packageName: string; endsAt: string | null; daysLeft: number | null; extraCameras?: number } | null
   }
   /** A purchase waiting for its first payment; shown apart from the current package. */
   pending?: {
     package: PublicPackage
+    extraCameras?: number
     paymentStatus: 'NOT_STARTED' | 'AWAITING' | 'FAILED'
   } | null
 }
@@ -166,8 +173,9 @@ export const fetchMyPackages = (auth: string, country?: string) =>
   request<PackageList>(`/billing/me/packages${country ? `?country=${encodeURIComponent(country)}` : ''}`, { auth })
 
 /** The free 14-day trial of a paid package: no card and no charge, one request. */
-export const startPlanTrial = (auth: string, packageId: string) =>
-  request<unknown>('/billing/me/trial', { auth, body: { packageId } })
+/** The extra cameras of a trial cost nothing; the server allows them only within the package's ceiling. */
+export const startPlanTrial = (auth: string, packageId: string, extraCameras = 0) =>
+  request<unknown>('/billing/me/trial', { auth, body: { packageId, ...(extraCameras > 0 ? { extraCameras } : {}) } })
 
 /** The free package needs no payment: choosing it is one request. */
 export const chooseFreePackage = (auth: string, packageId: string) =>
@@ -177,6 +185,8 @@ export const openCheckout = (
   auth: string,
   body: {
     packageId: string
+    /** Cameras above the package's quota; the server prices them from the package, never from this page. */
+    extraCameras?: number
     /** The page's language, one of the site's eight: the consent record keeps the documents in it. */
     language: string
     /** The ticked consent to the recurring charge; the server refuses a payment without it. */
@@ -252,27 +262,27 @@ export type PlanChangePreview = {
   camerasOverNewLimit: number
 }
 
-export const fetchPlanChangePreview = (auth: string, packageId: string) =>
+export const fetchPlanChangePreview = (auth: string, packageId: string, extraCameras = 0) =>
   request<PlanChangePreview>(
-    `/billing/me/plan-change-preview?packageId=${encodeURIComponent(packageId)}`,
+    `/billing/me/plan-change-preview?packageId=${encodeURIComponent(packageId)}${extraCameras > 0 ? `&extraCameras=${extraCameras}` : ''}`,
     { auth },
   )
 
 /** Opens the payment of an upgrade; the package changes only after it is verified. */
-export const openUpgrade = (auth: string, packageId: string, consent: Consent) =>
+export const openUpgrade = (auth: string, packageId: string, consent: Consent, extraCameras = 0) =>
   request<CheckoutOpened>('/billing/me/upgrade', {
     auth,
-    body: { packageId, changeConsent: consent.accepted, language: consent.language, documentsVersion: consent.documentsVersion },
+    body: { packageId, extraCameras, changeConsent: consent.accepted, language: consent.language, documentsVersion: consent.documentsVersion },
   })
 
 /**
  * A change that is not a paid upgrade: more cameras for the same price starts now, every other change
  * starts at the next renewal. Pressing confirm is the customer's acceptance of what the screen showed.
  */
-export const scheduleDowngrade = (auth: string, packageId: string, consent: Consent) =>
+export const scheduleDowngrade = (auth: string, packageId: string, consent: Consent, extraCameras = 0) =>
   request<{ success: boolean }>('/billing/me/plan-change', {
     auth,
-    body: { packageId, changeConsent: consent.accepted, language: consent.language, documentsVersion: consent.documentsVersion },
+    body: { packageId, extraCameras, changeConsent: consent.accepted, language: consent.language, documentsVersion: consent.documentsVersion },
   })
 
 export const cancelPlanChange = (auth: string) =>

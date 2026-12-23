@@ -11,6 +11,8 @@ import {
 } from '../api/billing'
 import type { PublicPackage } from '../api/packages'
 import { RecurringConsent } from './RecurringConsent'
+import { ExtraCamerasPicker } from './ExtraCamerasPicker'
+import { allowsExtraCameras } from '../utils/extraCameras'
 
 /**
  * What changing to another package means, shown before anything is confirmed.
@@ -21,6 +23,8 @@ import { RecurringConsent } from './RecurringConsent'
 export function PlanChange({
   auth,
   target,
+  currentPackageId,
+  currentExtra,
   lang,
   price,
   onUpgrade,
@@ -31,6 +35,9 @@ export function PlanChange({
 }: {
   auth: string
   target: PublicPackage
+  /** The package the account runs now and its extra cameras: choosing the same package changes only the quantity. */
+  currentPackageId: string
+  currentExtra: number
   lang: string | undefined
   price: (amountCents: number, currency: string) => string
   onUpgrade: (opened: CheckoutOpened) => void
@@ -45,10 +52,13 @@ export function PlanChange({
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [agreed, setAgreed] = useState(false)
+  // The quantity asked for: the running one when it is the same package, none otherwise.
+  const [extra, setExtra] = useState(target.id === currentPackageId ? currentExtra : 0)
 
   useEffect(() => {
     let cancelled = false
-    fetchPlanChangePreview(auth, target.id).then(
+    setPreview(null)
+    fetchPlanChangePreview(auth, target.id, extra).then(
       (value) => !cancelled && setPreview(value),
       (cause) => {
         if (cancelled) return
@@ -59,7 +69,7 @@ export function PlanChange({
     return () => {
       cancelled = true
     }
-  }, [auth, target.id, onFail])
+  }, [auth, target.id, extra, onFail])
 
   const date = (iso: string) => new Date(iso).toLocaleDateString(lang)
 
@@ -70,9 +80,9 @@ export function PlanChange({
     setBusy(true)
     setError(null)
     try {
-      if (preview.kind === 'UPGRADE') onUpgrade(await openUpgrade(auth, target.id, consent))
+      if (preview.kind === 'UPGRADE') onUpgrade(await openUpgrade(auth, target.id, consent, extra))
       else {
-        await scheduleDowngrade(auth, target.id, consent)
+        await scheduleDowngrade(auth, target.id, consent, extra)
         onScheduled()
       }
     } catch (cause) {
@@ -87,11 +97,25 @@ export function PlanChange({
     }
   }
 
+  // The quantity stays on screen while the preview is read again, so it can always be changed back.
+  const picker = allowsExtraCameras(target) ? (
+    <ExtraCamerasPicker pkg={target} value={extra} onChange={setExtra} price={price} showTotal={false} />
+  ) : null
   if (preview === null) {
-    return <p className="py-6 text-center text-sm text-sentra-muted">{t('pay.preparing')}</p>
+    return (
+      <div>
+        {picker}
+        <p className="py-6 text-center text-sm text-sentra-muted">{t('pay.preparing')}</p>
+      </div>
+    )
   }
   if (preview === 'unavailable' || preview.kind === 'SAME') {
-    return <p className="py-6 text-center text-sm text-sentra-muted">{t('plan.unavailable')}</p>
+    return (
+      <div>
+        {picker}
+        <p className="py-6 text-center text-sm text-sentra-muted">{t('plan.unavailable')}</p>
+      </div>
+    )
   }
 
   const upgrade = preview.kind === 'UPGRADE'
@@ -114,12 +138,13 @@ export function PlanChange({
 
   return (
     <div>
+      {picker}
       <div className="mb-4 flex items-center justify-between gap-3 rounded-2xl bg-[#151f35] p-3.5">
         <span>
           <span className="block font-semibold">{target.name}</span>
           <span className="flex items-center gap-1.5 text-xs text-sentra-muted">
             <Camera className="size-3.5 text-sentra-blue-2" aria-hidden />
-            {t('pricing.upTo', { cameras: target.maxCameras })}
+            {t('pricing.upTo', { cameras: preview.newMaxCameras })}
           </span>
         </span>
         <span className="text-xl font-bold whitespace-nowrap">

@@ -712,5 +712,19 @@
     "resumeTitle": "Automatische Verlängerung fortsetzen",
     "resumeText": "Das Paket verlängert sich am Ende des bezahlten Zeitraums erneut und wird Ihrem gespeicherten Zahlungsmittel belastet, bis Sie die Verlängerung beenden. Bitte bestätigen Sie die Einwilligung unten.",
     "resumeConfirm": "Verlängerung fortsetzen"
+  },
+  "extra": {
+    "title": "Zusätzliche Kameras",
+    "perExtra": "{{price}} pro zusätzlicher Kamera, {{cycle}}",
+    "total": "Gesamt: {{price}} {{cycle}}",
+    "withCameras": "bis zu {{cameras}} Kameras",
+    "more": "Eine zusätzliche Kamera mehr",
+    "fewer": "Eine zusätzliche Kamera weniger",
+    "ceiling": "Bis zu {{max}} zusätzliche Kameras",
+    "trialNote": "Die kostenlose Testphase enthält die gewählten zusätzlichen Kameras ohne Kosten.",
+    "trialNoCeiling": "Die kostenlose Testphase kann für dieses Paket keine zusätzlichen Kameras enthalten. Stellen Sie die zusätzlichen Kameras auf 0, um die Testphase zu starten.",
+    "current": "Zusätzliche Kameras: {{count}}",
+    "scheduled": "Ab der nächsten Verlängerung: {{count}} zusätzliche Kameras",
+    "change": "Anzahl der zusätzlichen Kameras ändern"
   }
 }
