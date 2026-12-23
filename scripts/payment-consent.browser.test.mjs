@@ -195,6 +195,21 @@ describe('the consent to the recurring charge (real Chrome, mocked backend and m
     assert.ok(await page.run(`[...document.querySelectorAll('button')].some((b) => b.innerText.includes('€340'))`), 'the button does not name the amount')
   })
 
+  scenario('another person signing in on the same page never sees the previous person\'s name in the form', async (page) => {
+    const names = { 'Bearer test-token': 'Alice', 'Bearer other-token': 'Bob' }
+    page.server.extra = (route, request, answer) => {
+      if (route !== '/billing/me/billing-details') return false
+      return answer(200, { firstName: names[request.headers.Authorization], lastName: 'Stone', country: 'IL' }), true
+    }
+    await page.goto(`${ctx.site}/en/packages?package=pkg-1`)
+    const first = `document.querySelector('input[aria-label="First name"]')?.value`
+    assert.ok(await page.waitFor(`${first} === 'Alice'`), 'the form did not start with the signed-in person')
+    // Signed out in the header and another person signed in, with no refresh.
+    await page.run(`localStorage.setItem('sentra_billing_auth', 'Bearer other-token'); window.dispatchEvent(new Event('sentra-billing-auth'))`)
+    assert.ok(await page.waitFor(`${first} === 'Bob'`), 'the form kept the previous person or never refilled')
+    assert.ok(!(await page.run(`document.body.innerText + [...document.querySelectorAll('input')].map((x) => x.value).join(' ')`)).includes('Alice'))
+  })
+
   scenario('in Hebrew on a phone: right to left, the box and its links in Hebrew, nothing wider than the screen', async (page) => {
     withConsent(page)
     await page.phone()

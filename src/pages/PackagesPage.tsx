@@ -124,19 +124,37 @@ export function PackagesPage() {
   // Once a payment is settled, a late answer of the card script changes nothing.
   const settled = useRef(false)
 
-  const signIn = useCallback((value: string | null) => {
+  /** Everything that belongs to the person who was signed in: never carried over to the next one. */
+  const forgetUser = useCallback(() => {
     opening.current = null
     resumed.current = false
     settled.current = false
     setResumedId(null)
     forgetOpenPayment(openPayments)
-    setBillingAuth(value)
     setStatus(null)
+    setPrefill(null)
     setCheckout(null)
     setUpgrading(false)
     setOutcome(null)
     setAgreed(false)
+    setResumingRenewal(false)
   }, [])
+
+  const signIn = useCallback(
+    (value: string | null) => {
+      forgetUser()
+      setBillingAuth(value)
+    },
+    [forgetUser],
+  )
+
+  // The sign-in changed, also from the header or another tab: the previous person's details go.
+  const lastAuth = useRef(auth)
+  useEffect(() => {
+    if (lastAuth.current === auth) return
+    lastAuth.current = auth
+    forgetUser()
+  }, [auth, forgetUser])
 
   /** A refused or failed request: what the customer sees, never a raw error. */
   const fail = useCallback(
@@ -287,7 +305,15 @@ export function PackagesPage() {
   const needsDetails = !!chosen && chosen.priceCents > 0 && !!auth && !current && !checkout && !outcome
   useEffect(() => {
     if (!needsDetails || !auth || prefill) return
-    fetchBillingDetails(auth).then(setPrefill, () => setPrefill({}))
+    // An answer for a person who has signed out since is dropped.
+    let cancelled = false
+    fetchBillingDetails(auth).then(
+      (details) => !cancelled && setPrefill(details),
+      () => !cancelled && setPrefill({}),
+    )
+    return () => {
+      cancelled = true
+    }
   }, [needsDetails, auth, prefill])
 
   const close = useCallback(() => {
