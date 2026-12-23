@@ -602,6 +602,7 @@
     "changeEmail": "Cambiar correo",
     "wrongDetails": "No coincide. Revisa e inténtalo de nuevo.",
     "wrongPassword": "Correo o contraseña incorrectos.",
+    "failed": "Algo salió mal. Inténtalo de nuevo en un momento.",
     "tooMany": "Demasiados intentos. Espera unos minutos.",
     "choose": "Elegir",
     "signOut": "Cerrar sesión",

@@ -603,6 +603,7 @@
     "changeEmail": "Change email",
     "wrongDetails": "That did not match. Check and try again.",
     "wrongPassword": "Wrong email or password.",
+    "failed": "Something went wrong. Please try again in a moment.",
     "tooMany": "Too many attempts. Wait a few minutes.",
     "choose": "Choose",
     "signOut": "Sign out",
