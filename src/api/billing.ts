@@ -27,6 +27,12 @@ export type BillingStatus = {
     /** A package that starts at the next renewal (a lower one, or one of the other billing cycle). */
     scheduledPackage: PublicPackage | null
   } | null
+  /** Basic, trial or Premium. Absent from a server that predates plans. */
+  plan?: {
+    tier: 'BASIC' | 'TRIAL' | 'PREMIUM'
+    trialEligible: boolean
+    trial: { status: 'WAITING' | 'ACTIVE' | 'ENDED'; packageName: string; endsAt: string | null; daysLeft: number | null } | null
+  }
   /** A purchase waiting for its first payment; shown apart from the current package. */
   pending?: {
     package: PublicPackage
@@ -158,6 +164,10 @@ export const fetchBillingStatus = (auth: string) =>
 
 export const fetchMyPackages = (auth: string, country?: string) =>
   request<PackageList>(`/billing/me/packages${country ? `?country=${encodeURIComponent(country)}` : ''}`, { auth })
+
+/** The free 14-day trial of a paid package: no card and no charge, one request. */
+export const startPlanTrial = (auth: string, packageId: string) =>
+  request<unknown>('/billing/me/trial', { auth, body: { packageId } })
 
 /** The free package needs no payment: choosing it is one request. */
 export const chooseFreePackage = (auth: string, packageId: string) =>

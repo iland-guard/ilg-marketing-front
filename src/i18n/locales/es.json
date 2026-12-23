@@ -510,6 +510,15 @@
     "title": "Declaración de accesibilidad",
     "body": "{{brand}} busca que este sitio sea usable para el mayor número posible de personas. Priorizamos HTML semántico, navegación por teclado y contraste legible. Contacta {{email}} si encuentras una barrera de accesibilidad."
   },
+  "trial": {
+    "offerTitle": "Pruébalo gratis durante 14 días",
+    "offerText": "Sin tarjeta y sin cargo. Los 14 días empiezan con el primer evento de tus cámaras. Al terminar la prueba, la cuenta vuelve al plan Basic: no se borra nada y eliges qué cámaras siguen activas.",
+    "offerButton": "Empezar la prueba gratuita de {{name}}",
+    "startedTitle": "Tu prueba gratuita está lista",
+    "startedText": "Los 14 días empiezan con el primer evento de tus cámaras. Puedes ver los días restantes en la app.",
+    "usedTitle": "La prueba gratuita ya se usó",
+    "usedText": "Esta cuenta ya tuvo su prueba gratuita. Puedes continuar con un paquete de pago."
+  },
   "pay": {
     "phone": "Número de teléfono",
     "sendCode": "Enviarme un código",

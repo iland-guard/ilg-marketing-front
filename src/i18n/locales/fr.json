@@ -510,6 +510,15 @@
     "title": "Déclaration d’accessibilité",
     "body": "{{brand}} vise à rendre ce site utilisable par le plus grand nombre. Nous privilégions un HTML sémantique, la navigation clavier et un contraste lisible. Contactez {{email}} en cas d’obstacle d’accessibilité."
   },
+  "trial": {
+    "offerTitle": "Essayez gratuitement pendant 14 jours",
+    "offerText": "Sans carte et sans frais. Les 14 jours commencent avec le premier événement de vos caméras. À la fin de l'essai, le compte revient à l'offre Basic : rien n'est supprimé et vous choisissez les caméras qui restent actives.",
+    "offerButton": "Commencer l'essai gratuit de {{name}}",
+    "startedTitle": "Votre essai gratuit est prêt",
+    "startedText": "Les 14 jours commencent avec le premier événement de vos caméras. Vous suivez les jours restants dans l'application.",
+    "usedTitle": "L'essai gratuit a déjà été utilisé",
+    "usedText": "Ce compte a déjà eu son essai gratuit. Vous pouvez continuer avec une offre payante."
+  },
   "pay": {
     "phone": "Numéro de téléphone",
     "sendCode": "Envoyer un code",

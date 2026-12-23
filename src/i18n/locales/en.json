@@ -511,6 +511,15 @@
     "title": "Accessibility Statement",
     "body": "{{brand}} aims to make this marketing site usable for as many people as possible. We strive for semantic HTML, keyboard-friendly navigation, readable contrast and responsive layouts. If you encounter an accessibility barrier, contact {{email}} and we will work to address it."
   },
+  "trial": {
+    "offerTitle": "Try it free for 14 days",
+    "offerText": "No card and no charge. The 14 days start with the first event from your cameras. When the trial ends, the account goes back to the Basic plan: nothing is deleted, and you choose which cameras stay active.",
+    "offerButton": "Start the free trial of {{name}}",
+    "startedTitle": "Your free trial is set",
+    "startedText": "The 14 days start with the first event from your cameras. You can follow the days left in the app.",
+    "usedTitle": "The free trial was already used",
+    "usedText": "This account already had its free trial. You can continue with a paid package."
+  },
   "pay": {
     "phone": "Phone number",
     "sendCode": "Send me a code",

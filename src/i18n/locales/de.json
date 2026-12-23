@@ -510,6 +510,15 @@
     "title": "Barrierefreiheitserklärung",
     "body": "{{brand}} möchte diese Marketing‑Website für möglichst viele Menschen nutzbar machen. Wir streben semantisches HTML, tastaturfreundliche Navigation und lesbaren Kontrast an. Bei Barrieren schreiben Sie an {{email}}."
   },
+  "trial": {
+    "offerTitle": "14 Tage kostenlos testen",
+    "offerText": "Ohne Karte und ohne Kosten. Die 14 Tage beginnen mit dem ersten Ereignis Ihrer Kameras. Nach der Testphase kehrt das Konto zum Basic-Tarif zurück: Nichts wird gelöscht, und Sie wählen, welche Kameras aktiv bleiben.",
+    "offerButton": "Kostenlose Testphase von {{name}} starten",
+    "startedTitle": "Ihre kostenlose Testphase ist eingerichtet",
+    "startedText": "Die 14 Tage beginnen mit dem ersten Ereignis Ihrer Kameras. Die verbleibenden Tage sehen Sie in der App.",
+    "usedTitle": "Die kostenlose Testphase wurde bereits genutzt",
+    "usedText": "Dieses Konto hatte bereits seine kostenlose Testphase. Sie können mit einem bezahlten Paket fortfahren."
+  },
   "pay": {
     "phone": "Telefonnummer",
     "sendCode": "Code senden",

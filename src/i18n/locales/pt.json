@@ -510,6 +510,15 @@
     "title": "Declaração de Acessibilidade",
     "body": "A {{brand}} busca tornar este site utilizável pelo maior número possível de pessoas. Priorizamos HTML semântico, navegação por teclado e contraste legível. Contate {{email}} se encontrar uma barreira de acessibilidade."
   },
+  "trial": {
+    "offerTitle": "Experimente grátis por 14 dias",
+    "offerText": "Sem cartão e sem cobrança. Os 14 dias começam com o primeiro evento das suas câmeras. Ao fim do teste, a conta volta ao plano Basic: nada é apagado e você escolhe quais câmeras continuam ativas.",
+    "offerButton": "Começar o teste gratuito de {{name}}",
+    "startedTitle": "Seu teste gratuito está definido",
+    "startedText": "Os 14 dias começam com o primeiro evento das suas câmeras. Você acompanha os dias restantes no app.",
+    "usedTitle": "O teste gratuito já foi usado",
+    "usedText": "Esta conta já teve seu teste gratuito. Você pode continuar com um pacote pago."
+  },
   "pay": {
     "phone": "Número de telefone",
     "sendCode": "Enviar um código",

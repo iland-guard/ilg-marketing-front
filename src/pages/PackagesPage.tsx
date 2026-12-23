@@ -9,6 +9,7 @@ import {
   resumeRenewal,
   confirmCheckout,
   chooseFreePackage,
+  startPlanTrial,
   fetchCheckoutStatus,
   markCheckoutSubmitted,
   exchangeHandoff,
@@ -63,6 +64,8 @@ type Outcome =
   /** A payment page was opened and nothing is known to be paid; another one waits until then. */
   | { kind: 'open'; until: string }
   | { kind: 'free' }
+  | { kind: 'trial' }
+  | { kind: 'trialUsed' }
   | { kind: 'success' }
   | { kind: 'failed'; why: Why; verified: boolean }
   | { kind: 'suspended' }
@@ -93,6 +96,7 @@ export function PackagesPage() {
   const [agreed, setAgreed] = useState(false)
   const [documentsVersion, setDocumentsVersion] = useState<string | undefined>()
   const [renewalBusy, setRenewalBusy] = useState(false)
+  const [trialBusy, setTrialBusy] = useState(false)
   const [resumingRenewal, setResumingRenewal] = useState(false)
   // The billing country is the customer's own explicit choice: never taken from the page language.
   const [chosenCountry, setChosenCountry] = useState('')
@@ -137,6 +141,7 @@ export function PackagesPage() {
       // A session that ran out: the sheet simply asks to sign in again.
       if (known?.status === 401) return signIn(null)
       const code = known?.code
+      if (code === 'PLAN_TRIAL_ALREADY_USED') return setOutcome({ kind: 'trialUsed' })
       if (code === 'BILLING_ALREADY_SUBSCRIBED') return setOutcome({ kind: 'subscribed' })
       if (code === 'BILLING_ACCOUNT_SUSPENDED') return setOutcome({ kind: 'suspended' })
       if (known?.pageOpenUntil) return setOutcome({ kind: 'open', until: known.pageOpenUntil })
@@ -470,6 +475,28 @@ export function PackagesPage() {
             secondary={{ label: t('pay.contactSupport'), href: SUPPORT_LINK }}
           />
         )
+      case 'trial':
+        return (
+          <PayStatus
+            tone="success"
+            title={t('trial.startedTitle')}
+            text={t('trial.startedText')}
+            action={
+              startedInApp()
+                ? { label: t('pay.backToApp'), href: APP_LINK }
+                : { label: t('pay.close'), onClick: close }
+            }
+          />
+        )
+      case 'trialUsed':
+        return (
+          <PayStatus
+            tone="warning"
+            title={t('trial.usedTitle')}
+            text={t('trial.usedText')}
+            action={{ label: t('pay.close'), onClick: close }}
+          />
+        )
       case 'free':
         return (
           <PayStatus
@@ -784,6 +811,28 @@ export function PackagesPage() {
                   onEnded={ended}
                 />
               ) : prefill && status ? (
+                <>
+                  {status.plan?.trialEligible && chosen.priceCents > 0 && !current ? (
+                    <div className="mb-5 rounded-2xl border border-sentra-line p-4">
+                      <p className="font-semibold">{t('trial.offerTitle')}</p>
+                      <p className="mt-1 text-sm leading-relaxed text-sentra-muted">{t('trial.offerText')}</p>
+                      <button
+                        type="button"
+                        disabled={trialBusy}
+                        onClick={() => {
+                          if (!auth || trialBusy) return
+                          setTrialBusy(true)
+                          startPlanTrial(auth, chosen.id).then(
+                            () => (setTrialBusy(false), setOutcome({ kind: 'trial' }), setReload((n) => n + 1)),
+                            (cause) => (setTrialBusy(false), fail(cause)),
+                          )
+                        }}
+                        className="sentra-btn-primary mt-3 h-11 w-full disabled:opacity-60"
+                      >
+                        {t('trial.offerButton', { name: chosen.name })}
+                      </button>
+                    </div>
+                  ) : null}
                 <BillingDetailsForm
                   prefill={prefill}
                   needsEmail={status.needsEmail}
@@ -804,6 +853,7 @@ export function PackagesPage() {
                   consentMissing={consentRequired && chosen.priceCents > 0 && !agreed}
                   onSubmit={(details) => toCard(chosen.id, details)}
                 />
+                </>
               ) : (
                 <p className="py-6 text-center text-sm text-sentra-muted">
                   {t('pay.preparing')}
