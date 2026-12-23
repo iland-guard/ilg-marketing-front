@@ -240,6 +240,31 @@ describe('the consent to the recurring charge (real Chrome, mocked backend and m
     assert.ok((await alertText()).includes('Nothing was changed'))
   })
 
+  scenario('a change of quantity only is shown with the renewal price including the extra cameras, and can be cancelled', async (page) => {
+    withConsent(page)
+    page.server.me = {
+      suspendedByStaff: false, billingCountry: 'IL', needsEmail: false,
+      current: current({
+        extraCameras: 0, maxCameras: 4, priceCents: 3200, scheduledExtraCameras: 3,
+        nextRenewal: { package: pkg, extraCameras: 3, maxCameras: 7, priceCents: 4700 },
+      }),
+    }
+    page.server.extra = (route, request, answer) => {
+      if (route === '/billing/me/plan-change/cancel') {
+        page.server.me = { ...page.server.me, current: current({ extraCameras: 0, maxCameras: 4, priceCents: 3200, scheduledExtraCameras: null }) }
+        return answer(200, { success: true }), true
+      }
+      return false
+    }
+    await page.goto(`${ctx.site}/en/packages`)
+    assert.ok(await page.waitText('Keep my current plan'), 'a scheduled change of quantity cannot be cancelled')
+    const text = await page.text()
+    assert.ok(/Scheduled: Cameras 4 from .*€47/.test(text), 'the scheduled price omits the extra cameras')
+    await page.click('Keep my current plan')
+    assert.ok(await page.waitFor(`!document.body.innerText.includes('Keep my current plan')`))
+    assert.ok(page.server.calls.includes('POST /billing/me/plan-change/cancel'))
+  })
+
   scenario('in Hebrew on a phone: right to left, the box and its links in Hebrew, nothing wider than the screen', async (page) => {
     withConsent(page)
     await page.phone()

@@ -236,6 +236,16 @@ export function PackagesPage() {
       : null
   // A paid subscription in force can change to another package; the current one cannot be chosen.
   const canChange = !!current
+  // A change that starts at the next renewal: another package, or only another quantity. What the renewal will charge
+  // is the server's own figure (extra cameras included); the sum is only for a server that does not send it.
+  const scheduledExtra = current?.scheduledExtraCameras ?? null
+  const scheduled =
+    current && (current.scheduledPackage || scheduledExtra !== null)
+      ? (current.nextRenewal ?? {
+          package: current.scheduledPackage ?? current.package,
+          priceCents: termsWithExtra(current.scheduledPackage ?? current.package, scheduledExtra ?? current.extraCameras ?? 0).priceCents,
+        })
+      : null
 
   const price = (amountCents: number, code: string) =>
     new Intl.NumberFormat(lang, {
@@ -678,17 +688,17 @@ export function PackagesPage() {
                 </p>
               ) : null
             })()}
-            {current.scheduledPackage && current.currentPeriodEnd && (
+            {scheduled && current.currentPeriodEnd && (
               <p className="text-sm text-amber-300">
                 {t('plan.scheduled', {
-                  name: current.scheduledPackage.name,
-                  price: `${price(current.scheduledPackage.priceCents, current.scheduledPackage.currency)} ${t(current.scheduledPackage.billingCycle === 'YEARLY' ? 'pricing.perYear' : 'pricing.perMonth')}`,
+                  name: scheduled.package.name,
+                  price: `${price(scheduled.priceCents, scheduled.package.currency)} ${t(scheduled.package.billingCycle === 'YEARLY' ? 'pricing.perYear' : 'pricing.perMonth')}`,
                   date: new Date(current.currentPeriodEnd).toLocaleDateString(lang),
                 })}
               </p>
             )}
           </div>
-          {current.scheduledPackage && auth && (
+          {scheduled && auth && (
             <button
               type="button"
               disabled={renewalBusy}
