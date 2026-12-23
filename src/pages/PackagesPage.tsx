@@ -103,6 +103,7 @@ export function PackagesPage() {
   // The failure was an outdated version of the terms: the message offers a reload.
   const [actionOutdated, setActionOutdated] = useState(false)
   const [trialBusy, setTrialBusy] = useState(false)
+  const [freeBusy, setFreeBusy] = useState(false)
   // Cameras above the chosen package's quota (a first purchase or a free trial); a change of the running plan has its own in PlanChange.
   const [extra, setExtra] = useState(0)
   // True once the customer set the quantity by hand: the server's quantity of a waiting purchase no longer overrides it.
@@ -147,6 +148,7 @@ export function PackagesPage() {
     setAgreed(false)
     setResumingRenewal(false)
     setRenewalBusy(false)
+    setFreeBusy(false)
     setActionError(null)
     setActionOutdated(false)
   }, [])
@@ -310,27 +312,15 @@ export function PackagesPage() {
     [auth, agreed, documentsVersion, extra, fail, lang, startCheckout],
   )
 
-  // Signed in and nothing to ask: the card fields open by themselves.
-  useEffect(() => {
-    if (!chosen || !status || status.needsEmail || current || checkout || outcome) return
-    if (chosen.priceCents === 0) {
-      // The free package: no card, one request.
-      if (!auth || opening.current === chosen.id) return
-      opening.current = chosen.id
-      chooseFreePackage(auth, chosen.id).then(
-        () => {
-          setOutcome({ kind: 'free' })
-          setReload((n) => n + 1)
-        },
-        (cause) => {
-          opening.current = null
-          fail(cause)
-        },
-      )
-      return
-    }
-    // A paid package: the billing details come first (see the form below).
-  }, [chosen, status, current, checkout, outcome, auth, fail])
+  /** The free package: no card, one request, only after the customer pressed the button (it replaces an unpaid purchase). */
+  const takeFreePackage = (packageId: string) => {
+    if (!auth || freeBusy) return
+    setFreeBusy(true)
+    chooseFreePackage(auth, packageId).then(
+      () => (setFreeBusy(false), setOutcome({ kind: 'free' }), setReload((n) => n + 1)),
+      (cause) => (setFreeBusy(false), fail(cause)),
+    )
+  }
 
   // The billing form starts with what the account really holds.
   const needsDetails = !!chosen && chosen.priceCents > 0 && !!auth && !current && !checkout && !outcome
@@ -923,7 +913,9 @@ export function PackagesPage() {
                   )}
                 </span>
                 <span className="text-2xl font-bold whitespace-nowrap">
-                  {price(upgradeShown?.priceCents ?? chosenTerms?.priceCents ?? chosen.priceCents, chosen.currency)}
+                  {chosen.priceCents === 0
+                    ? t('pricing.free')
+                    : price(upgradeShown?.priceCents ?? chosenTerms?.priceCents ?? chosen.priceCents, chosen.currency)}
                 </span>
               </div>
               {allowsExtraCameras(chosen) && !checkout && (
@@ -944,6 +936,25 @@ export function PackagesPage() {
                   onStart={() => markCheckoutSubmitted(auth, checkout.transactionId)}
                   onEnded={ended}
                 />
+              ) : chosen.priceCents === 0 ? (
+                <div>
+                  {status?.pending && (
+                    <p role="alert" className="mb-4 rounded-xl bg-amber-300/10 p-3 text-xs leading-relaxed text-amber-300">
+                      {t(
+                        status.pending.paymentStatus === 'AWAITING' ? 'pay.pending.AWAITING' : 'pay.freeCancelsPending',
+                        { name: status.pending.package.name },
+                      )}
+                    </p>
+                  )}
+                  <button
+                    type="button"
+                    disabled={freeBusy || !status || status.pending?.paymentStatus === 'AWAITING'}
+                    onClick={() => takeFreePackage(chosen.id)}
+                    className="sentra-btn-primary h-12 w-full disabled:opacity-60"
+                  >
+                    {t('pay.choose')}
+                  </button>
+                </div>
               ) : prefill && status ? (
                 <>
                   {status.plan?.trialEligible && chosen.priceCents > 0 && !current ? (

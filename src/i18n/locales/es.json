@@ -549,6 +549,7 @@
     "reviewTitle": "Pago en revisión",
     "freeTitle": "El plan gratuito está elegido",
     "freeText": "El plan gratuito está activo en tu cuenta. Puedes volver a la aplicación y conectar una cámara. Puedes pasar a un plan mayor cuando quieras.",
+    "freeCancelsPending": "Al elegir el paquete gratuito se cancela tu compra de {{name}} que no se completó.",
     "reviewSlowText": "La confirmación tarda más de lo habitual. No se pierde nada: si se te cobró, tu suscripción se activa en cuanto el proveedor confirme. Puedes cerrar esta ventana; el estado se actualiza sin ella. Si sigue así, contáctanos y lo revisaremos.",
     "reviewText": "Esperamos la confirmación del proveedor de pagos. Esta página se actualiza sola cuando llegue.",
     "contactSupport": "Contactar con soporte",

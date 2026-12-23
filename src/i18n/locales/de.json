@@ -549,6 +549,7 @@
     "reviewTitle": "Zahlung wird geprüft",
     "freeTitle": "Das kostenlose Paket ist gewählt",
     "freeText": "Das kostenlose Paket ist in Ihrem Konto aktiv. Sie können zur App zurückkehren und eine Kamera verbinden. Ein größeres Paket können Sie jederzeit wählen.",
+    "freeCancelsPending": "Wenn Sie das kostenlose Paket wählen, wird Ihr nicht abgeschlossener Kauf von {{name}} storniert.",
     "reviewSlowText": "Die Bestätigung dauert länger als üblich. Nichts geht verloren: Wenn Ihnen etwas berechnet wurde, wird Ihr Abonnement aktiv, sobald der Anbieter bestätigt. Sie können dieses Fenster schließen, der Status wird auch ohne es aktualisiert. Wenn es länger dauert, kontaktieren Sie uns, wir prüfen es.",
     "reviewText": "Wir warten auf die Bestätigung des Zahlungsanbieters. Diese Seite aktualisiert sich automatisch, sobald sie eintrifft.",
     "contactSupport": "Support kontaktieren",

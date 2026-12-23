@@ -549,6 +549,7 @@
     "reviewTitle": "Paiement en cours de vérification",
     "freeTitle": "L'offre gratuite est choisie",
     "freeText": "L'offre gratuite est active sur votre compte. Vous pouvez retourner dans l'application et connecter une caméra. Vous pouvez passer à une offre supérieure à tout moment.",
+    "freeCancelsPending": "Choisir le forfait gratuit annule votre achat de {{name}} qui n'a pas été finalisé.",
     "reviewSlowText": "La confirmation prend plus de temps que d'habitude. Rien n'est perdu : si vous avez été débité, votre abonnement s'active dès que le prestataire confirme. Vous pouvez fermer cette fenêtre, le statut se met à jour sans elle. Si cela se prolonge, contactez-nous et nous vérifierons.",
     "reviewText": "Nous attendons la confirmation du prestataire de paiement. Cette page se met à jour automatiquement dès qu'elle arrive.",
     "contactSupport": "Contacter l'assistance",

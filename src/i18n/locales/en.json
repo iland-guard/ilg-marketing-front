@@ -550,6 +550,7 @@
     "reviewTitle": "Payment under review",
     "freeTitle": "The free package is chosen",
     "freeText": "The free package is active on your account. You can go back to the app and connect a camera. You can move to a bigger package any time.",
+    "freeCancelsPending": "Choosing the free package cancels your purchase of {{name}} that was not completed.",
     "reviewSlowText": "The confirmation is taking longer than usual. Nothing is lost: if you were charged, your subscription turns on as soon as the provider confirms. You can close this window, and the status updates without it. If it goes on, contact us and we will check.",
     "reviewText": "We are waiting for confirmation from the payment provider. This page updates automatically once it arrives.",
     "contactSupport": "Contact support",

@@ -378,6 +378,24 @@ describe('the consent to the recurring charge (real Chrome, mocked backend and m
     assert.equal(await page.buttonDisabled('Confirm the change'), true, 'the same refused request can be sent again')
   })
 
+  scenario('a link to the free package opens it but chooses nothing until the button is pressed, and says what it replaces', async (page) => {
+    const free = { ...pkg, id: 'pkg-free', name: 'Free', maxCameras: 1, priceCents: 0 }
+    page.server.packageList = { packages: [free, pkg], countryCurrencies: {}, singleMarketCurrency: 'EUR' }
+    page.server.me = {
+      suspendedByStaff: false, billingCountry: 'IL', needsEmail: false, current: null,
+      pending: { package: pkg, extraCameras: 0, priceCents: 3200, paymentStatus: 'FAILED' },
+    }
+    page.server.extra = (route, request, answer) => (route === '/billing/me/choose-free-package' ? (answer(200, { success: true }), true) : false)
+    await openPackage(page, 'pkg-free')
+    assert.ok(await page.waitText('cancels your purchase of Cameras 4'), 'the sheet does not say that the unpaid purchase is replaced')
+    await sleep(1500)
+    assert.ok(!page.server.calls.includes('POST /billing/me/choose-free-package'), 'the free package was chosen by the link alone')
+    assert.equal(await page.run(`[...document.querySelectorAll('button.sentra-btn-primary')].some((b) => b.innerText === 'Choose')`), true)
+    await page.run(`[...document.querySelectorAll('button.sentra-btn-primary')].find((b) => b.innerText === 'Choose').click()`)
+    assert.ok(await page.waitText('The free package is chosen'))
+    assert.equal(page.server.calls.filter((call) => call === 'POST /billing/me/choose-free-package').length, 1)
+  })
+
   scenario('in Hebrew on a phone: right to left, the box and its links in Hebrew, nothing wider than the screen', async (page) => {
     withConsent(page)
     await page.phone()
