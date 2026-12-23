@@ -103,6 +103,8 @@ export function PackagesPage() {
   const [trialBusy, setTrialBusy] = useState(false)
   // Cameras above the chosen package's quota (a first purchase or a free trial); a change of the running plan has its own in PlanChange.
   const [extra, setExtra] = useState(0)
+  // True once the customer set the quantity by hand: the server's quantity of a waiting purchase no longer overrides it.
+  const extraChosen = useRef(false)
   const [resumingRenewal, setResumingRenewal] = useState(false)
   // The billing country is the customer's own explicit choice: never taken from the page language.
   const [chosenCountry, setChosenCountry] = useState('')
@@ -229,6 +231,14 @@ export function PackagesPage() {
   const chosen = list.find((p) => p.id === chosenId) ?? null
   // What the chosen package comes to with the cameras added (a preview; the server prices the payment).
   const chosenTerms = chosen ? termsWithExtra(chosen, extra) : null
+  // A purchase waiting for its payment keeps its quantity on the server: after a refresh or a return from the
+  // payment page the page starts from that, never from nothing (a retry would buy too few cameras).
+  const pendingExtra = (packageId: string) => (status?.pending?.package.id === packageId ? (status.pending.extraCameras ?? 0) : 0)
+  const pending = status?.pending
+  useEffect(() => {
+    if (!pending || chosenId !== pending.package.id || extraChosen.current) return
+    setExtra(pending.extraCameras ?? 0)
+  }, [pending, chosenId])
   // The free package is a free choice, not a subscription to protect: a paid one can replace it.
   const current =
     status?.current && !status.current.canRenew && status.current.package.priceCents > 0
@@ -333,6 +343,7 @@ export function PackagesPage() {
   const close = useCallback(() => {
     opening.current = null
     setChosenId(null)
+    extraChosen.current = false
     setExtra(0)
     setCheckout(null)
     setUpgrading(false)
@@ -735,7 +746,9 @@ export function PackagesPage() {
           {status.pending.paymentStatus !== 'AWAITING' && (
             <button
               type="button"
-              onClick={() => (setExtra(status.pending!.extraCameras ?? 0), setChosenId(status.pending!.package.id))}
+              onClick={() => (
+                (extraChosen.current = false), setExtra(status.pending!.extraCameras ?? 0), setChosenId(status.pending!.package.id)
+              )}
               className="shrink-0 cursor-pointer text-sm text-sentra-blue-2 underline underline-offset-4"
             >
               {t(status.pending.paymentStatus === 'FAILED' ? 'pay.pendingRetry' : 'pay.pendingContinue')}
@@ -790,7 +803,8 @@ export function PackagesPage() {
               }
               onClick={() => {
                 setOutcome(null)
-                setExtra(0)
+                extraChosen.current = false
+                setExtra(pendingExtra(p.id))
                 setChosenId(p.id)
               }}
               className={`group relative flex cursor-pointer items-center justify-between gap-4 overflow-hidden rounded-3xl border ${featured ? 'border-sentra-blue shadow-[0_18px_60px_rgba(19,155,255,0.22)]' : 'border-sentra-line'} bg-gradient-to-b from-sentra-panel-2 to-sentra-panel p-5 text-start transition duration-200 md:w-64 hover:-translate-y-0.5 hover:border-sentra-blue/60 hover:shadow-[0_18px_50px_rgba(19,155,255,0.14)] active:scale-[0.98] disabled:cursor-default disabled:opacity-60 disabled:hover:translate-y-0 md:flex-col md:items-stretch md:p-7`}
@@ -888,7 +902,12 @@ export function PackagesPage() {
                 </span>
               </div>
               {allowsExtraCameras(chosen) && !checkout && (
-                <ExtraCamerasPicker pkg={chosen} value={extra} onChange={setExtra} price={price} />
+                <ExtraCamerasPicker
+                  pkg={chosen}
+                  value={extra}
+                  onChange={(value) => ((extraChosen.current = true), setExtra(value))}
+                  price={price}
+                />
               )}
               {!auth ? (
                 <SignIn onSignedIn={signIn} />

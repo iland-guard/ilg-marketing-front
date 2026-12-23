@@ -299,6 +299,31 @@ describe('the consent to the recurring charge (real Chrome, mocked backend and m
     assert.equal(await page.checkbox(), false, 'the tick stayed after the quantity changed')
   })
 
+  scenario('the quantity of a purchase waiting for its payment survives a refresh and is the one a retry buys', async (page) => {
+    const withExtras = { ...pkg, extraCameraPriceCents: 500, maxExtraCameras: 5 }
+    page.server.packageList = { packages: [withExtras], countryCurrencies: {}, singleMarketCurrency: 'EUR' }
+    page.server.me = {
+      suspendedByStaff: false, billingCountry: 'IL', needsEmail: false, current: null,
+      pending: { package: withExtras, extraCameras: 3, priceCents: 4700, paymentStatus: 'FAILED' },
+    }
+    await openPackage(page)
+    assert.ok(await page.waitText('Extra cameras'))
+    assert.ok(await page.waitText('€47'), 'the sheet did not start from the waiting purchase quantity')
+    await page.reload()
+    assert.ok(await page.waitText('€47'), 'the quantity was lost after a refresh')
+    await page.run(`document.querySelector('form button[type=submit]')?.click()`)
+    assert.ok(await page.waitFor(`/Pay /.test(document.body.innerText)`))
+    assert.equal(bodyOf(page, '/billing/me/checkout').extraCameras, 3, 'the retry bought a different number of cameras')
+    // A quantity the customer sets by hand is not overridden by the server's.
+    await page.run(`localStorage.removeItem('sentra_open_payment')`)
+    await openPackage(page)
+    assert.ok(await page.waitText('€47'))
+    await page.run(`document.querySelector('button[aria-label="One fewer extra camera"]')?.click()`)
+    assert.ok(await page.waitText('€42'))
+    await sleep(500)
+    assert.ok((await page.text()).includes('€42'))
+  })
+
   scenario('in Hebrew on a phone: right to left, the box and its links in Hebrew, nothing wider than the screen', async (page) => {
     withConsent(page)
     await page.phone()
