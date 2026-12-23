@@ -99,7 +99,11 @@ export function PlanChange({
       const code = cause instanceof BillingError ? cause.code : undefined
       // With a time: the page shows when another payment can be opened.
       if (cause instanceof BillingError && cause.pageOpenUntil) onFail(cause)
-      else if (code === 'BILLING_LEGAL_DOCUMENTS_OUTDATED') (setOutdated(true), setAgreed(false), setError(t('pay.documentsOutdated')))
+      else if (code === 'BILLING_LEGAL_DOCUMENTS_OUTDATED') {
+        setOutdated(true)
+        setAgreed(false)
+        setError(t('pay.documentsOutdated'))
+      }
       else if (code === 'BILLING_UPGRADE_IN_PROGRESS') setError(t('plan.inProgress'))
       else if (code === 'BILLING_PLAN_CHANGE_NOT_AVAILABLE') setError(t('plan.unavailable'))
       else if (cause instanceof BillingError && cause.status === 401) onFail(cause)
