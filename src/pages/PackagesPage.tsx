@@ -190,18 +190,27 @@ export function PackagesPage() {
     [signIn],
   )
 
-  // The app opens this page with a one-time code, so nobody signs in twice.
+  // The app opens this page with a one-time code, so nobody signs in twice. A person already signed in here is asked
+  // first: a link must not silently replace their session with another account.
+  const [handoffCode, setHandoffCode] = useState<string | null>(null)
+  const exchange = useCallback(
+    (code: string) => {
+      sessionStorage.setItem(FROM_APP_KEY, '1')
+      exchangeHandoff(code).then(signIn, fail)
+    },
+    [fail, signIn],
+  )
   useEffect(() => {
     const code = new URLSearchParams(window.location.hash.slice(1)).get('handoff')
     if (!code) return
-    sessionStorage.setItem(FROM_APP_KEY, '1')
     window.history.replaceState(
       null,
       '',
       window.location.pathname + window.location.search,
     )
-    exchangeHandoff(code).then(signIn, fail)
-  }, [fail, signIn])
+    if (auth) setHandoffCode(code)
+    else exchange(code)
+  }, [auth, exchange])
 
   useEffect(() => {
     let cancelled = false
@@ -1011,6 +1020,17 @@ export function PackagesPage() {
               )}
             </>
           )}
+        </Sheet>
+      )}
+      {handoffCode && (
+        <Sheet title={t('pay.switchTitle')} closeLabel={t('pay.switchKeep')} onClose={() => setHandoffCode(null)}>
+          <PayStatus
+            tone="warning"
+            title={t('pay.switchTitle')}
+            text={t('pay.switchText')}
+            action={{ label: t('pay.switchConfirm'), onClick: () => (exchange(handoffCode), setHandoffCode(null)) }}
+            secondary={{ label: t('pay.switchKeep'), onClick: () => setHandoffCode(null) }}
+          />
         </Sheet>
       )}
       {resumingRenewal && current && (() => {

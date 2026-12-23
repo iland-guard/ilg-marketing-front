@@ -396,6 +396,30 @@ describe('the consent to the recurring charge (real Chrome, mocked backend and m
     assert.equal(page.server.calls.filter((call) => call === 'POST /billing/me/choose-free-package').length, 1)
   })
 
+  scenario('a sign-in link from the app never replaces an existing session without a confirmation', async (page) => {
+    page.server.extra = (route, request, answer) =>
+      route === '/billing/handoff/exchange' ? (answer(200, { sessionToken: 'from-app' }), true) : false
+    const exchanged = () => page.server.calls.filter((call) => call === 'POST /billing/handoff/exchange').length
+    await page.goto(`${ctx.site}/en/packages#handoff=code-1`)
+    assert.ok(await page.waitText('You are already signed in'), 'no question before replacing the session')
+    await sleep(800)
+    assert.equal(exchanged(), 0, 'the code was used before the answer')
+    assert.equal(await page.run(`localStorage.getItem('sentra_billing_auth')`), 'Bearer test-token')
+    await page.click('Stay signed in as I am')
+    await sleep(800)
+    assert.equal(exchanged(), 0)
+    assert.equal(await page.run(`localStorage.getItem('sentra_billing_auth')`), 'Bearer test-token', 'the session was replaced')
+    assert.ok(!(await page.run(`location.hash`)), 'the code stays in the address')
+    // Opened again, and this time the customer switches.
+    await page.goto('about:blank')
+    await page.goto(`${ctx.site}/en/packages#handoff=code-2`)
+    assert.ok(await page.waitText('You are already signed in'))
+    await page.click("Switch to the app's account")
+    assert.ok(await page.waitFor(`localStorage.getItem('sentra_billing_auth') === 'BillingSession from-app'`), 'the account was not switched')
+    assert.equal(exchanged(), 1)
+    assert.equal(bodyOf(page, '/billing/handoff/exchange').code, 'code-2')
+  })
+
   scenario('in Hebrew on a phone: right to left, the box and its links in Hebrew, nothing wider than the screen', async (page) => {
     withConsent(page)
     await page.phone()
