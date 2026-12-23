@@ -265,6 +265,40 @@ describe('the consent to the recurring charge (real Chrome, mocked backend and m
     assert.ok(page.server.calls.includes('POST /billing/me/plan-change/cancel'))
   })
 
+  scenario('the consent tick is cleared when the quantity, and so the amount, changes', async (page) => {
+    const withExtras = { ...pkg, extraCameraPriceCents: 500, maxExtraCameras: 5 }
+    withConsent(page, { packages: [withExtras, bigger] })
+    const more = `document.querySelector('button[aria-label="One more extra camera"]')?.click()`
+    await openPackage(page)
+    assert.ok(await page.waitText('Extra cameras'))
+    await page.tick()
+    assert.equal(await page.checkbox(), true)
+    await page.run(more)
+    assert.ok(await page.waitText('€37'), 'the amount did not follow the quantity')
+    assert.equal(await page.checkbox(), false, 'the tick given for €32 stayed for €37')
+    assert.equal(await page.buttonDisabled('Continue to payment'), true)
+
+    // The same on a change of the running plan: the preview is read again and the box is clear.
+    page.server.me = { suspendedByStaff: false, billingCountry: 'IL', needsEmail: false, current: current({ package: withExtras, extraCameras: 0, maxCameras: 4, priceCents: 3200 }) }
+    page.server.extra = (route, request, answer) => {
+      if (route !== '/billing/me/plan-change-preview') return false
+      const extra = Number(new URL(request.url).searchParams.get('extraCameras') ?? 0)
+      return answer(200, {
+        kind: 'DOWNGRADE', currency: 'EUR', immediateAmountCents: 0, newMonthlyPriceCents: 3200 + extra * 500, newBillingCycle: 'MONTHLY',
+        newMaxCameras: 4 + extra, effectiveAt: '2027-01-10T00:00:00.000Z', nextBillingDate: '2027-02-01T00:00:00.000Z', camerasUsed: 2, camerasOverNewLimit: 0,
+      }), true
+    }
+    await openPackage(page)
+    assert.ok(await page.waitFor(`!!document.querySelector('button[aria-label="One more extra camera"]')`))
+    await page.run(more)
+    assert.ok(await page.waitFor(`document.querySelectorAll('input[type=checkbox]').length === 1`))
+    await page.tick()
+    assert.equal(await page.checkbox(), true)
+    await page.run(more)
+    assert.ok(await page.waitText('€42'))
+    assert.equal(await page.checkbox(), false, 'the tick stayed after the quantity changed')
+  })
+
   scenario('in Hebrew on a phone: right to left, the box and its links in Hebrew, nothing wider than the screen', async (page) => {
     withConsent(page)
     await page.phone()

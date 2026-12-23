@@ -58,6 +58,8 @@ export function PlanChange({
   useEffect(() => {
     let cancelled = false
     setPreview(null)
+    // The terms shown are about to change: a tick given for the old ones does not carry over.
+    setAgreed(false)
     fetchPlanChangePreview(auth, target.id, extra).then(
       (value) => !cancelled && setPreview(value),
       (cause) => {

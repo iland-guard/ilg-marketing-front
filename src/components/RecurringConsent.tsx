@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { useLangPath } from '../hooks/useLangPath'
@@ -19,6 +20,13 @@ export function RecurringConsent({
   cycle: 'MONTHLY' | 'YEARLY'
 }) {
   const { t } = useTranslation()
+  // The tick belongs to the terms it was given for: when the amount or the cycle shown changes, it is cleared.
+  const shown = useRef(`${amount}|${cycle}`)
+  useEffect(() => {
+    if (shown.current === `${amount}|${cycle}`) return
+    shown.current = `${amount}|${cycle}`
+    if (checked) onChange(false)
+  }, [amount, cycle, checked, onChange])
   const terms = useLangPath('/terms')
   const recurring = useLangPath('/recurring-terms')
   const cancellation = useLangPath('/terms#cancellation')
