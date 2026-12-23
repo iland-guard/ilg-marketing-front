@@ -50,7 +50,7 @@ describe('the consent to the recurring charge (real Chrome, mocked backend and m
     await page.tick()
     await page.run(`document.querySelector('form button[type=submit]')?.click()`)
     assert.ok(await page.waitFor(`/Pay /.test(document.body.innerText)`))
-    const body = bodyOf(page, '/billing/me/checkout/in-page')
+    const body = bodyOf(page, '/billing/me/checkout')
     assert.equal(body.recurringConsent, true)
     assert.equal(body.documentsVersion, VERSION)
   })
@@ -67,7 +67,7 @@ describe('the consent to the recurring charge (real Chrome, mocked backend and m
     withConsent(page)
     let refused = false
     page.server.extra = (route, request, answer) => {
-      if (route === '/billing/me/checkout/in-page' && !refused) {
+      if (route === '/billing/me/checkout' && !refused) {
         refused = true
         withConsent(page, { legalDocumentsVersion: '2027-03-01' })
         answer(400, { errorCode: 'BILLING_LEGAL_DOCUMENTS_OUTDATED' })
@@ -85,7 +85,7 @@ describe('the consent to the recurring charge (real Chrome, mocked backend and m
     await page.tick()
     await page.run(`document.querySelector('form button[type=submit]')?.click()`)
     assert.ok(await page.waitFor(`/Pay /.test(document.body.innerText)`))
-    assert.equal(bodyOf(page, '/billing/me/checkout/in-page').documentsVersion, '2027-03-01')
+    assert.equal(bodyOf(page, '/billing/me/checkout').documentsVersion, '2027-03-01')
   })
 
   scenario('a paid upgrade needs the consent; a change of the same price needs none', async (page) => {
@@ -102,9 +102,9 @@ describe('the consent to the recurring charge (real Chrome, mocked backend and m
         })
         return true
       }
-      if (route === '/billing/me/upgrade/in-page') {
+      if (route === '/billing/me/upgrade') {
         page.server.opened += 1
-        answer(200, { transactionId: 'txn-up', sessionToken: 's', merchantId: 'm', merchantSiteId: 's', env: 'int', amountCents: 2000, currency: 'EUR', cardHolderName: 'T', email: 't@e.com' })
+        answer(200, { mode: 'IN_PAGE', transactionId: 'txn-up', sessionToken: 's', merchantId: 'm', merchantSiteId: 's', env: 'int', amountCents: 2000, currency: 'EUR', cardHolderName: 'T', email: 't@e.com' })
         return true
       }
       return false
@@ -117,7 +117,7 @@ describe('the consent to the recurring charge (real Chrome, mocked backend and m
     await page.tick()
     await page.click('Confirm and pay')
     await sleep(1000)
-    const body = bodyOf(page, '/billing/me/upgrade/in-page')
+    const body = bodyOf(page, '/billing/me/upgrade')
     assert.equal(body.changeConsent, true)
     assert.equal(body.documentsVersion, VERSION)
   })
@@ -235,7 +235,11 @@ describe('the withdrawal form (real Chrome, mocked backend)', () => {
     await page.click('Confirm withdrawal')
     assert.ok(await page.waitText('received and recorded'), 'no acknowledgement with the time')
     assert.equal(page.server.calls.filter((call) => call === 'POST /wa-support-desk/leads').length, 1)
-    assert.ok(/Withdraw|withdraw/.test(JSON.stringify(bodyOf(page, '/wa-support-desk/leads'))) || true)
+    const lead = bodyOf(page, '/wa-support-desk/leads')
+    assert.equal(lead.guestName, 'Test User')
+    assert.equal(lead.guestEmail, 'test@example.com')
+    assert.ok(lead.message.startsWith('[Cancellation request]') && lead.message.includes('Cameras 4, 2027-01-02, 32 EUR'), 'the request does not carry what the customer wrote')
+    assert.equal(lead.notifyStaff, true)
   })
 
   scenario('a failed send keeps the confirmation open, with a message, and a new try works', async (page) => {

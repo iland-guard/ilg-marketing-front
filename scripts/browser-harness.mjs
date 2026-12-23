@@ -174,9 +174,10 @@ export async function open() {
         return void respond(requestId, 200, server.packageList)
       }
       if (route === '/billing/me/billing-details') return void respond(requestId, 200, { firstName: 'Test', lastName: 'User', country: 'IL' })
-      if (route === '/billing/me/checkout/in-page') {
+      // The server decides where the card is entered: these tests use the card form in this page.
+      if (route === '/billing/me/checkout') {
         server.opened += 1
-        return void respond(requestId, 200, checkoutOf(server.opened))
+        return void respond(requestId, 200, { mode: 'IN_PAGE', ...checkoutOf(server.opened) })
       }
       if (route.endsWith('/status')) return void respond(requestId, server.statusCode, { status: server.status })
       if (route.endsWith('/submitted')) {
