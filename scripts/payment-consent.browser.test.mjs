@@ -355,6 +355,29 @@ describe('the consent to the recurring charge (real Chrome, mocked backend and m
     assert.ok(!sheet.includes('€52'), 'the base price is shown above the prorated button')
   })
 
+  scenario('a plan change refused for outdated terms says so, clears the tick and offers a reload', async (page) => {
+    withConsent(page)
+    page.server.me = { suspendedByStaff: false, billingCountry: 'IL', needsEmail: false, current: current() }
+    page.server.extra = (route, request, answer) => {
+      if (route === '/billing/me/plan-change-preview') {
+        return answer(200, {
+          kind: 'DOWNGRADE', currency: 'EUR', immediateAmountCents: 0, newMonthlyPriceCents: 1900, newBillingCycle: 'MONTHLY',
+          newMaxCameras: 2, effectiveAt: '2027-02-01T00:00:00.000Z', nextBillingDate: '2027-02-01T00:00:00.000Z', camerasUsed: 1, camerasOverNewLimit: 0,
+        }), true
+      }
+      if (route === '/billing/me/plan-change') return answer(400, { errorCode: 'BILLING_LEGAL_DOCUMENTS_OUTDATED' }), true
+      return false
+    }
+    await openPackage(page, 'pkg-2')
+    assert.ok(await page.waitFor(`document.querySelectorAll('input[type=checkbox]').length === 1`))
+    await page.tick()
+    await page.click('Confirm the change')
+    assert.ok(await page.waitText('The terms were updated while this page was open'), 'no clear message')
+    assert.ok(await page.waitText('Reload the page'), 'no reload action')
+    assert.equal(await page.checkbox(), false, 'the old consent was kept')
+    assert.equal(await page.buttonDisabled('Confirm the change'), true, 'the same refused request can be sent again')
+  })
+
   scenario('in Hebrew on a phone: right to left, the box and its links in Hebrew, nothing wider than the screen', async (page) => {
     withConsent(page)
     await page.phone()

@@ -607,6 +607,8 @@
     "choose": "Choisir",
     "signOut": "Se déconnecter",
     "close": "Fermer",
+    "documentsOutdated": "Les conditions ont été mises à jour pendant que cette page était ouverte. Rechargez la page, relisez-les et confirmez.",
+    "reloadPage": "Recharger la page",
     "preparing": "Ouverture d'un paiement sécurisé…",
     "profile": "Mon compte",
     "myPackage": "Mon offre",

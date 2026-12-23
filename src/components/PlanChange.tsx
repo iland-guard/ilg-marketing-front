@@ -53,6 +53,8 @@ export function PlanChange({
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [agreed, setAgreed] = useState(false)
+  // The server refused because the terms changed since this page loaded: only a reload brings the new version.
+  const [outdated, setOutdated] = useState(false)
   // The quantity asked for: the running one when it is the same package, none otherwise.
   const [extra, setExtra] = useState(target.id === currentPackageId ? currentExtra : 0)
 
@@ -97,6 +99,7 @@ export function PlanChange({
       const code = cause instanceof BillingError ? cause.code : undefined
       // With a time: the page shows when another payment can be opened.
       if (cause instanceof BillingError && cause.pageOpenUntil) onFail(cause)
+      else if (code === 'BILLING_LEGAL_DOCUMENTS_OUTDATED') (setOutdated(true), setAgreed(false), setError(t('pay.documentsOutdated')))
       else if (code === 'BILLING_UPGRADE_IN_PROGRESS') setError(t('plan.inProgress'))
       else if (code === 'BILLING_PLAN_CHANGE_NOT_AVAILABLE') setError(t('plan.unavailable'))
       else if (cause instanceof BillingError && cause.status === 401) onFail(cause)
@@ -195,8 +198,13 @@ export function PlanChange({
           {error}
         </p>
       )}
+      {outdated && (
+        <button type="button" onClick={() => window.location.reload()} className="sentra-btn-primary mt-3 h-11 w-full">
+          {t('pay.reloadPage')}
+        </button>
+      )}
 
-      <button type="button" onClick={confirm} disabled={busy || (needsConsent && !agreed)} className="sentra-btn-primary mt-5 h-12 w-full disabled:opacity-60">
+      <button type="button" onClick={confirm} disabled={busy || outdated || (needsConsent && !agreed)} className="sentra-btn-primary mt-5 h-12 w-full disabled:opacity-60">
         {upgrade ? t('plan.confirmUpgrade') : t('plan.confirmDowngrade')}
       </button>
     </div>

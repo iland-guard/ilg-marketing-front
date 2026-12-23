@@ -607,6 +607,8 @@
     "choose": "Escolher",
     "signOut": "Sair",
     "close": "Fechar",
+    "documentsOutdated": "Os termos foram atualizados enquanto esta página estava aberta. Recarregue a página, leia-os novamente e confirme.",
+    "reloadPage": "Recarregar a página",
     "preparing": "Abrindo um pagamento seguro…",
     "profile": "Minha conta",
     "myPackage": "Meu plano",

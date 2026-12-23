@@ -608,6 +608,8 @@
     "choose": "Choose",
     "signOut": "Sign out",
     "close": "Close",
+    "documentsOutdated": "The terms were updated while this page was open. Reload the page, read them again and confirm.",
+    "reloadPage": "Reload the page",
     "preparing": "Opening a secure payment…",
     "profile": "My account",
     "myPackage": "My plan",

@@ -100,6 +100,8 @@ export function PackagesPage() {
   const [renewalBusy, setRenewalBusy] = useState(false)
   // A failed stop / resume / keep-my-plan: said next to the buttons, never silent.
   const [actionError, setActionError] = useState<string | null>(null)
+  // The failure was an outdated version of the terms: the message offers a reload.
+  const [actionOutdated, setActionOutdated] = useState(false)
   const [trialBusy, setTrialBusy] = useState(false)
   // Cameras above the chosen package's quota (a first purchase or a free trial); a change of the running plan has its own in PlanChange.
   const [extra, setExtra] = useState(0)
@@ -146,6 +148,7 @@ export function PackagesPage() {
     setResumingRenewal(false)
     setRenewalBusy(false)
     setActionError(null)
+    setActionOutdated(false)
   }, [])
 
   const signIn = useCallback(
@@ -627,19 +630,24 @@ export function PackagesPage() {
   const actionFailed = (cause: unknown) => {
     setRenewalBusy(false)
     if (cause instanceof BillingError && cause.status === 401) return signIn(null)
-    setActionError(t('plan.failed'))
+    const outdated = cause instanceof BillingError && cause.code === 'BILLING_LEGAL_DOCUMENTS_OUTDATED'
+    setActionOutdated(outdated)
+    setActionError(t(outdated ? 'pay.documentsOutdated' : 'plan.failed'))
+    setAgreed(false)
     setReload((n) => n + 1)
   }
   const stopRenewal = () => {
     if (!auth || renewalBusy) return
     setRenewalBusy(true)
     setActionError(null)
+    setActionOutdated(false)
     cancelRenewal(auth).then(() => (setRenewalBusy(false), setReload((n) => n + 1)), actionFailed)
   }
   const startRenewal = () => {
     if (!auth || renewalBusy || (consentRequired && !agreed)) return
     setRenewalBusy(true)
     setActionError(null)
+    setActionOutdated(false)
     resumeRenewal(auth, { accepted: agreed, language: lang ?? 'en', documentsVersion }).then(
       () => (setRenewalBusy(false), setResumingRenewal(false), setAgreed(false), setReload((n) => n + 1)),
       actionFailed,
@@ -649,8 +657,19 @@ export function PackagesPage() {
     if (!auth || renewalBusy) return
     setRenewalBusy(true)
     setActionError(null)
+    setActionOutdated(false)
     cancelPlanChange(auth).then(() => (setRenewalBusy(false), close()), actionFailed)
   }
+  const actionNotice = actionError && (
+    <div role="alert" className="basis-full text-center text-sm text-amber-300">
+      <p>{actionError}</p>
+      {actionOutdated && (
+        <button type="button" onClick={() => window.location.reload()} className="mt-2 cursor-pointer underline underline-offset-4">
+          {t('pay.reloadPage')}
+        </button>
+      )}
+    </div>
+  )
   const renewalControls =
     consentRequired && auth && current && current.package.priceCents > 0 && current.status === 'ACTIVE' ? (
       <button
@@ -724,11 +743,7 @@ export function PackagesPage() {
             </button>
           )}
           {renewalControls}
-          {actionError && (
-            <p role="alert" className="basis-full text-sm text-amber-300">
-              {actionError}
-            </p>
-          )}
+          {actionNotice}
           {startedInApp() && (
             <a href={APP_LINK} className="sentra-btn-primary shrink-0 !px-4 !py-2.5 text-sm">
               {t('pay.backToApp')}
@@ -1008,11 +1023,7 @@ export function PackagesPage() {
               </p>
             </div>
             <RecurringConsent checked={agreed} onChange={setAgreed} amount={amount} cycle={next.package.billingCycle} />
-            {actionError && (
-              <p role="alert" className="mt-3 text-center text-sm text-amber-300">
-                {actionError}
-              </p>
-            )}
+            {actionNotice}
             <button
               type="button"
               onClick={startRenewal}
