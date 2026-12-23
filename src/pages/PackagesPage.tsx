@@ -900,25 +900,38 @@ export function PackagesPage() {
           )}
         </Sheet>
       )}
-      {resumingRenewal && current && (
-        <Sheet title={t('renewal.resumeTitle')} closeLabel={t('pay.close')} onClose={() => (setResumingRenewal(false), setAgreed(false))}>
-          <p className="text-sm leading-relaxed text-sentra-muted">{t('renewal.resumeText')}</p>
-          <RecurringConsent
-            checked={agreed}
-            onChange={setAgreed}
-            amount={price(current.priceCents ?? current.package.priceCents, current.package.currency)}
-            cycle={current.package.billingCycle}
-          />
-          <button
-            type="button"
-            onClick={startRenewal}
-            disabled={renewalBusy || !agreed}
-            className="sentra-btn-primary mt-5 h-12 w-full disabled:opacity-60"
-          >
-            {t('renewal.resumeConfirm')}
-          </button>
-        </Sheet>
-      )}
+      {resumingRenewal && current && (() => {
+        // What turning the renewal back on will charge: the package and quantity due, never the running ones.
+        const next = current.nextRenewal ?? {
+          package: current.package,
+          extraCameras: current.extraCameras ?? 0,
+          maxCameras: current.maxCameras ?? current.package.maxCameras,
+          priceCents: current.priceCents ?? current.package.priceCents,
+        }
+        const amount = price(next.priceCents, next.package.currency)
+        const cycle = t(next.package.billingCycle === 'YEARLY' ? 'pricing.perYear' : 'pricing.perMonth')
+        return (
+          <Sheet title={t('renewal.resumeTitle')} closeLabel={t('pay.close')} onClose={() => (setResumingRenewal(false), setAgreed(false))}>
+            <p className="text-sm leading-relaxed text-sentra-muted">{t('renewal.resumeText')}</p>
+            <div className="mt-4 rounded-2xl bg-[#151f35] p-3.5">
+              <p className="font-semibold">{next.package.name}</p>
+              <p className="text-xs text-sentra-muted">
+                {t('extra.total', { price: amount, cycle })} · {t('extra.withCameras', { cameras: next.maxCameras })}
+                {next.extraCameras > 0 ? ` · ${t('extra.current', { count: next.extraCameras })}` : ''}
+              </p>
+            </div>
+            <RecurringConsent checked={agreed} onChange={setAgreed} amount={amount} cycle={next.package.billingCycle} />
+            <button
+              type="button"
+              onClick={startRenewal}
+              disabled={renewalBusy || !agreed}
+              className="sentra-btn-primary mt-5 h-12 w-full disabled:opacity-60"
+            >
+              {t('renewal.resumeConfirm')} · {amount} {cycle}
+            </button>
+          </Sheet>
+        )
+      })()}
     </section>
   )
 }

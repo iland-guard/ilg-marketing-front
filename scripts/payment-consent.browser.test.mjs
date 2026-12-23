@@ -174,6 +174,27 @@ describe('the consent to the recurring charge (real Chrome, mocked backend and m
     assert.deepEqual({ ...body }, { recurringConsent: true, language: 'en', documentsVersion: VERSION })
   })
 
+  scenario('resuming a stopped renewal shows and sends what the next renewal will charge, not the running package', async (page) => {
+    withConsent(page)
+    const yearly = { ...pkg, id: 'pkg-3', name: 'Cameras 8 yearly', maxCameras: 8, priceCents: 30000, billingCycle: 'YEARLY' }
+    page.server.me = {
+      suspendedByStaff: false, billingCountry: 'IL', needsEmail: false,
+      current: current({
+        cancelAtPeriodEnd: true, extraCameras: 0, maxCameras: 4, priceCents: 3200, scheduledPackage: yearly, scheduledExtraCameras: 2,
+        nextRenewal: { package: yearly, extraCameras: 2, maxCameras: 10, priceCents: 34000 },
+      }),
+    }
+    await page.goto(`${ctx.site}/en/packages`)
+    assert.ok(await page.waitText('Resume automatic renewal'))
+    await page.click('Resume automatic renewal')
+    assert.ok(await page.waitFor(`document.querySelectorAll('input[type=checkbox]').length === 1`))
+    const text = await page.text()
+    assert.ok(text.includes('€340 every year'), 'the consent does not show the yearly price with the extra cameras')
+    assert.ok(text.includes('Cameras 8 yearly') && text.includes('up to 10 cameras'), 'the package and quota due are not shown')
+    assert.ok(!text.includes('€32 every month'), 'the consent shows the running monthly price')
+    assert.ok(await page.run(`[...document.querySelectorAll('button')].some((b) => b.innerText.includes('€340'))`), 'the button does not name the amount')
+  })
+
   scenario('in Hebrew on a phone: right to left, the box and its links in Hebrew, nothing wider than the screen', async (page) => {
     withConsent(page)
     await page.phone()

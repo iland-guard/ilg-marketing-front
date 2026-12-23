@@ -32,7 +32,14 @@ export type BillingStatus = {
     canRenew: boolean
     /** A package that starts at the next renewal (a lower one, or one of the other billing cycle). */
     scheduledPackage: PublicPackage | null
+    /**
+     * What the next renewal charges (also what turning a stopped renewal back on will charge): the package due,
+     * its extra cameras, the real quota and the real price. Worked out by the server; absent on an older one.
+     */
+    nextRenewal?: { package: PublicPackage; extraCameras: number; maxCameras: number; priceCents: number }
   } | null
+  /** Who watches the account's alerts; null when unknown. */
+  serviceType?: 'MOBILE_ONLY' | 'MONITORING_CENTER' | null
   /** Basic, trial or Premium. Absent from a server that predates plans. */
   plan?: {
     tier: 'BASIC' | 'TRIAL' | 'PREMIUM'
@@ -43,6 +50,7 @@ export type BillingStatus = {
   pending?: {
     package: PublicPackage
     extraCameras?: number
+    priceCents?: number
     paymentStatus: 'NOT_STARTED' | 'AWAITING' | 'FAILED'
   } | null
 }
