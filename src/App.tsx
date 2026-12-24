@@ -9,7 +9,8 @@ import {
 import { LangLayout } from './components/LangLayout'
 import { HomePage } from './pages/HomePage'
 import { PaymentsPage } from './pages/PaymentsPage'
-import { AccessibilityPage, TermsPage } from './pages/LegalPages'
+import { PackagesPage } from './pages/PackagesPage'
+import { AccessibilityPage, RecurringTermsPage, TermsPage } from './pages/LegalPages'
 import { CancelTransactionPage } from './pages/CancelTransactionPage'
 import {
   DeleteAccountPage,
@@ -18,6 +19,7 @@ import {
 } from './pages/AppLegalPages'
 import { DEFAULT_LANG, isLang, type Lang } from './i18n/languages'
 import { LANG_STORAGE_KEY } from './i18n'
+import { langRedirectTarget } from './utils/langRedirect'
 
 function detectBrowserLang(): Lang {
   try {
@@ -55,7 +57,8 @@ function RootRedirect() {
  * language instead of falling through to the `/:lang` route as an invalid lang.
  */
 function LangRedirect({ path }: { path: string }) {
-  return <Navigate to={`/${resolveInitialLang()}${path}`} replace />
+  const { search, hash } = useLocation()
+  return <Navigate to={langRedirectTarget(resolveInitialLang(), path, search, hash)} replace />
 }
 
 /** Retired pages (merged into others) keep working for existing links. */
@@ -78,6 +81,10 @@ export default function App() {
             />
             <Route path="/terms" element={<LangRedirect path="/terms" />} />
             <Route
+              path="/recurring-terms"
+              element={<LangRedirect path="/recurring-terms" />}
+            />
+            <Route
               path="/app-privacy-policy"
               element={<LangRedirect path="/privacy-policy" />}
             />
@@ -94,11 +101,16 @@ export default function App() {
               path="/cancel-transaction"
               element={<LangRedirect path="/cancel-transaction" />}
             />
+            <Route path="/pricing" element={<LangRedirect path="/packages" />} />
+            <Route path="/packages" element={<LangRedirect path="/packages" />} />
             <Route path="/:lang" element={<LangLayout />}>
               <Route index element={<HomePage />} />
               <Route path="payments" element={<PaymentsPage />} />
+              <Route path="packages" element={<PackagesPage />} />
+              <Route path="pricing" element={<MovedPage to="/packages" />} />
               <Route path="privacy-policy" element={<PrivacyPage />} />
               <Route path="terms" element={<TermsPage />} />
+              <Route path="recurring-terms" element={<RecurringTermsPage />} />
               <Route path="accessibility" element={<AccessibilityPage />} />
               <Route path="delete-account" element={<DeleteAccountPage />} />
               <Route path="support" element={<SupportPage />} />

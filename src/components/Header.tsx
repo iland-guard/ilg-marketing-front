@@ -5,6 +5,7 @@ import { Menu, X } from 'lucide-react'
 import { navLinkHrefs, navLinkIds } from '../data/content'
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { useLangPath } from '../hooks/useLangPath'
+import { AccountButton } from './AccountButton'
 import { DEFAULT_LANG, isLang } from '../i18n/languages'
 import { BRAND_NAME } from '../constants/brand'
 
@@ -54,6 +55,7 @@ export function Header() {
           </nav>
 
           <div className="flex shrink-0 items-center gap-2 xl:gap-3">
+            <AccountButton lang={currentLang} />
             <div className="hidden sm:block">
               <LanguageSwitcher />
             </div>

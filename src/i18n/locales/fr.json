@@ -3,7 +3,25 @@
     "brand": "{{brand}}",
     "persona": "{{persona}}"
   },
+  "pricing": {
+    "free": "Gratuit",
+    "title": "Choisissez une formule",
+    "subtitle": "Avec les caméras que vous avez déjà",
+    "upTo": "Jusqu’à {{cameras}} caméras",
+    "perMonth": "par mois",
+    "perYear": "par an",
+    "recommended": "Recommandé",
+    "billingCountry": "Pays de facturation",
+    "chooseCountry": "Choisissez votre pays",
+    "included": "Chaque formule inclut les alertes sur WhatsApp et dans l’application",
+    "continue": "Continuer vers le paiement",
+    "account": "Le paiement se fait avec votre compte de l’application. Pas encore de compte ? Créez-en un d’abord dans l’application.",
+    "loading": "Chargement des formules…",
+    "loadFailed": "Impossible de charger les offres.",
+    "empty": "Les formules seront bientôt publiées ici."
+  },
   "nav": {
+    "pricing": "Forfaits",
     "who": "QUI NOUS SOMMES",
     "problem": "LE PROBLÈME",
     "solution": "LA SOLUTION",
@@ -256,7 +274,7 @@
   "terms": {
     "title": "Conditions d’utilisation et de paiement",
     "lastUpdated": "Dernière mise à jour : 9 décembre 2026",
-    "intro": "Ces Conditions régissent l’accès au site {{brand}} ({{siteDomain}}), aux applications et services liés à l’analytique caméra IA, aux notifications optionnelles, au monitoring humain optionnel, aux abonnements futurs et aux paiements effectués sur le site.",
+    "intro": "Ces Conditions régissent l’accès au site {{brand}} ({{siteDomain}}), aux applications et services liés à l’analytique caméra IA, aux notifications optionnelles, au monitoring humain optionnel, aux abonnements et aux paiements effectués sur le site.",
     "sections": [
       {
         "id": "general",
@@ -312,20 +330,30 @@
         "id": "payment",
         "title": "7. Abonnements et paiements",
         "paragraphs": [
-          "Les offres payantes seront proposées aux prix affichés à l’achat. En vous abonnant, vous autorisez les prélèvements récurrents jusqu’à résiliation. Des taxes peuvent s’appliquer. L’annulation et les remboursements sont décrits à la section 8."
+          "Le prix, la devise et le cycle de facturation de chaque offre sont affichés avant le paiement. Le montant affiché sur la page de paiement est le montant qui sera débité, et aucun autre montant ne s’y ajoutera. Les conditions de facturation récurrente figurent sur la page « Conditions de facturation récurrente », et l’annulation d’une transaction et les remboursements sont décrits à la section 8."
         ],
         "items": [
           "Le montant et la devise affichés avant le passage au paiement sont ceux qui seront débités.",
-          "Les paiements sont traités sur la page de paiement sécurisée du prestataire de paiement {{paymentProcessor}}. Vos données de carte ne nous parviennent pas et ne sont pas conservées par nous.",
+          "Le paiement s’effectue dans des champs de carte sécurisés du prestataire de paiement {{paymentProcessor}}, intégrés à notre page, ou sur la page de paiement du prestataire. Le numéro de carte complet et le code de sécurité (CVV) ne sont saisis que chez lui, ne nous parviennent pas et ne sont pas conservés par nous. Nous conservons un jeton du moyen de paiement, les quatre derniers chiffres, le type de carte et sa date d’expiration.",
+          "Pour le paiement, vos prénom et nom, le pays de facturation, l’adresse e-mail, l’adresse IP, le montant et la devise sont transmis au prestataire de paiement. Nous conservons les enregistrements des transactions, les réponses du prestataire de paiement, l’adresse IP du payeur et l’enregistrement de votre consentement à la facturation récurrente. Les données personnelles liées au paiement sont traitées comme décrit dans la Politique de confidentialité.",
+          "La banque peut exiger une authentification supplémentaire de la carte, par exemple dans l’application de la banque. Une authentification réussie auprès de la banque n’est pas l’approbation finale du paiement. Le paiement n’est considéré comme terminé qu’une fois approuvé par le prestataire de paiement et son résultat final vérifié par nous auprès de lui.",
           "Si votre carte est libellée dans une autre devise, votre banque ou l’émetteur de votre carte peut facturer des frais de conversion ou de transaction à l’étranger. Ces frais échappent à notre contrôle.",
           "En payant, vous confirmez être autorisé à utiliser la carte et que les informations fournies sont exactes.",
-          "Après un paiement réussi, vous recevrez un e-mail de confirmation contenant les détails de la transaction et un numéro de référence. La facture ou le reçu est émis séparément, conformément à la loi.",
-          "Un paiement refusé ou inachevé n’est pas débité. Une question sur un débit ? Contactez-nous d’abord, nous vérifierons immédiatement."
+          "Facturation récurrente. Une offre marquée « se renouvelle automatiquement » se renouvelle à la fin de chaque période de facturation et est débitée sur le moyen de paiement enregistré, au montant, selon le cycle et aux dates affichés avant le paiement et approuvés par vous dans la case de consentement, jusqu’à ce que vous arrêtiez le renouvellement. Les conditions complètes de facturation récurrente figurent sur la page « Conditions de facturation récurrente ». Vous pouvez arrêter le renouvellement à tout moment (section 8.5), sans avoir à vous justifier.",
+          "Avis avant renouvellement. Un e-mail vous est envoyé avant chaque débit de renouvellement, indiquant le montant, la date du débit et la manière d’annuler, au moins 7 jours avant le débit. Pour une offre annuelle, un avis plus anticipé est également envoyé, avant la fin de la période, indiquant la date de fin de la période et la possibilité d’annuler.",
+          "Résultat du paiement. Un paiement refusé n’est pas débité. Si le résultat d’un paiement est incertain, nous le vérifions auprès du prestataire de paiement, et l’abonnement n’est pas activé tant que le paiement n’est pas approuvé. Si vous avez été débité et que l’abonnement n’a pas été activé, contactez-nous et nous nous en occuperons.",
+          "Confirmation de paiement. Une fois le paiement définitivement approuvé, une confirmation de paiement vous est envoyée par e-mail, avec les détails de la transaction, le nom de l’offre, le montant, la devise, la date du débit et les quatre derniers chiffres de la carte, et, en cas de facturation récurrente, également la mention « facturation récurrente », le cycle de facturation, la date du prochain débit et la manière d’annuler. La confirmation de paiement n’est pas une facture. Pour demander une facture ou un reçu, contactez-nous comme indiqué à la section 16.",
+          "Débit récurrent échoué. Si un débit de renouvellement échoue, nous tenterons de le prélever à nouveau et vous en informerons par écrit, et vous disposerez d’une possibilité raisonnable de payer avec un autre moyen de paiement. Le service peut être limité si le paiement n’est pas finalisé.",
+          "Prix et conditions de l’abonnement. Le prix et les conditions de facturation de l’offre s’appliquent à votre abonnement tels qu’ils ont été présentés et approuvés lors de l’achat. Si nous proposons un nouveau prix ou de nouvelles conditions, ils ne vous seront applicables que si vous les approuvez vous-même.",
+          "Passage à une offre supérieure ou inférieure. Le passage à une offre supérieure prend effet immédiatement après le paiement, et la différence au prorata jusqu’à la fin de la période en cours est facturée. La date de facturation est conservée, et le prochain renouvellement se fait au prix de la nouvelle offre. Le passage à une offre inférieure prend effet à la prochaine date de renouvellement, et jusque-là l’offre actuelle reste en vigueur. Un changement programmé peut être annulé avant la date de renouvellement."
         ]
       },
       {
         "id": "cancellation",
-        "title": "8. Annulation et remboursements",
+        "title": "8. Annulation, arrêt du renouvellement et remboursements",
+        "paragraphs": [
+          "Vous pouvez arrêter le renouvellement automatique à tout moment par vous-même (section 8.5). Cela est distinct de l’annulation d’une transaction et du remboursement prévus par la loi (sections 8.1 à 8.4), qui ne sont pas restreints du fait de l’arrêt du renouvellement. Si vous avez demandé l’annulation d’une transaction et un remboursement, nous traiterons la demande conformément à la loi et arrêterons parallèlement le renouvellement futur."
+        ],
         "subsections": [
           {
             "title": "8.1 Clients particuliers (consommateurs) en Israël",
@@ -333,10 +361,10 @@
               "Conformément à la loi israélienne sur la protection du consommateur de 1981 et au règlement sur l’annulation des transactions de 2010 :"
             ],
             "items": [
-              "Vous pouvez annuler une transaction conclue sur le site, par téléphone ou par tout autre moyen à distance dans un délai de 14 jours. Le délai court à compter du jour de la transaction ou du jour de réception de la confirmation de transaction contenant les informations obligatoires, la date la plus tardive étant retenue.",
+              "Vous pouvez annuler une transaction conclue sur le site ou par tout autre moyen à distance dans un délai de 14 jours. Le délai court à compter du jour de la transaction ou du jour de réception de la confirmation de transaction contenant les informations obligatoires, la date la plus tardive étant retenue.",
               "Pour une personne handicapée, une personne âgée (65 ans ou plus) et un nouvel immigrant (dans les cinq ans suivant l’immigration), le délai d’annulation est de 4 mois, si la transaction a comporté une conversation avec la Société, y compris par communication électronique. Pour une telle demande, nous demanderons un justificatif d’éligibilité.",
-              "Le remboursement est effectué dans les 14 jours suivant la réception de l’avis d’annulation, sur le même moyen de paiement. Des frais d’annulation de {{cancellationFeePercent}} % du prix de la transaction ou de {{cancellationFeeMaxIls}} ₪, le montant le plus bas étant retenu, sont déduits du remboursement. Dans la mesure permise par la loi, le paiement du service effectivement fourni jusqu’à l’annulation est également déduit.",
-              "Pour un service continu, vous pouvez également annuler à tout moment par simple avis. L’annulation prend effet dans un délai de 3 jours ouvrables, et vous n’êtes facturé que jusqu’à cette date."
+              "Le remboursement est effectué dans les 14 jours suivant la réception de l’avis d’annulation, sur le même moyen de paiement. Des frais d’annulation de {{cancellationFeePercent}} % du prix de la transaction ou de {{cancellationFeeMaxIls}} ₪, le montant le plus bas étant retenu, sont déduits du remboursement et, dans un contrat de service continu dont la fourniture a commencé, le consommateur paie la contrepartie proportionnelle du service fourni jusqu’à l’annulation. Aucun frais d’annulation n’est dû lorsque l’annulation résulte d’un défaut du service, de sa non-fourniture ou d’un manquement de notre part.",
+              "Une transaction continue (abonnement) peut être annulée à tout moment par avis, par l’un des moyens de la section 8.4. La relation contractuelle prend fin dans les trois jours ouvrables suivant la remise de l’avis d’annulation (six jours ouvrables s’il a été envoyé par courrier recommandé). Vous ne serez pas facturé pour le service fourni après la date de fin, et le solde payé pour la période suivante vous sera remboursé."
             ]
           },
           {
@@ -345,6 +373,7 @@
               "Vous pouvez résilier le contrat de service dans les 14 jours suivant sa conclusion, sans avoir à vous justifier.",
               "Si vous avez expressément demandé que nous commencions à fournir le service avant la fin du délai de rétractation, vous ne payez que la part proportionnelle du service fourni jusqu’à votre notification d’annulation. Si le service a été entièrement fourni à votre demande expresse et que vous avez reconnu perdre dans ce cas votre droit de rétractation, vous ne pouvez plus annuler.",
               "Le remboursement est effectué dans les 14 jours suivant la réception de votre notification, sur le même moyen de paiement et sans frais.",
+              "Vous pouvez aussi vous rétracter au moyen du bouton « Se rétracter du contrat ici » sur le site. Le bouton est affiché de manière visible et accessible pendant toute la période de rétractation, sans qu’il soit nécessaire de se connecter à un compte. Dans le bouton, vous renseignez ou confirmez votre nom, l’identification du contrat et l’adresse e-mail où recevoir la confirmation, puis vous cliquez sur « Confirmer la rétractation ». Un accusé de réception de la rétractation vous est envoyé sans délai par e-mail, avec le contenu de l’avis ainsi que la date et l’heure.",
               "Vous pouvez utiliser cette formulation (facultatif) : « Je vous notifie par la présente ma rétractation du contrat portant sur la prestation du service suivant : ___, commandé le ___. Nom : ___, Adresse : ___, Date : ___. »"
             ]
           },
@@ -357,16 +386,28 @@
           {
             "title": "8.4 Comment annuler",
             "paragraphs": [
-              "Vous pouvez annuler par l’un de ces moyens. Indiquez votre nom, votre numéro de téléphone et le numéro de référence figurant dans la confirmation de paiement, ou la date et le montant de la transaction."
+              "Vous pouvez annuler par l’un de ces moyens. Indiquez votre nom, l’e-mail ou le téléphone avec lequel vous vous êtes inscrit, ainsi que la date et le montant de la transaction."
             ],
             "items": [
-              "Via le formulaire d’annulation sur le site ({{siteDomain}}/cancel-transaction).",
+              "Via le formulaire d’annulation de transaction sur le site, qui figure aussi dans le pied de page de chaque page.",
               "Par e-mail : {{email}}",
               "Par téléphone : {{phone}}",
               "Par courrier recommandé : {{officeAddress}}"
             ],
             "after": [
-              "Nous accusons réception de chaque demande d’annulation."
+              "Nous envoyons un accusé de réception pour chaque demande d’annulation."
+            ]
+          },
+          {
+            "title": "8.5 Arrêt du renouvellement automatique",
+            "paragraphs": [
+              "Si votre offre se renouvelle automatiquement, vous pouvez arrêter le renouvellement à tout moment, par vous-même, sur la page des offres du site après vous être connecté à votre compte, sans vous justifier et sans nous contacter. Après l’arrêt, aucun autre débit de renouvellement n’est effectué, et l’offre reste en vigueur jusqu’à la fin de la période payée. Vous pouvez reprendre le renouvellement automatique avant la fin de la période. L’arrêt du renouvellement n’est pas une annulation de transaction et ne supprime ni le compte ni les données. Vos droits d’annulation de la transaction et de remboursement prévus par la loi, détaillés aux sections 8.1 à 8.4, restent en vigueur. Nous vous enverrons par e-mail une confirmation de l’arrêt du renouvellement."
+            ]
+          },
+          {
+            "title": "8.6 Comment un remboursement est effectué",
+            "paragraphs": [
+              "Les remboursements sont effectués sur le même moyen de paiement que celui utilisé pour le paiement, par l’intermédiaire du prestataire de paiement. Le remboursement est enregistré chez nous, et le délai avant qu’il apparaisse sur le compte de la carte dépend de la banque et de l’émetteur de la carte. Pour chaque demande de remboursement, nous vous envoyons une confirmation de sa réception et de l’exécution du remboursement."
             ]
           }
         ]
@@ -454,16 +495,246 @@
     "name": "Nom complet",
     "email": "E-mail",
     "phone": "Numéro de téléphone",
-    "details": "Quelle transaction annuler ? (numéro de référence de la confirmation de paiement, date et montant)",
+    "details": "Quel contrat ou quelle transaction ? (nom de l’offre, date et montant, ou numéro de référence de la confirmation de paiement)",
     "privacyNote": "Ces informations servent uniquement à traiter la demande d’annulation, comme décrit dans la <privacy>Politique de confidentialité</privacy>.",
-    "send": "Envoyer la demande d’annulation",
-    "sent": "Votre demande d’annulation a bien été reçue. Nous vous en confirmerons la réception sous peu.",
+    "send": "Se rétracter du contrat ici",
+    "sent": "Votre rétractation a été reçue et enregistrée le {{time}}. Nous vous enverrons un accusé écrit.",
     "error": "Une erreur s’est produite. Réessayez, ou contactez-nous par e-mail ou par téléphone.",
     "nameRequired": "Veuillez indiquer votre nom complet.",
-    "detailsRequired": "Veuillez indiquer quelle transaction annuler."
+    "detailsRequired": "Veuillez indiquer quelle transaction annuler.",
+    "confirm": "Confirmer la rétractation",
+    "reviewTitle": "Vérifiez vos informations et confirmez",
+    "edit": "Modifier les informations"
   },
   "accessibility": {
     "title": "Déclaration d’accessibilité",
     "body": "{{brand}} vise à rendre ce site utilisable par le plus grand nombre. Nous privilégions un HTML sémantique, la navigation clavier et un contraste lisible. Contactez {{email}} en cas d’obstacle d’accessibilité."
+  },
+  "trial": {
+    "offerTitle": "Essayez gratuitement pendant 14 jours",
+    "offerText": "Sans carte et sans frais. Les 14 jours commencent avec le premier événement de vos caméras. À la fin de l'essai, le compte revient à l'offre Basic : rien n'est supprimé et vous choisissez les caméras qui restent actives.",
+    "offerButton": "Commencer l'essai gratuit de {{name}}",
+    "startedTitle": "Votre essai gratuit est prêt",
+    "startedText": "Les 14 jours commencent avec le premier événement de vos caméras. Vous suivez les jours restants dans l'application.",
+    "usedTitle": "L'essai gratuit a déjà été utilisé",
+    "usedText": "Ce compte a déjà eu son essai gratuit. Vous pouvez continuer avec une offre payante."
+  },
+  "pay": {
+    "phone": "Numéro de téléphone",
+    "sendCode": "Envoyer un code",
+    "code": "Code reçu par SMS",
+    "changePhone": "Changer de numéro",
+    "email": "E-mail pour le reçu",
+    "billingTitle": "Informations de facturation",
+    "billingNote": "Ces informations sont transmises au prestataire de paiement uniquement pour ce paiement et ne sont pas conservées par nous.",
+    "firstName": "Prénom",
+    "lastName": "Nom",
+    "mobile": "Mobile",
+    "country": "Pays",
+    "countryChange": "Modifier",
+    "city": "Ville",
+    "zip": "Code postal",
+    "address": "Adresse complète",
+    "toCard": "Continuer vers le paiement",
+    "cardNumber": "Numéro de carte",
+    "expiry": "Expiration",
+    "cvc": "Code de sécurité",
+    "holder": "Nom sur la carte",
+    "pay": "Payer {{price}}",
+    "paying": "Paiement en cours…",
+    "bankWaiting": "Votre banque peut vous demander de valider le paiement dans son application. Validez-le là-bas, puis revenez ici. Ne fermez pas cette page et ne payez pas une seconde fois.",
+    "notStarted": "Le paiement n'a pas pu démarrer et vous n'avez pas été débité. Veuillez réessayer.",
+    "secure": "Les données de la carte vont directement à la société de paiement. Nous ne les conservons jamais.",
+    "confirmingTitle": "Confirmation de votre paiement",
+    "confirmingText": "Un instant, cela ne sera pas long.",
+    "reviewTitle": "Paiement en cours de vérification",
+    "freeTitle": "L'offre gratuite est choisie",
+    "freeText": "L'offre gratuite est active sur votre compte. Vous pouvez retourner dans l'application et connecter une caméra. Vous pouvez passer à une offre supérieure à tout moment.",
+    "freeCancelsPending": "Choisir le forfait gratuit annule votre achat de {{name}} qui n'a pas été finalisé.",
+    "reviewSlowText": "La confirmation prend plus de temps que d'habitude. Rien n'est perdu : si vous avez été débité, votre abonnement s'active dès que le prestataire confirme. Vous pouvez fermer cette fenêtre, le statut se met à jour sans elle. Si cela se prolonge, contactez-nous et nous vérifierons.",
+    "reviewText": "Nous attendons la confirmation du prestataire de paiement. Cette page se met à jour automatiquement dès qu'elle arrive.",
+    "contactSupport": "Contacter l'assistance",
+    "successTitle": "Votre abonnement est actif !",
+    "successText": "Paiement reçu. Bienvenue chez Sentra AI.",
+    "manage": "Gérer votre abonnement",
+    "subscribedTitle": "Vous avez déjà un abonnement actif",
+    "subscribedText": "Aucun débit supplémentaire n'a été effectué.",
+    "suspendedTitle": "Nous ne pouvons pas finaliser cet achat",
+    "suspendedText": "Votre compte de facturation est suspendu. Contactez-nous, nous vous aiderons.",
+    "authTitle": "Vérification non terminée",
+    "authText": "Nous n'avons pas pu terminer la vérification de la carte. Vous pouvez réessayer.",
+    "authAction": "Réessayer",
+    "declinedTitle": "Paiement non approuvé",
+    "declinedText": "L'émetteur de la carte n'a pas approuvé la transaction. Vous pouvez essayer un autre moyen de paiement.",
+    "declinedAction": "Modifier le moyen de paiement",
+    "openTitle": "Le paiement n'est pas encore terminé",
+    "openText": "Nous n'avons connaissance d'aucun paiement. Si vous n'avez pas payé, vous pourrez en ouvrir un nouveau à partir de {{time}}.",
+    "uncheckedTitle": "Impossible de vérifier l'état du paiement pour le moment",
+    "uncheckedText": "Pour éviter un double prélèvement, un autre paiement ne peut pas être effectué à ce stade. Veuillez réessayer plus tard.",
+    "failedTitle": "Le paiement n'a pas abouti",
+    "failedText": "Vous pouvez réessayer ou utiliser un autre moyen de paiement.",
+    "failedAction": "Réessayer",
+    "startTitle": "Impossible de démarrer le paiement",
+    "startText": "Un problème temporaire est survenu. Vous pouvez réessayer dans un instant.",
+    "startAction": "Réessayer",
+    "notCharged": "Vous n'avez pas été débité",
+    "tryAgain": "Réessayer",
+    "backToApp": "Retour à l'application",
+    "active": "Vous avez un abonnement actif",
+    "until": "Valable jusqu'au {{date}}",
+    "nextBillingOn": "Prochain prélèvement le {{date}}",
+    "payBy": "Payez avant le {{date}} pour conserver le service",
+    "pendingTitle": "Un achat de {{name}} n'a pas été finalisé",
+    "pending": {
+      "NOT_STARTED": "Aucun paiement n'a encore été effectué. Rien n'a été débité.",
+      "AWAITING": "Le paiement est en cours de vérification. Inutile de payer à nouveau.",
+      "FAILED": "Le dernier paiement n'a pas abouti. Rien n'a été débité."
+    },
+    "pendingContinue": "Continuer le paiement",
+    "pendingRetry": "Réessayer",
+    "loadFailed": "Le formulaire de carte n'a pas pu se charger. Veuillez actualiser la page.",
+    "bySms": "Téléphone",
+    "byEmail": "E-mail",
+    "emailAddress": "Adresse e-mail",
+    "password": "Mot de passe",
+    "signIn": "Se connecter",
+    "usePassword": "Se connecter avec un mot de passe",
+    "useCode": "M'envoyer un code par e-mail",
+    "emailCode": "Code reçu par e-mail",
+    "changeEmail": "Changer d'e-mail",
+    "wrongDetails": "Cela ne correspond pas. Vérifiez et réessayez.",
+    "useEmailAccount": "Ce numéro appartient à un compte qui se connecte par e-mail. Connectez-vous par e-mail.",
+    "wrongPassword": "E-mail ou mot de passe incorrect.",
+    "failed": "Une erreur est survenue. Veuillez réessayer dans un instant.",
+    "tooMany": "Trop de tentatives. Patientez quelques minutes.",
+    "choose": "Choisir",
+    "signOut": "Se déconnecter",
+    "switchTitle": "Vous êtes déjà connecté",
+    "switchText": "Ce lien vient de l'application et connecte un autre compte. Passez à ce compte ou restez connecté comme vous l'êtes.",
+    "switchConfirm": "Passer au compte de l'application",
+    "switchKeep": "Rester connecté comme je suis",
+    "close": "Fermer",
+    "documentsOutdated": "Les conditions ont été mises à jour pendant que cette page était ouverte. Rechargez la page, relisez-les et confirmez.",
+    "reloadPage": "Recharger la page",
+    "preparing": "Ouverture d'un paiement sécurisé…",
+    "profile": "Mon compte",
+    "myPackage": "Mon offre",
+    "noPackage": "Pas encore d'offre",
+    "payment": "Paiement",
+    "toContinue": "Pour continuer vers le paiement",
+    "cardDetails": "Informations de la carte",
+    "codeBySms": "Nous vous enverrons un code à usage unique par SMS",
+    "codeByEmail": "Nous vous enverrons un code à usage unique par e-mail",
+    "activeBadge": "Actif",
+    "packages": "Offres",
+    "help": "Aide et assistance"
+  },
+  "plan": {
+    "title": "Changer d'offre",
+    "payNow": "Payer maintenant",
+    "startsOn": "Commence le",
+    "newMonthly": "Chaque mois suivant",
+    "newYearly": "Chaque année suivante",
+    "nextBilling": "Prochaine date de prélèvement",
+    "capacityNote": "Votre nouvelle limite de caméras s'applique dès maintenant. Rien n'est débité, et votre prix et votre date de prélèvement ne changent pas.",
+    "upgradeNote": "Vous payez la différence de prix pour le reste de cette période de facturation. Votre nouvelle limite de caméras s'applique dès que le paiement est confirmé. Votre date de prélèvement ne change pas.",
+    "downgradeNote": "Votre offre actuelle reste valable jusqu'au {{date}}. Rien n'est débité maintenant et la période en cours n'est pas remboursée.",
+    "overLimit": "Vous avez {{used}} caméras, plus que les {{limit}} de cette offre. Aucune caméra n'est retirée, mais vous ne pouvez pas en ajouter tant que vous n'êtes pas sous la limite.",
+    "confirmUpgrade": "Confirmer et payer",
+    "confirmDowngrade": "Confirmer le changement",
+    "scheduled": "Programmé : {{name}} à partir du {{date}}, {{price}}",
+    "cycleChangeNote": "Votre offre actuelle, son prix et sa limite de caméras restent valables jusqu'au {{date}}. Rien n'est débité maintenant. À cette date, la nouvelle offre démarre et son prix est prélevé pour sa propre période de facturation, si le paiement aboutit. Vous pouvez annuler le changement avant.",
+    "keepCurrent": "Conserver mon offre actuelle",
+    "failed": "Nous n'avons pas pu terminer l'opération. Rien n'a été modifié ni débité.",
+    "unavailable": "Le changement d'offre n'est pas disponible pour le moment.",
+    "inProgress": "Un paiement pour ce changement est déjà ouvert. Réessayez dans quelques minutes.",
+    "scheduledDone": "Le changement est programmé"
+  },
+  "recurringTerms": {
+    "title": "Conditions de facturation récurrente",
+    "lastUpdated": "Dernière mise à jour : 9 décembre 2026",
+    "intro": "Ces conditions s’appliquent à une offre qui se renouvelle automatiquement et sont présentées séparément des conditions générales d’utilisation.",
+    "sections": [
+      {
+        "title": "1. Le service et le prix",
+        "paragraphs": [
+          "La description de l’offre et de ce qu’elle comprend, le prix, la devise et le cycle de facturation sont affichés sur la page de paiement avant le paiement."
+        ]
+      },
+      {
+        "title": "2. Dates de facturation",
+        "paragraphs": [
+          "Le premier débit est effectué à la date du paiement. Chaque débit récurrent est effectué à la date à laquelle commence la période suivante, une fois par mois ou une fois par an selon l’offre, et la date du prochain débit est affichée sur la page de paiement et dans la confirmation de paiement."
+        ]
+      },
+      {
+        "title": "3. Utilisation du moyen de paiement",
+        "paragraphs": [
+          "Le moyen de paiement est conservé chez le prestataire de paiement sous forme de jeton, et nous ne le débiterons que du montant, selon le cycle et aux dates que vous avez approuvés, sans que vous ayez à être présent à chaque débit."
+        ]
+      },
+      {
+        "title": "4. Durée du consentement",
+        "paragraphs": [
+          "Le consentement est valable jusqu’à ce que vous arrêtiez le renouvellement ou que l’abonnement prenne fin."
+        ]
+      },
+      {
+        "title": "5. Annulation et remboursements",
+        "paragraphs": [
+          "Vous pouvez arrêter le renouvellement à tout moment sur la page des offres. L’annulation d’une transaction et les remboursements sont détaillés dans la politique d’annulation et de remboursement."
+        ]
+      },
+      {
+        "title": "6. Avis",
+        "paragraphs": [
+          "Nous vous enverrons un e-mail avant chaque débit, au moins 7 jours à l’avance, indiquant le montant, la date et la manière d’annuler."
+        ]
+      },
+      {
+        "title": "7. Confirmation",
+        "paragraphs": [
+          "Après le paiement, nous vous enverrons un e-mail avec une copie de ces conditions, la date de début de l’abonnement, le montant, le cycle de facturation, les quatre derniers chiffres de la carte et un lien pour arrêter le renouvellement."
+        ]
+      },
+      {
+        "title": "8. Qui facture",
+        "paragraphs": [
+          "Le nom de la société, son numéro, son siège social et son bureau effectif figurent à la section 1 des conditions d’utilisation et dans le pied de page, et les coordonnées se trouvent sur la page d’assistance."
+        ]
+      }
+    ]
+  },
+  "consent": {
+    "text": "J’autorise un prélèvement récurrent sur ma carte de crédit de {{amount}} {{cycle}}. Le prélèvement se renouvelle jusqu’à ce que j’arrête le renouvellement, ce que je peux faire à tout moment sur la page des offres.",
+    "eachMonth": "chaque mois",
+    "eachYear": "chaque année",
+    "read": "J’ai lu et j’accepte :",
+    "terms": "Conditions d’utilisation et de paiement",
+    "recurring": "Conditions de facturation récurrente",
+    "cancellation": "Politique d’annulation et de remboursement",
+    "privacy": "Politique de confidentialité",
+    "cardNote": "Le numéro de carte complet et le code de sécurité ne nous parviennent pas et ne sont pas conservés par nous."
+  },
+  "renewal": {
+    "stop": "Arrêter le renouvellement automatique",
+    "resume": "Reprendre le renouvellement automatique",
+    "resumeTitle": "Reprendre le renouvellement automatique",
+    "resumeText": "L’offre se renouvellera de nouveau à la fin de la période payée et sera débitée sur votre moyen de paiement enregistré, jusqu’à ce que vous l’arrêtiez. Veuillez confirmer le consentement ci-dessous.",
+    "resumeConfirm": "Reprendre le renouvellement"
+  },
+  "extra": {
+    "title": "Caméras supplémentaires",
+    "perExtra": "{{price}} par caméra supplémentaire, {{cycle}}",
+    "total": "Total : {{price}} {{cycle}}",
+    "withCameras": "jusqu’à {{cameras}} caméras",
+    "more": "Une caméra supplémentaire de plus",
+    "fewer": "Une caméra supplémentaire de moins",
+    "ceiling": "Jusqu’à {{max}} caméras supplémentaires",
+    "trialNote": "L’essai gratuit inclut les caméras supplémentaires choisies, sans frais.",
+    "trialNoCeiling": "L’essai gratuit ne peut pas inclure de caméras supplémentaires pour ce forfait. Mettez les caméras supplémentaires à 0 pour démarrer l’essai.",
+    "current": "Caméras supplémentaires : {{count}}",
+    "scheduled": "À partir du prochain renouvellement : {{count}} caméras supplémentaires",
+    "change": "Modifier le nombre de caméras supplémentaires"
   }
 }

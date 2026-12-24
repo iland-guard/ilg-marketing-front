@@ -6,7 +6,7 @@
   "appPrivacy": {
     "badge": "{{brand}}",
     "title": "Politique de confidentialité",
-    "lede": "La présente politique explique comment les informations sont collectées, utilisées, partagées et protégées lorsque les clients utilisent l’application {{brand}} pour la gestion des alertes caméra et des systèmes de sécurité, et lorsque les visiteurs utilisent notre site web.",
+    "lede": "La présente politique explique comment les informations sont collectées, utilisées, partagées et protégées lorsque les clients utilisent l’application {{brand}} pour la gestion des alertes caméra et des systèmes de sécurité et pour la gestion de l’abonnement et de son paiement, et lorsque les visiteurs utilisent notre site web.",
     "lastUpdated": "Dernière mise à jour : 3 novembre 2026",
     "notice": "La présente Politique de confidentialité décrit la manière dont {{brand}} traite les informations lorsque vous utilisez l’application et notre site web. Pour les instructions de suppression de compte, consultez la page <deleteLink>Demande de suppression de compte</deleteLink>.",
     "categoriesLabel": "Récapitulatif des catégories de données",
@@ -25,7 +25,8 @@
       "Masques de détection",
       "Chat de support",
       "Diagnostics opérationnels",
-      "Analyse / Utilisation de l’application"
+      "Analyse / Utilisation de l’application",
+      "Abonnement et paiement"
     ],
     "sections": [
       {
@@ -36,7 +37,7 @@
             "p": "{{brand}} fournit une application mobile destinée aux clients pour la gestion de systèmes d’alertes NVR et caméras connectés. L’application permet aux clients de se connecter avec une adresse e-mail ou un numéro de téléphone mobile, de consulter les caméras NVR connectées, de gérer les caméras associées, de configurer le comportement des alertes caméra, de définir des plannings de mise en sourdine, de choisir des classes de détection et des zones de masquage, de consulter les informations d’alerte, de vérifier un numéro WhatsApp pour les notifications d’alerte et d’obtenir de l’aide auprès d’un assistant de support IA dans l’application."
           },
           {
-            "p": "La présente Politique de confidentialité s’applique à l’application mobile {{brand}}, à notre site web et aux services destinés aux clients qui les prennent en charge. Elle ne couvre pas les outils distincts d’administration, d’opérateur ou internes, sauf lorsque ces systèmes sont utilisés pour fournir ou prendre en charge le service de l’application mobile."
+            "p": "La présente Politique de confidentialité s’applique à l’application mobile {{brand}}, à notre site web et aux services destinés aux clients qui les prennent en charge. Elle ne couvre pas les outils distincts d’administration, d’opérateur ou internes, sauf lorsque ces systèmes sont utilisés pour fournir ou prendre en charge le service de l’application mobile, y compris la page de paiement à laquelle accèdent les utilisateurs de l’application."
           }
         ]
       },
@@ -68,6 +69,7 @@
               "<b>Coordonnées que vous fournissez concernant d’autres personnes :</b> si vous ajoutez des contacts d’urgence ou de notification, vous fournissez leur nom, leur numéro de téléphone et leur adresse e-mail. Il vous incombe de vous assurer que vous êtes autorisé à nous communiquer leurs coordonnées. Nous utilisons ces informations uniquement pour transmettre les alertes que vous avez configurées, y compris des appels vocaux automatisés à vos contacts d’urgence pour les alertes critiques.",
               "<b>Données du chat de support :</b> si vous utilisez l’assistant de support IA intégré à l’application, nous traitons les messages que vous rédigez, l’historique de la conversation en cours et les informations de compte nécessaires pour vous répondre. Voir <supportChat>Chat de support IA</supportChat>.",
               "<b>Données opérationnelles et de diagnostic :</b> des journaux de diagnostic et d’exploitation peuvent être collectés afin de maintenir, sécuriser et améliorer le service.",
+              "<b>Données d’abonnement et de paiement :</b> nom du forfait, état de l’abonnement et dates de facturation et de fin ; sur la page de paiement, vos nom et prénom, le pays de facturation et une adresse e-mail si le compte n’en a pas ; l’adresse IP depuis laquelle le paiement a été effectué ; les enregistrements de transactions (montant, devise, date et heure, état et identifiants de transaction) et les réponses du prestataire de paiement ; un jeton (token) du moyen de paiement, les quatre derniers chiffres, le type de carte et sa date d’expiration ; et votre enregistrement de consentement à la facturation récurrente, qui comprend le moment du consentement, le montant, la devise, le cycle de facturation, la langue, le pays et les versions exactes des conditions d’utilisation et de paiement, des conditions de facturation récurrente et de la politique de confidentialité que vous avez approuvées. Le numéro de carte complet et le code de sécurité (CVV) sont saisis uniquement dans les champs sécurisés du prestataire de paiement Nuvei, ne nous parviennent pas et ne sont pas conservés par nous. L’application elle-même ne collecte pas les données de carte. Les données de paiement nous sont transmises de manière limitée pour activer l’abonnement, comme détaillé ci-dessous.",
               {
                 "text": "<b>Données d’analyse et d’utilisation de l’application :</b> l’application utilise des services d’analyse et de mesure des performances de l’application, actuellement Google Firebase Analytics et PostHog, afin de comprendre comment l’application est utilisée et d’en améliorer la stabilité, les performances et la facilité d’utilisation. Cela peut inclure :",
                 "ul": [
@@ -140,7 +142,8 @@
               "<b>Messages du chat de support :</b> messages que vous adressez à l’assistant de support IA intégré à l’application, traités pour répondre à votre demande. Ces informations sont utilisées pour le fonctionnement de l’application et l’assistance client, et transmises de manière sécurisée via HTTPS/TLS.",
               "<b>Interactions avec l’application et paramètres :</b> utilisation de l’application et paramètres configurés par l’utilisateur. Ces informations sont utilisées pour le fonctionnement de l’application et transmises de manière sécurisée via HTTPS/TLS.",
               "<b>Données opérationnelles et de diagnostic :</b> journaux utilisés pour la maintenance, la fiabilité et la sécurité du service. Ces informations sont utilisées pour le fonctionnement de l’application et transmises de manière sécurisée via HTTPS/TLS.",
-              "<b>Données d’analyse / d’utilisation de l’application :</b> données d’utilisation et d’interaction avec l’application, rapports d’erreurs, informations techniques et relatives à l’appareil, l’identifiant de votre compte, des identifiants d’installation et d’appareil générés aléatoirement et (pour PostHog) le jeton de notification push de votre appareil. Ces informations sont utilisées à des fins d’analyse, sont transmises de manière sécurisée via HTTPS/TLS et ne sont pas utilisées à des fins publicitaires ni de suivi entre applications."
+              "<b>Données d’analyse / d’utilisation de l’application :</b> données d’utilisation et d’interaction avec l’application, rapports d’erreurs, informations techniques et relatives à l’appareil, l’identifiant de votre compte, des identifiants d’installation et d’appareil générés aléatoirement et (pour PostHog) le jeton de notification push de votre appareil. Ces informations sont utilisées à des fins d’analyse, sont transmises de manière sécurisée via HTTPS/TLS et ne sont pas utilisées à des fins publicitaires ni de suivi entre applications.",
+              "<b>Données d’abonnement et de paiement :</b> nom du forfait, état de l’abonnement, dates de facturation, enregistrements de transactions, jeton (token) de paiement, quatre derniers chiffres, type de carte et sa date d’expiration. Ces informations servent à gérer l’abonnement et sont transmises via HTTPS (TLS). Le numéro de carte complet et le code de sécurité ne sont pas conservés par nous."
             ]
           },
           {
@@ -171,8 +174,13 @@
               "Extraire les informations de connexion du NVR d’une image que vous choisissez de fournir lors de la configuration du NVR, afin que vous n’ayez pas à les saisir manuellement.",
               "Répondre aux demandes d’assistance, y compris les diagnostics de configuration et de connexion des NVR soumis par le client.",
               "Répondre à vos questions et effectuer les actions que vous demandez via l’assistant de support IA intégré à l’application.",
-              "Répondre aux demandes de contact soumises via notre site web."
+              "Répondre aux demandes de contact soumises via notre site web.",
+              "Gérer l’abonnement et le paiement : prélèvement initial et prélèvements récurrents, vérification du résultat du paiement auprès du prestataire de paiement, envoi d’une confirmation de paiement et d’avis concernant un prélèvement à venir, une modification, un échec ou une annulation, traitement des annulations et des remboursements, et conservation des enregistrements exigés par la loi.",
+              "Prévenir la fraude et les utilisations abusives dans les paiements."
             ]
+          },
+          {
+            "p": "Pour les conditions de facturation, d'annulation et de remboursement, consultez les Conditions d'utilisation, les Conditions de facturation récurrente et la Politique d'annulation et de remboursement (section 8 des Conditions d'utilisation)."
           }
         ]
       },
@@ -195,7 +203,8 @@
               "<b>Services d’intégration NVR et caméras :</b> les informations de connexion des caméras et des NVR sont traitées par des services backend qui se connectent à votre appareil NVR pour récupérer l’état de l’appareil, la liste des canaux, les instantanés et les données d’alerte.",
               "<b>API Google Gemini :</b> si vous ajoutez un NVR à partir d’une image, cette image est envoyée à l’API Google Gemini afin d’identifier les informations de connexion qu’elle contient. Si vous utilisez l’assistant de support IA intégré à l’application, vos messages et les informations de compte associées sont envoyés à l’API Google Gemini afin de générer des réponses (voir <supportChat>Chat de support IA</supportChat>). Conformément aux conditions des services payants de Google, ces données ne sont pas utilisées pour entraîner les modèles de Google. Consultez les <google>Règles de confidentialité de Google</google>.",
               "<b>Amazon Web Services (S3) :</b> les images que vous fournissez lors de la configuration du NVR, ainsi que les autres médias de la plateforme, sont stockés dans notre espace de stockage AWS S3.",
-              "<b>Fournisseurs d’analyse et de messagerie — actuellement Google (Firebase) et PostHog :</b> Firebase Analytics et PostHog sont utilisés pour collecter des données d’utilisation de l’application, et Firebase Cloud Messaging est utilisé pour envoyer des notifications push sur votre appareil. Les données PostHog sont traitées dans la région cloud européenne de PostHog. Google et PostHog traitent ces données en tant que prestataires de services pour notre compte. Nous pouvons recourir à des fournisseurs d’analyse supplémentaires ou différents à l’avenir, dans des conditions équivalentes. Consultez les informations <firebase>Confidentialité et sécurité de Firebase</firebase>, les <google>Règles de confidentialité de Google</google> et la <posthog>Politique de confidentialité de PostHog</posthog>."
+              "<b>Fournisseurs d’analyse et de messagerie — actuellement Google (Firebase) et PostHog :</b> Firebase Analytics et PostHog sont utilisés pour collecter des données d’utilisation de l’application, et Firebase Cloud Messaging est utilisé pour envoyer des notifications push sur votre appareil. Les données PostHog sont traitées dans la région cloud européenne de PostHog. Google et PostHog traitent ces données en tant que prestataires de services pour notre compte. Nous pouvons recourir à des fournisseurs d’analyse supplémentaires ou différents à l’avenir, dans des conditions équivalentes. Consultez les informations <firebase>Confidentialité et sécurité de Firebase</firebase>, les <google>Règles de confidentialité de Google</google> et la <posthog>Politique de confidentialité de PostHog</posthog>.",
+              "<b>Nuvei (prestataire de paiement) :</b> traite le paiement et les données de carte conformément à la norme de sécurité des données de l’industrie des cartes de paiement (PCI DSS). Pour le paiement, nous lui transmettons vos nom et prénom, votre adresse e-mail, le pays de facturation, l’adresse IP, le montant et la devise. Elle nous renvoie un jeton (token) du moyen de paiement et le résultat de la transaction (acceptée ou refusée, identifiant de transaction, type de carte et quatre derniers chiffres). Nuvei peut effectuer une vérification de la carte et des contrôles anti-fraude selon les règles des réseaux de cartes. Consultez la politique de confidentialité de Nuvei."
             ]
           },
           {
@@ -221,6 +230,9 @@
         "blocks": [
           {
             "p": "Lorsque vous soumettez le formulaire de contact sur {{siteDomain}}, nous collectons votre nom, votre adresse e-mail, votre numéro de téléphone, votre message et votre langue. Nous enregistrons la demande, informons notre équipe via WhatsApp et pouvons vous envoyer un message WhatsApp pour assurer le suivi. Les demandes de contact sont conservées jusqu’à ce que vous nous demandiez de les supprimer."
+          },
+          {
+            "p": "Sur la page de paiement, votre navigateur conserve l’identifiant de la transaction ouverte, l’identifiant du forfait et l’indication qu’il s’agit d’une mise à niveau, afin que vous puissiez reprendre un paiement non terminé (par exemple après l’approbation auprès de la banque via une autre application). Ces informations ne comprennent pas de données de carte et sont supprimées à la fin du paiement."
           }
         ]
       },
@@ -258,7 +270,8 @@
               "<b>Authentification :</b> des contrôles d’accès authentifiés sont utilisés pour protéger l’accès aux comptes et au service.",
               "<b>Protection des sessions :</b> les informations de session sont stockées à l’aide des fonctionnalités sécurisées de la plateforme disponibles sur l’appareil.",
               "<b>Identifiants des NVR :</b> les informations de connexion des appareils, y compris les noms d’utilisateur et mots de passe des NVR, les adresses IP et les ports, sont stockées sur nos serveurs afin que le service puisse se connecter à votre équipement. L’accès est limité aux systèmes et au personnel nécessaires au fonctionnement du service.",
-              "<b>Cache local des alertes :</b> les notifications d’alerte récentes, y compris leurs titres et leur texte, sont mises en cache dans le stockage de l’application sur votre appareil afin que vous puissiez les consulter hors ligne. Ce cache est de taille limitée, est exclu de la sauvegarde cloud de l’appareil sur Android et est effacé lorsque vous vous déconnectez ou désinstallez l’application."
+              "<b>Cache local des alertes :</b> les notifications d’alerte récentes, y compris leurs titres et leur texte, sont mises en cache dans le stockage de l’application sur votre appareil afin que vous puissiez les consulter hors ligne. Ce cache est de taille limitée, est exclu de la sauvegarde cloud de l’appareil sur Android et est effacé lorsque vous vous déconnectez ou désinstallez l’application.",
+              "<b>Paiements :</b> le numéro de carte complet et le code de sécurité sont traités uniquement par le prestataire de paiement Nuvei, ne nous parviennent pas et ne sont pas conservés par nous. Nous conservons un jeton (token), les quatre derniers chiffres, le type de carte et sa date d’expiration."
             ]
           }
         ]
@@ -288,7 +301,9 @@
               "<b>Les conversations du chat de support</b> sont enregistrées sur votre appareil (jusqu’aux 20 plus récentes) et ne sont pas conservées sous forme d’historique de chat sur nos serveurs ; l’état de conversation et de tâche de courte durée sur nos serveurs expire dans un délai d’environ 15 minutes à 24 heures, et les enregistrements des actions effectuées par l’assistant sont conservés avec les dossiers de votre compte.",
               "<b>Les journaux de diagnostic et de sécurité</b> peuvent être conservés aussi longtemps que nécessaire pour surveiller, maintenir et protéger le service.",
               "<b>Les données d’événements d’analyse</b> sont conservées pendant la durée de conservation configurée auprès de notre fournisseur d’analyse, à l’issue de laquelle elles sont supprimées ou conservées uniquement sous forme agrégée.",
-              "<b>Les demandes d’assistance et de suppression</b> peuvent être conservées aussi longtemps que nécessaire pour traiter les demandes, fournir une assistance et tenir les registres requis."
+              "<b>Les demandes d’assistance et de suppression</b> peuvent être conservées aussi longtemps que nécessaire pour traiter les demandes, fournir une assistance et tenir les registres requis.",
+              "<b>Les enregistrements de paiement et d’abonnement</b> (transactions, confirmations de paiement et enregistrement de consentement à la facturation récurrente) sont conservés pendant une durée déterminée qui n’excède pas ce qui est nécessaire pour gérer l’abonnement, la comptabilité, le droit fiscal et le traitement des litiges conformément à la loi, et peuvent aussi être conservés après l’annulation de l’abonnement ou la suppression du compte, jusqu’à la fin de cette durée uniquement. À l’issue de cette durée, ils sont supprimés ou dissociés de toute identification personnelle.",
+              "<b>Le jeton (token) du moyen de paiement</b> est conservé tant que l’abonnement est actif ou que vous avez approuvé la facturation récurrente, et sert uniquement aux prélèvements que vous avez approuvés."
             ]
           },
           {
@@ -318,6 +333,9 @@
           },
           {
             "p": "<b>Délai de traitement.</b> Nous nous efforçons de traiter les demandes de suppression vérifiées dans un délai de 30 jours, sauf si une période plus longue est requise ou autorisée par la loi, des obligations de sécurité, des exigences contractuelles, des dossiers de facturation, le règlement de litiges ou une nécessité opérationnelle."
+          },
+          {
+            "p": "Un compte comportant un abonnement payant encore facturé n’est pas supprimé avant l’arrêt du renouvellement automatique ou la fin de la période payée, afin que les prélèvements ne se poursuivent pas sans service. La suppression d’un site parmi plusieurs sites du compte n’affecte pas l’abonnement du compte."
           }
         ]
       },

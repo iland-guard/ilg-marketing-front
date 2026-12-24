@@ -6,7 +6,7 @@
   "appPrivacy": {
     "badge": "{{brand}}",
     "title": "Privacy Policy",
-    "lede": "This policy explains how information is collected, used, shared, and protected when customers use the {{brand}} app for camera alert and security-system management, and when visitors use our website.",
+    "lede": "This policy explains how information is collected, used, shared, and protected when customers use the {{brand}} app for camera alert and security-system management and for managing the subscription and its payment, and when visitors use our website.",
     "lastUpdated": "Last updated: November 3, 2026",
     "notice": "This Privacy Policy describes how {{brand}} handles information when you use the app and our website. For account deletion instructions, see the <deleteLink>Account Deletion Request</deleteLink> page.",
     "categoriesLabel": "Data category summary",
@@ -25,7 +25,8 @@
       "Detection Masks",
       "Support Chat",
       "Operational Diagnostics",
-      "Analytics / App Usage"
+      "Analytics / App Usage",
+      "Subscription and Payment"
     ],
     "sections": [
       {
@@ -36,7 +37,7 @@
             "p": "{{brand}} provides a customer-facing mobile application for managing connected NVR and camera alert systems. The app lets customers sign in with an email address or a mobile phone number, view connected NVR cameras, manage linked cameras, configure camera alert behavior, set mute schedules, choose detection classes and mask areas, view alert information, verify a WhatsApp number for alert notifications, and get help from an AI support assistant in the app."
           },
           {
-            "p": "This Privacy Policy applies to the {{brand}} mobile app, our website and the customer-facing services that support them. It does not cover separate admin, operator, or internal tools except where those systems are used to provide or support the mobile app service."
+            "p": "This Privacy Policy applies to the {{brand}} mobile app, our website and the customer-facing services that support them. It does not cover separate admin, operator, or internal tools except where those systems are used to provide or support the mobile app service, including the payment page that app users are taken to."
           }
         ]
       },
@@ -68,6 +69,7 @@
               "<b>Contact details you provide about others:</b> if you add emergency or notification contacts, you provide their name, phone number and email address. You are responsible for ensuring you may share their details with us. We use this information only to deliver alerts you have configured, including automated voice calls to your emergency contacts for critical alerts.",
               "<b>Support chat data:</b> if you use the in-app AI support assistant, we process the messages you write, the history of the current conversation, and the account information needed to answer you. See <supportChat>AI Support Chat</supportChat>.",
               "<b>Operational and diagnostic data:</b> diagnostic and operational logs may be collected to maintain, secure, and improve the service.",
+              "<b>Subscription and payment data:</b> package name, subscription status, and billing and end dates; on the payment page, your first and last name, billing country, and an email address if the account has none; the IP address from which the payment was made; transaction records (amount, currency, time, status and transaction identifiers) and the payment processor’s responses; a payment-method token, the last four digits, the card type and its expiry; and your recurring-billing consent record, which includes the time of consent, amount, currency, billing cycle, language, country and the exact versions of the terms of use and payment, the recurring billing terms and the privacy policy that you approved. The full card number and the security code (CVV) are entered only in the secure fields of the payment processor Nuvei, do not reach us and are not stored by us. The app itself does not collect card details. Payment details are passed to us in a limited way to activate the subscription, as detailed below.",
               {
                 "text": "<b>Analytics and app usage data:</b> the app uses analytics and app-performance services, currently Google Firebase Analytics and PostHog, to understand how the app is used and to improve its stability, performance, and usability. This may include:",
                 "ul": [
@@ -140,7 +142,8 @@
               "<b>Support chat messages:</b> messages you write to the in-app AI support assistant, processed to answer your request. This information is used for app functionality and customer support and transmitted securely using HTTPS/TLS.",
               "<b>App interactions and settings:</b> app usage and user-configured settings. This information is used for app functionality and transmitted securely using HTTPS/TLS.",
               "<b>Operational and diagnostic data:</b> logs used for service maintenance, reliability, and security. This information is used for app functionality and transmitted securely using HTTPS/TLS.",
-              "<b>Analytics / app usage data:</b> app usage and interaction data, error reports, technical and device information, your account identifier, randomly generated installation and device identifiers, and (for PostHog) your device's push notification token. This information is used for analytics, is transmitted securely using HTTPS/TLS, and is not used for advertising or cross-app tracking."
+              "<b>Analytics / app usage data:</b> app usage and interaction data, error reports, technical and device information, your account identifier, randomly generated installation and device identifiers, and (for PostHog) your device's push notification token. This information is used for analytics, is transmitted securely using HTTPS/TLS, and is not used for advertising or cross-app tracking.",
+              "<b>Subscription and payment data:</b> package name, subscription status, billing dates, transaction records, payment token, last four digits, card type and its expiry. This information is used to manage the subscription and is transmitted over HTTPS (TLS). The full card number and the security code are not stored by us."
             ]
           },
           {
@@ -171,8 +174,13 @@
               "Extract NVR connection details from an image you choose to provide during NVR setup, so you do not have to type them manually.",
               "Respond to support inquiries, including NVR setup and connection diagnostics submitted by the customer.",
               "Answer your questions and carry out actions you request through the in-app AI support assistant.",
-              "Respond to contact requests submitted through our website."
+              "Respond to contact requests submitted through our website.",
+              "Manage the subscription and payment: initial and recurring charges, verifying the payment result with the payment processor, sending a payment confirmation and notices about an upcoming charge, change, failure or cancellation, handling cancellations and refunds, and keeping records required by law.",
+              "Prevent fraud and misuse in payments."
             ]
+          },
+          {
+            "p": "For the terms of billing, cancellation and refunds, see the Terms of Use, the Recurring Billing Terms and the Cancellation and Refund Policy (section 8 of the Terms of Use)."
           }
         ]
       },
@@ -195,7 +203,8 @@
               "<b>NVR and camera integration services:</b> camera and NVR connection details are processed by backend services that connect to your NVR device to retrieve device status, channel lists, snapshots, and alert data.",
               "<b>Google Gemini API:</b> if you add an NVR from an image, that image is sent to the Google Gemini API to identify the connection details it contains. If you use the in-app AI support assistant, your messages and related account information are sent to the Google Gemini API to generate replies (see <supportChat>AI Support Chat</supportChat>). Under Google's paid services terms, this data is not used to train Google's models. See the <google>Google Privacy Policy</google>.",
               "<b>Amazon Web Services (S3):</b> images you provide during NVR setup, along with other platform media, are stored in our AWS S3 storage.",
-              "<b>Analytics and messaging providers — currently Google (Firebase) and PostHog:</b> Firebase Analytics and PostHog are used to collect app usage data, and Firebase Cloud Messaging is used to deliver push notifications to your device. PostHog data is processed in PostHog's EU cloud region. Google and PostHog process this data as our service providers. We may use additional or alternative analytics providers in the future, under equivalent terms. See the <firebase>Firebase Privacy and Security</firebase> information, the <google>Google Privacy Policy</google>, and the <posthog>PostHog Privacy Policy</posthog>."
+              "<b>Analytics and messaging providers — currently Google (Firebase) and PostHog:</b> Firebase Analytics and PostHog are used to collect app usage data, and Firebase Cloud Messaging is used to deliver push notifications to your device. PostHog data is processed in PostHog's EU cloud region. Google and PostHog process this data as our service providers. We may use additional or alternative analytics providers in the future, under equivalent terms. See the <firebase>Firebase Privacy and Security</firebase> information, the <google>Google Privacy Policy</google>, and the <posthog>PostHog Privacy Policy</posthog>.",
+              "<b>Nuvei (payment processor):</b> processes the payment and the card details under the card industry data security standard (PCI DSS). For the payment we pass to it your first and last name, email address, billing country, IP address, the amount and the currency. It returns to us a payment-method token and the transaction result (approved or declined, transaction identifier, card type and last four digits). Nuvei may perform card verification and fraud checks under the card networks’ rules. See the Nuvei privacy policy."
             ]
           },
           {
@@ -221,6 +230,9 @@
         "blocks": [
           {
             "p": "When you submit the contact form on {{siteDomain}}, we collect your name, email, phone number, message and language. We store the request, notify our team via WhatsApp, and may send you a WhatsApp message to follow up. Contact requests are kept until you ask us to delete them."
+          },
+          {
+            "p": "On the payment page, your browser stores the identifier of the open transaction, the package identifier and whether it is an upgrade, so that you can return to a payment that was not completed (for example after approval at the bank through another app). This information does not include card details and is deleted when the payment ends."
           }
         ]
       },
@@ -258,7 +270,8 @@
               "<b>Authentication:</b> authenticated access controls are used to protect account and service access.",
               "<b>Session protection:</b> session information is stored using secure platform capabilities available on the device.",
               "<b>NVR credentials:</b> device connection details, including NVR usernames and passwords, IP addresses and ports, are stored on our servers so the service can connect to your equipment. Access is restricted to the systems and personnel required to operate the service.",
-              "<b>Local alert cache:</b> recent alert notifications, including their titles and text, are cached in app storage on your device so you can view them offline. This cache is limited in size, is excluded from device cloud backup on Android, and is cleared when you sign out or uninstall the app."
+              "<b>Local alert cache:</b> recent alert notifications, including their titles and text, are cached in app storage on your device so you can view them offline. This cache is limited in size, is excluded from device cloud backup on Android, and is cleared when you sign out or uninstall the app.",
+              "<b>Payments:</b> the full card number and the security code are processed only by the payment processor Nuvei, do not reach us and are not stored by us. We store a token, the last four digits, the card type and its expiry."
             ]
           }
         ]
@@ -288,7 +301,9 @@
               "<b>Support chat conversations</b> are saved on your device (up to the 20 most recent) and are not kept as a chat history on our servers; short-lived conversation and task state on our servers expires within about 15 minutes to 24 hours, and records of actions the assistant performed are retained with your account records.",
               "<b>Diagnostics and security logs</b> may be retained as needed to monitor, maintain, and protect the service.",
               "<b>Analytics event data</b> is retained according to the retention period configured with our analytics provider, after which it is deleted or retained only in aggregated form.",
-              "<b>Support and deletion requests</b> may be retained as needed to process requests, provide support, and maintain required records."
+              "<b>Support and deletion requests</b> may be retained as needed to process requests, provide support, and maintain required records.",
+              "<b>Payment and subscription records</b> (transactions, payment confirmations and the recurring-billing consent record) are kept for a fixed period that does not exceed what is needed for managing the subscription, accounting, tax law and handling disputes under the law, and may also be kept after the subscription is cancelled or the account is deleted until the end of that period only. At the end of the period they are deleted or de-identified.",
+              "<b>The payment-method token</b> is kept as long as the subscription is active or you have approved recurring billing, and is used only for charges you approved."
             ]
           },
           {
@@ -318,6 +333,9 @@
           },
           {
             "p": "<b>Processing timeframe.</b> We aim to process verified deletion requests within 30 days, unless a longer period is required or permitted by law, security obligations, contractual requirements, billing records, dispute resolution, or operational necessity."
+          },
+          {
+            "p": "An account with a paid subscription that is still being billed is not deleted before automatic renewal is stopped or the paid period has ended, so that charges do not continue without service. Deleting one site out of several in the account does not affect the account’s subscription."
           }
         ]
       },

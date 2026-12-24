@@ -3,7 +3,25 @@
     "brand": "{{brand}}",
     "persona": "{{persona}}"
   },
+  "pricing": {
+    "free": "Kostenlos",
+    "title": "Paket wählen",
+    "subtitle": "Mit Ihren vorhandenen Kameras",
+    "upTo": "Bis zu {{cameras}} Kameras",
+    "perMonth": "pro Monat",
+    "perYear": "pro Jahr",
+    "recommended": "Empfohlen",
+    "billingCountry": "Land der Abrechnung",
+    "chooseCountry": "Land wählen",
+    "included": "Jedes Paket enthält Benachrichtigungen per WhatsApp und in der App",
+    "continue": "Weiter zur Zahlung",
+    "account": "Bezahlt wird mit Ihrem App-Konto. Noch keines? Legen Sie es zuerst in der App an.",
+    "loading": "Pakete werden geladen…",
+    "loadFailed": "Die Pakete konnten nicht geladen werden.",
+    "empty": "Die Pakete werden hier bald veröffentlicht."
+  },
   "nav": {
+    "pricing": "Pakete",
     "who": "WER WIR SIND",
     "problem": "DAS PROBLEM",
     "solution": "DIE LÖSUNG",
@@ -256,7 +274,7 @@
   "terms": {
     "title": "Nutzungs- und Zahlungsbedingungen",
     "lastUpdated": "Zuletzt aktualisiert: 9. Dezember 2026",
-    "intro": "Diese Bedingungen regeln den Zugang zur {{brand}}‑Website ({{siteDomain}}), Apps und Diensten für KI‑Kameraanalytik, optionale Telefon‑/Messaging‑Benachrichtigungen, optionales Human‑Monitoring, künftige bezahlte Abos sowie Zahlungen über die Website.",
+    "intro": "Diese Bedingungen regeln den Zugang zur {{brand}}‑Website ({{siteDomain}}), Apps und Diensten für KI‑Kameraanalytik, optionale Telefon‑/Messaging‑Benachrichtigungen, optionales Human‑Monitoring, bezahlte Abos sowie Zahlungen über die Website.",
     "sections": [
       {
         "id": "general",
@@ -312,20 +330,30 @@
         "id": "payment",
         "title": "7. Abos und Zahlungen",
         "paragraphs": [
-          "Bezahlpläne werden zu den beim Kauf angezeigten Preisen angeboten. Mit dem Abo autorisieren Sie wiederkehrende Abbuchungen bis zur Kündigung. Es können Steuern anfallen. Stornierung und Erstattungen sind in Abschnitt 8 beschrieben."
+          "Preis, Währung und Abrechnungszeitraum jedes Pakets werden vor der Zahlung angezeigt. Der auf der Zahlungsseite angezeigte Betrag ist der Betrag, der belastet wird; es kommt kein weiterer Betrag hinzu. Die Bedingungen für wiederkehrende Abbuchungen finden Sie auf der Seite „Bedingungen für wiederkehrende Abbuchungen“, Stornierung von Geschäften und Erstattungen sind in Abschnitt 8 beschrieben."
         ],
         "items": [
           "Betrag und Währung, die vor dem Wechsel zur Zahlung angezeigt werden, sind Betrag und Währung, die belastet werden.",
-          "Zahlungen werden auf der sicheren Zahlungsseite des Zahlungsdienstleisters {{paymentProcessor}} abgewickelt. Ihre Kartendaten erreichen uns nicht und werden nicht bei uns gespeichert.",
+          "Die Zahlung erfolgt in gesicherten Kartenfeldern des Zahlungsdienstleisters {{paymentProcessor}}, die in unsere Seite eingebettet sind, oder auf der Zahlungsseite des Zahlungsdienstleisters. Die vollständige Kartennummer und der Sicherheitscode (CVV) werden nur dort eingegeben, erreichen uns nicht und werden nicht bei uns gespeichert. Bei uns gespeichert werden ein Token des Zahlungsmittels, die letzten vier Ziffern, die Kartenart und das Ablaufdatum der Karte.",
+          "Für die Zahlung werden Ihr Vor- und Nachname, das Rechnungsland, die E-Mail-Adresse, die IP-Adresse, der Betrag und die Währung an den Zahlungsdienstleister übermittelt. Bei uns gespeichert werden die Transaktionsdatensätze, die Antworten des Zahlungsdienstleisters, die IP-Adresse des Zahlenden und der Nachweis Ihrer Einwilligung in wiederkehrende Abbuchungen. Mit der Zahlung verbundene personenbezogene Daten werden wie in der Datenschutzerklärung beschrieben verarbeitet.",
+          "Die Bank kann eine zusätzliche Authentifizierung der Karte verlangen, zum Beispiel in der App der Bank. Eine erfolgreiche Authentifizierung bei der Bank ist keine endgültige Zahlungsbestätigung. Die Zahlung gilt erst als abgeschlossen, nachdem der Zahlungsdienstleister sie bestätigt hat und wir das Endergebnis bei ihm verifiziert haben.",
           "Lautet Ihre Karte auf eine andere Währung, kann Ihre Bank oder Ihr Kartenherausgeber eine Umrechnungs- oder Auslandseinsatzgebühr erheben. Diese Gebühren liegen außerhalb unseres Einflusses.",
           "Mit der Zahlung bestätigen Sie, dass Sie zur Nutzung der Karte berechtigt sind und Ihre Angaben korrekt sind.",
-          "Nach erfolgreicher Zahlung erhalten Sie eine Bestätigungs-E-Mail mit den Transaktionsdetails und einer Referenznummer. Rechnung oder Quittung werden gesetzeskonform gesondert ausgestellt.",
-          "Eine abgelehnte oder nicht abgeschlossene Zahlung wird nicht belastet. Fragen zu einer Belastung? Kontaktieren Sie uns zuerst, wir prüfen das sofort."
+          "Wiederkehrende Abbuchung. Ein Paket, das als „verlängert sich automatisch“ gekennzeichnet ist, verlängert sich am Ende jedes Abrechnungszeitraums und wird dem gespeicherten Zahlungsmittel belastet, in dem Betrag, im Zyklus und zu den Terminen, die vor der Zahlung angezeigt und von Ihnen im Einwilligungsfeld bestätigt wurden, bis Sie die Verlängerung beenden. Die vollständigen Bedingungen stehen auf der Seite „Bedingungen für wiederkehrende Abbuchungen“. Sie können die Verlängerung jederzeit beenden (Abschnitt 8.5), ohne Angabe von Gründen.",
+          "Benachrichtigungen vor der Verlängerung. Vor jeder Verlängerungsabbuchung erhalten Sie mindestens 7 Tage vor der Abbuchung eine E-Mail mit dem Betrag, dem Abbuchungstermin und der Möglichkeit zur Kündigung. Bei einem Jahrespaket erhalten Sie zusätzlich eine frühere Benachrichtigung vor Ablauf des Zeitraums, die das Ende des Zeitraums und die Kündigungsmöglichkeit nennt.",
+          "Zahlungsergebnis. Eine abgelehnte Zahlung wird nicht belastet. Ist das Ergebnis einer Zahlung unsicher, prüfen wir es beim Zahlungsdienstleister, und das Abo wird erst aktiviert, wenn die Zahlung bestätigt ist. Wurden Sie belastet und das Abo wurde nicht aktiviert, kontaktieren Sie uns, und wir kümmern uns darum.",
+          "Zahlungsbestätigung. Nachdem die Zahlung endgültig bestätigt wurde, erhalten Sie per E-Mail eine Zahlungsbestätigung mit den Transaktionsdetails, dem Paketnamen, dem Betrag, der Währung, dem Abbuchungstermin und den letzten vier Ziffern der Karte, bei wiederkehrender Abbuchung außerdem mit dem Hinweis „wiederkehrende Abbuchung“, dem Abrechnungszyklus, dem nächsten Abbuchungstermin und der Kündigungsmöglichkeit. Die Zahlungsbestätigung ist keine Rechnung. Für eine Rechnung oder Quittung kontaktieren Sie uns wie in Abschnitt 16 beschrieben.",
+          "Fehlgeschlagene wiederkehrende Abbuchung. Schlägt eine Verlängerungsabbuchung fehl, versuchen wir sie erneut einzuziehen und benachrichtigen Sie schriftlich; Sie erhalten eine angemessene Gelegenheit, mit einem anderen Zahlungsmittel zu zahlen. Der Dienst kann eingeschränkt werden, wenn die Zahlung nicht abgeschlossen wird.",
+          "Preis und Bedingungen des Abos. Preis und Abrechnungsbedingungen des Pakets gelten für Ihr Abo so, wie sie beim Kauf angezeigt und von Ihnen bestätigt wurden. Bieten wir einen neuen Preis oder neue Bedingungen an, gelten sie für Sie nur, wenn Sie sie selbst bestätigen.",
+          "Upgrade und Wechsel in ein niedrigeres Paket. Ein Upgrade auf ein höheres Paket wird unmittelbar nach der Zahlung wirksam; berechnet wird die anteilige Differenz bis zum Ende des laufenden Zeitraums. Der Abrechnungstermin bleibt erhalten, und die nächste Verlängerung erfolgt zum Preis des neuen Pakets. Ein Wechsel in ein niedrigeres Paket wird zum nächsten Verlängerungstermin wirksam; bis dahin bleibt das aktuelle Paket gültig. Ein geplanter Wechsel kann vor dem Verlängerungstermin storniert werden."
         ]
       },
       {
         "id": "cancellation",
-        "title": "8. Stornierung und Erstattungen",
+        "title": "8. Stornierung, Beenden der Verlängerung und Erstattungen",
+        "paragraphs": [
+          "Sie können die automatische Verlängerung jederzeit selbst beenden (Abschnitt 8.5). Das ist unabhängig von der Stornierung eines Geschäfts und von einer Erstattung nach dem Gesetz (Abschnitte 8.1 bis 8.4), die durch das Beenden der Verlängerung nicht eingeschränkt werden. Haben Sie die Stornierung eines Geschäfts und eine Erstattung verlangt, bearbeiten wir den Antrag nach dem Gesetz und beenden gleichzeitig die künftige Verlängerung."
+        ],
         "subsections": [
           {
             "title": "8.1 Privatkunden (Verbraucher) in Israel",
@@ -333,10 +361,10 @@
               "Gemäß dem israelischen Verbraucherschutzgesetz von 1981 und der Verordnung über den Rücktritt von Geschäften von 2010:"
             ],
             "items": [
-              "Sie können ein über die Website, telefonisch oder auf anderem Fernweg geschlossenes Geschäft innerhalb von 14 Tagen stornieren. Die Frist beginnt am Tag des Geschäfts oder am Tag, an dem Sie die Geschäftsbestätigung mit den Pflichtangaben erhalten haben, je nachdem, was später liegt.",
+              "Sie können ein über die Website oder auf anderem Fernweg geschlossenes Geschäft innerhalb von 14 Tagen stornieren. Die Frist beginnt am Tag des Geschäfts oder am Tag, an dem Sie die Geschäftsbestätigung mit den Pflichtangaben erhalten haben, je nachdem, was später liegt.",
               "Für Menschen mit Behinderung, Senioren (ab 65 Jahren) und Neueinwanderer (innerhalb von fünf Jahren nach der Einwanderung) beträgt die Stornierungsfrist 4 Monate, sofern das Geschäft ein Gespräch mit der Gesellschaft umfasste, auch per elektronischer Kommunikation. Für einen solchen Antrag verlangen wir einen Berechtigungsnachweis.",
-              "Die Erstattung erfolgt innerhalb von 14 Tagen nach Eingang der Stornierungsmitteilung auf dasselbe Zahlungsmittel. Von der Erstattung wird eine Stornogebühr von {{cancellationFeePercent}} % des Transaktionspreises oder {{cancellationFeeMaxIls}} ₪ abgezogen, je nachdem, welcher Betrag niedriger ist. Soweit gesetzlich zulässig, wird auch die Vergütung für bis zur Stornierung tatsächlich erbrachte Leistungen abgezogen.",
-              "Bei einer fortlaufenden Dienstleistung können Sie auch jederzeit per Mitteilung kündigen. Die Kündigung wird innerhalb von 3 Werktagen wirksam, und Sie zahlen nur bis dahin."
+              "Die Erstattung erfolgt innerhalb von 14 Tagen nach Eingang der Stornierungsmitteilung auf dasselbe Zahlungsmittel. Von der Erstattung wird eine Stornogebühr von {{cancellationFeePercent}} % des Transaktionspreises oder {{cancellationFeeMaxIls}} ₪ abgezogen, je nachdem, welcher Betrag niedriger ist; bei einem Vertrag über eine fortlaufende Dienstleistung, mit deren Erbringung bereits begonnen wurde, zahlt der Verbraucher die anteilige Vergütung für die bis zur Stornierung erbrachte Leistung. Keine Stornogebühr fällt an, wenn die Stornierung auf einem Mangel der Leistung, ihrer Nichterbringung oder einer Pflichtverletzung unsererseits beruht.",
+              "Ein Dauergeschäft (Abo) können Sie jederzeit durch Mitteilung auf einem der Wege in Abschnitt 8.4 kündigen. Die Vertragsbeziehung endet innerhalb von drei Werktagen nach Zugang der Stornierungsmitteilung (sechs Werktage, wenn sie per Einschreiben gesendet wurde). Für nach dem Enddatum erbrachte Leistungen werden Sie nicht belastet, und der für den Zeitraum danach gezahlte Restbetrag wird Ihnen erstattet."
             ]
           },
           {
@@ -345,6 +373,7 @@
               "Sie können den Dienstleistungsvertrag innerhalb von 14 Tagen ab Vertragsschluss ohne Angabe von Gründen widerrufen.",
               "Haben Sie ausdrücklich verlangt, dass wir mit der Leistung vor Ablauf der Widerrufsfrist beginnen, zahlen Sie nur den anteiligen Betrag für die bis zu Ihrer Widerrufserklärung erbrachte Leistung. Wurde die Leistung auf Ihren ausdrücklichen Wunsch vollständig erbracht und haben Sie bestätigt, dass Ihr Widerrufsrecht in diesem Fall erlischt, können Sie nicht mehr widerrufen.",
               "Die Erstattung erfolgt innerhalb von 14 Tagen nach Eingang Ihrer Mitteilung auf dasselbe Zahlungsmittel und ohne Gebühr.",
+              "Sie können auch über die Schaltfläche „Vertrag hier widerrufen“ auf der Website widerrufen. Die Schaltfläche wird während der gesamten Widerrufsfrist deutlich sichtbar und leicht zugänglich angezeigt, ohne dass Sie sich in ein Konto einloggen müssen. Dort tragen Sie Ihren Namen, die Kennzeichnung des Vertrags und die E-Mail-Adresse für die Bestätigung ein oder bestätigen sie und klicken dann auf „Widerruf bestätigen“. Unverzüglich wird Ihnen per E-Mail eine Eingangsbestätigung des Widerrufs mit dem Inhalt der Mitteilung sowie Datum und Uhrzeit zugesandt.",
               "Sie können diese Formulierung verwenden (optional): „Hiermit widerrufe ich den von mir abgeschlossenen Vertrag über die Erbringung der folgenden Dienstleistung: ___, bestellt am ___. Name: ___, Anschrift: ___, Datum: ___.“"
             ]
           },
@@ -357,16 +386,28 @@
           {
             "title": "8.4 So stornieren Sie",
             "paragraphs": [
-              "Sie können auf jedem dieser Wege stornieren. Bitte geben Sie Ihren Namen, Ihre Telefonnummer und die Referenznummer aus der Zahlungsbestätigung oder Datum und Betrag der Transaktion an."
+              "Sie können auf jedem dieser Wege stornieren. Geben Sie Ihren Namen, die E-Mail-Adresse oder Telefonnummer, mit der Sie sich registriert haben, sowie Datum und Betrag der Transaktion an."
             ],
             "items": [
-              "Über das Stornierungsformular auf der Website ({{siteDomain}}/cancel-transaction).",
+              "Über das Stornierungsformular für Geschäfte auf der Website, das auch in der Fußzeile jeder Seite erscheint.",
               "Per E-Mail: {{email}}",
               "Per Telefon: {{phone}}",
               "Per Einschreiben: {{officeAddress}}"
             ],
             "after": [
-              "Wir bestätigen den Eingang jeder Stornierungsanfrage."
+              "Wir senden für jede Stornierungsanfrage eine Eingangsbestätigung."
+            ]
+          },
+          {
+            "title": "8.5 Beenden der automatischen Verlängerung",
+            "paragraphs": [
+              "Verlängert sich Ihr Paket automatisch, können Sie die Verlängerung jederzeit selbst beenden, auf der Paketseite der Website nach der Anmeldung in Ihrem Konto, ohne Angabe von Gründen und ohne uns zu kontaktieren. Nach dem Beenden erfolgen keine weiteren Verlängerungsabbuchungen, und das Paket bleibt bis zum Ende des bezahlten Zeitraums gültig. Die automatische Verlängerung können Sie vor Ablauf des Zeitraums wieder aufnehmen. Das Beenden der Verlängerung ist keine Stornierung eines Geschäfts und löscht weder das Konto noch die Daten. Ihre gesetzlichen Rechte auf Stornierung des Geschäfts und Erstattung nach den Abschnitten 8.1 bis 8.4 bleiben bestehen. Wir senden Ihnen per E-Mail eine Bestätigung über das Beenden der Verlängerung."
+            ]
+          },
+          {
+            "title": "8.6 Wie eine Erstattung erfolgt",
+            "paragraphs": [
+              "Erstattungen erfolgen über den Zahlungsdienstleister auf dasselbe Zahlungsmittel, mit dem gezahlt wurde. Die Erstattung wird bei uns erfasst; wie lange es dauert, bis sie auf dem Kartenkonto erscheint, hängt von der Bank und vom Kartenherausgeber ab. Für jeden Erstattungsantrag senden wir Ihnen eine Bestätigung über den Eingang und über die Durchführung der Erstattung."
             ]
           }
         ]
@@ -454,16 +495,246 @@
     "name": "Vollständiger Name",
     "email": "E-Mail",
     "phone": "Telefonnummer",
-    "details": "Welche Transaktion möchten Sie stornieren? (Referenznummer aus der Zahlungsbestätigung, Datum und Betrag)",
+    "details": "Welcher Vertrag oder welche Transaktion? (Paketname, Datum und Betrag oder die Referenznummer aus der Zahlungsbestätigung)",
     "privacyNote": "Die Angaben werden nur zur Bearbeitung der Stornierungsanfrage verwendet, wie in der <privacy>Datenschutzerklärung</privacy> beschrieben.",
-    "send": "Stornierungsanfrage senden",
-    "sent": "Ihre Stornierungsanfrage ist eingegangen. Wir bestätigen Ihnen den Eingang in Kürze.",
+    "send": "Vertrag hier widerrufen",
+    "sent": "Ihr Widerruf ist am {{time}} eingegangen und erfasst worden. Wir senden Ihnen eine schriftliche Bestätigung.",
     "error": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut oder kontaktieren Sie uns per E-Mail oder Telefon.",
     "nameRequired": "Bitte geben Sie Ihren vollständigen Namen ein.",
-    "detailsRequired": "Bitte geben Sie an, welche Transaktion storniert werden soll."
+    "detailsRequired": "Bitte geben Sie an, welche Transaktion storniert werden soll.",
+    "confirm": "Widerruf bestätigen",
+    "reviewTitle": "Prüfen Sie Ihre Angaben und bestätigen Sie",
+    "edit": "Angaben bearbeiten"
   },
   "accessibility": {
     "title": "Barrierefreiheitserklärung",
     "body": "{{brand}} möchte diese Marketing‑Website für möglichst viele Menschen nutzbar machen. Wir streben semantisches HTML, tastaturfreundliche Navigation und lesbaren Kontrast an. Bei Barrieren schreiben Sie an {{email}}."
+  },
+  "trial": {
+    "offerTitle": "14 Tage kostenlos testen",
+    "offerText": "Ohne Karte und ohne Kosten. Die 14 Tage beginnen mit dem ersten Ereignis Ihrer Kameras. Nach der Testphase kehrt das Konto zum Basic-Tarif zurück: Nichts wird gelöscht, und Sie wählen, welche Kameras aktiv bleiben.",
+    "offerButton": "Kostenlose Testphase von {{name}} starten",
+    "startedTitle": "Ihre kostenlose Testphase ist eingerichtet",
+    "startedText": "Die 14 Tage beginnen mit dem ersten Ereignis Ihrer Kameras. Die verbleibenden Tage sehen Sie in der App.",
+    "usedTitle": "Die kostenlose Testphase wurde bereits genutzt",
+    "usedText": "Dieses Konto hatte bereits seine kostenlose Testphase. Sie können mit einem bezahlten Paket fortfahren."
+  },
+  "pay": {
+    "phone": "Telefonnummer",
+    "sendCode": "Code senden",
+    "code": "Code aus der SMS",
+    "changePhone": "Nummer ändern",
+    "email": "E-Mail für den Beleg",
+    "billingTitle": "Rechnungsdaten",
+    "billingNote": "Diese Angaben gehen nur mit dieser Zahlung an den Zahlungsanbieter und werden von uns nicht gespeichert.",
+    "firstName": "Vorname",
+    "lastName": "Nachname",
+    "mobile": "Mobilnummer",
+    "country": "Land",
+    "countryChange": "Ändern",
+    "city": "Stadt",
+    "zip": "Postleitzahl",
+    "address": "Vollständige Adresse",
+    "toCard": "Weiter zur Zahlung",
+    "cardNumber": "Kartennummer",
+    "expiry": "Gültig bis",
+    "cvc": "Sicherheitscode",
+    "holder": "Name auf der Karte",
+    "pay": "{{price}} zahlen",
+    "paying": "Zahlung läuft…",
+    "bankWaiting": "Ihre Bank kann Sie bitten, die Zahlung in ihrer App zu bestätigen. Bestätigen Sie dort und kehren Sie hierher zurück. Bitte schließen Sie die Seite nicht und zahlen Sie nicht erneut.",
+    "notStarted": "Die Zahlung konnte nicht gestartet werden, und es wurde nichts abgebucht. Bitte versuchen Sie es erneut.",
+    "secure": "Die Kartendaten gehen direkt an das Zahlungsunternehmen. Wir speichern sie nie.",
+    "confirmingTitle": "Zahlung wird bestätigt",
+    "confirmingText": "Einen Moment, das dauert nicht lange.",
+    "reviewTitle": "Zahlung wird geprüft",
+    "freeTitle": "Das kostenlose Paket ist gewählt",
+    "freeText": "Das kostenlose Paket ist in Ihrem Konto aktiv. Sie können zur App zurückkehren und eine Kamera verbinden. Ein größeres Paket können Sie jederzeit wählen.",
+    "freeCancelsPending": "Wenn Sie das kostenlose Paket wählen, wird Ihr nicht abgeschlossener Kauf von {{name}} storniert.",
+    "reviewSlowText": "Die Bestätigung dauert länger als üblich. Nichts geht verloren: Wenn Ihnen etwas berechnet wurde, wird Ihr Abonnement aktiv, sobald der Anbieter bestätigt. Sie können dieses Fenster schließen, der Status wird auch ohne es aktualisiert. Wenn es länger dauert, kontaktieren Sie uns, wir prüfen es.",
+    "reviewText": "Wir warten auf die Bestätigung des Zahlungsanbieters. Diese Seite aktualisiert sich automatisch, sobald sie eintrifft.",
+    "contactSupport": "Support kontaktieren",
+    "successTitle": "Ihr Abonnement ist aktiv!",
+    "successText": "Zahlung erhalten. Willkommen bei Sentra AI.",
+    "manage": "Abonnement verwalten",
+    "subscribedTitle": "Sie haben bereits ein aktives Abonnement",
+    "subscribedText": "Es wurde nichts zusätzlich berechnet.",
+    "suspendedTitle": "Wir können diesen Kauf nicht abschließen",
+    "suspendedText": "Ihr Abrechnungskonto ist gesperrt. Kontaktieren Sie uns, wir helfen Ihnen.",
+    "authTitle": "Verifizierung nicht abgeschlossen",
+    "authText": "Wir konnten die Kartenverifizierung nicht abschließen. Sie können es erneut versuchen.",
+    "authAction": "Erneut versuchen",
+    "declinedTitle": "Zahlung nicht genehmigt",
+    "declinedText": "Der Kartenaussteller hat die Transaktion nicht genehmigt. Sie können eine andere Zahlungsart versuchen.",
+    "declinedAction": "Zahlungsart ändern",
+    "openTitle": "Die Zahlung ist noch nicht abgeschlossen",
+    "openText": "Uns ist keine Zahlung bekannt. Falls Sie nicht bezahlt haben, können Sie ab {{time}} eine neue starten.",
+    "uncheckedTitle": "Der Zahlungsstatus kann derzeit nicht geprüft werden",
+    "uncheckedText": "Um eine doppelte Abbuchung zu vermeiden, ist derzeit keine weitere Zahlung möglich. Bitte versuchen Sie es später erneut.",
+    "failedTitle": "Die Zahlung war nicht erfolgreich",
+    "failedText": "Sie können es erneut versuchen oder eine andere Zahlungsart wählen.",
+    "failedAction": "Erneut versuchen",
+    "startTitle": "Die Zahlung konnte nicht gestartet werden",
+    "startText": "Es ist ein vorübergehendes Problem aufgetreten. Sie können es gleich noch einmal versuchen.",
+    "startAction": "Erneut versuchen",
+    "notCharged": "Es wurde nichts berechnet",
+    "tryAgain": "Erneut versuchen",
+    "backToApp": "Zurück zur App",
+    "active": "Sie haben ein aktives Abonnement",
+    "until": "Gültig bis {{date}}",
+    "nextBillingOn": "Nächste Abrechnung am {{date}}",
+    "payBy": "Zahlen Sie bis {{date}}, um den Dienst zu behalten",
+    "pendingTitle": "Ein Kauf von {{name}} wurde nicht abgeschlossen",
+    "pending": {
+      "NOT_STARTED": "Es wurde noch nicht gezahlt. Nichts wurde berechnet.",
+      "AWAITING": "Die Zahlung wird geprüft. Sie müssen nicht erneut zahlen.",
+      "FAILED": "Die letzte Zahlung ist nicht durchgegangen. Nichts wurde berechnet."
+    },
+    "pendingContinue": "Weiter zur Zahlung",
+    "pendingRetry": "Erneut versuchen",
+    "loadFailed": "Das Kartenformular wurde nicht geladen. Bitte aktualisieren Sie die Seite.",
+    "bySms": "Telefon",
+    "byEmail": "E-Mail",
+    "emailAddress": "E-Mail-Adresse",
+    "password": "Passwort",
+    "signIn": "Anmelden",
+    "usePassword": "Mit Passwort anmelden",
+    "useCode": "Stattdessen einen Code per E-Mail senden",
+    "emailCode": "Code aus der E-Mail",
+    "changeEmail": "E-Mail ändern",
+    "wrongDetails": "Das stimmt nicht überein. Prüfen Sie die Eingabe und versuchen Sie es erneut.",
+    "useEmailAccount": "Diese Nummer gehört zu einem Konto mit E-Mail-Anmeldung. Bitte melden Sie sich per E-Mail an.",
+    "wrongPassword": "Falsche E-Mail oder falsches Passwort.",
+    "failed": "Etwas ist schiefgelaufen. Bitte versuchen Sie es gleich noch einmal.",
+    "tooMany": "Zu viele Versuche. Bitte warten Sie einige Minuten.",
+    "choose": "Wählen",
+    "signOut": "Abmelden",
+    "switchTitle": "Sie sind bereits angemeldet",
+    "switchText": "Dieser Link kommt aus der App und meldet ein anderes Konto an. Wechseln Sie zu diesem Konto oder bleiben Sie wie bisher angemeldet.",
+    "switchConfirm": "Zum Konto der App wechseln",
+    "switchKeep": "Wie bisher angemeldet bleiben",
+    "close": "Schließen",
+    "documentsOutdated": "Die Bedingungen wurden aktualisiert, während diese Seite geöffnet war. Laden Sie die Seite neu, lesen Sie sie erneut und bestätigen Sie.",
+    "reloadPage": "Seite neu laden",
+    "preparing": "Sichere Zahlung wird geöffnet…",
+    "profile": "Mein Konto",
+    "myPackage": "Mein Paket",
+    "noPackage": "Noch kein Paket",
+    "payment": "Zahlung",
+    "toContinue": "Um zur Zahlung fortzufahren",
+    "cardDetails": "Kartendaten",
+    "codeBySms": "Wir senden Ihnen einen Einmalcode per SMS",
+    "codeByEmail": "Wir senden Ihnen einen Einmalcode per E-Mail",
+    "activeBadge": "Aktiv",
+    "packages": "Pakete",
+    "help": "Hilfe und Support"
+  },
+  "plan": {
+    "title": "Paket wechseln",
+    "payNow": "Jetzt zahlen",
+    "startsOn": "Beginnt am",
+    "newMonthly": "Jeden folgenden Monat",
+    "newYearly": "Jedes folgende Jahr",
+    "nextBilling": "Nächstes Abrechnungsdatum",
+    "capacityNote": "Ihr neues Kameralimit gilt ab sofort. Es wird nichts berechnet, Preis und Abrechnungsdatum bleiben gleich.",
+    "upgradeNote": "Sie zahlen die Preisdifferenz für den Rest dieses Abrechnungszeitraums. Das neue Kameralimit gilt, sobald die Zahlung bestätigt ist. Ihr Abrechnungsdatum ändert sich nicht.",
+    "downgradeNote": "Ihr aktuelles Paket bleibt bis {{date}} bestehen. Jetzt wird nichts berechnet, und der laufende Zeitraum wird nicht erstattet.",
+    "overLimit": "Sie haben {{used}} Kameras, mehr als die {{limit}} in diesem Paket. Es wird keine Kamera entfernt, aber Sie können keine weiteren hinzufügen, bis Sie unter dem Limit liegen.",
+    "confirmUpgrade": "Bestätigen und zahlen",
+    "confirmDowngrade": "Änderung bestätigen",
+    "scheduled": "Geplant: {{name}} ab {{date}}, {{price}}",
+    "cycleChangeNote": "Ihr aktuelles Paket, sein Preis und sein Kameralimit bleiben bis {{date}} bestehen. Jetzt wird nichts berechnet. An diesem Datum beginnt das neue Paket, und sein Preis wird für seinen eigenen Abrechnungszeitraum berechnet, wenn die Zahlung gelingt. Sie können die Änderung vorher abbrechen.",
+    "keepCurrent": "Aktuelles Paket behalten",
+    "failed": "Wir konnten das nicht abschließen. Es wurde nichts geändert oder berechnet.",
+    "unavailable": "Ein Paketwechsel ist derzeit nicht möglich.",
+    "inProgress": "Eine Zahlung für diese Änderung ist bereits offen. Versuchen Sie es in einigen Minuten erneut.",
+    "scheduledDone": "Die Änderung ist geplant"
+  },
+  "recurringTerms": {
+    "title": "Bedingungen für wiederkehrende Abbuchungen",
+    "lastUpdated": "Zuletzt aktualisiert: 9. Dezember 2026",
+    "intro": "Diese Bedingungen gelten für ein Paket, das sich automatisch verlängert, und werden getrennt von den allgemeinen Nutzungsbedingungen angezeigt.",
+    "sections": [
+      {
+        "title": "1. Leistung und Preis",
+        "paragraphs": [
+          "Die Beschreibung des Pakets und seiner Inhalte, der Preis, die Währung und der Abrechnungszyklus werden vor der Zahlung auf der Zahlungsseite angezeigt."
+        ]
+      },
+      {
+        "title": "2. Abbuchungstermine",
+        "paragraphs": [
+          "Die erste Abbuchung erfolgt am Tag der Zahlung. Jede wiederkehrende Abbuchung erfolgt an dem Tag, an dem der nächste Zeitraum beginnt, je nach Paket einmal im Monat oder einmal im Jahr; der nächste Abbuchungstermin wird auf der Zahlungsseite und in der Zahlungsbestätigung angezeigt."
+        ]
+      },
+      {
+        "title": "3. Verwendung des Zahlungsmittels",
+        "paragraphs": [
+          "Das Zahlungsmittel wird beim Zahlungsdienstleister als Token gespeichert, und wir belasten es nur in dem Betrag, im Zyklus und zu den Terminen, die Sie bestätigt haben, ohne dass Sie bei jeder Abbuchung anwesend sein müssen."
+        ]
+      },
+      {
+        "title": "4. Dauer der Einwilligung",
+        "paragraphs": [
+          "Die Einwilligung gilt, bis Sie die Verlängerung beenden oder das Abo endet."
+        ]
+      },
+      {
+        "title": "5. Stornierung und Erstattungen",
+        "paragraphs": [
+          "Sie können die Verlängerung jederzeit auf der Paketseite beenden. Stornierung von Geschäften und Erstattungen sind in den Stornierungs- und Erstattungsbedingungen beschrieben."
+        ]
+      },
+      {
+        "title": "6. Benachrichtigungen",
+        "paragraphs": [
+          "Wir senden Ihnen vor jeder Abbuchung, mindestens 7 Tage im Voraus, eine E-Mail mit dem Betrag, dem Termin und der Kündigungsmöglichkeit."
+        ]
+      },
+      {
+        "title": "7. Bestätigung",
+        "paragraphs": [
+          "Nach der Zahlung senden wir Ihnen eine E-Mail mit einer Kopie dieser Bedingungen, dem Beginn des Abos, dem Betrag, dem Abrechnungszyklus, den letzten vier Ziffern der Karte und einem Link zum Beenden der Verlängerung."
+        ]
+      },
+      {
+        "title": "8. Wer abbucht",
+        "paragraphs": [
+          "Firmenname, Firmennummer, eingetragener Sitz und tatsächliches Büro stehen in Abschnitt 1 der Nutzungsbedingungen und in der Fußzeile; die Kontaktdaten finden Sie auf der Support-Seite."
+        ]
+      }
+    ]
+  },
+  "consent": {
+    "text": "Ich genehmige eine wiederkehrende Abbuchung von meiner Kreditkarte in Höhe von {{amount}} {{cycle}}. Die Abbuchung verlängert sich, bis ich die Verlängerung beende, was ich jederzeit auf der Paketseite tun kann.",
+    "eachMonth": "jeden Monat",
+    "eachYear": "jedes Jahr",
+    "read": "Ich habe gelesen und stimme zu:",
+    "terms": "Nutzungs- und Zahlungsbedingungen",
+    "recurring": "Bedingungen für wiederkehrende Abbuchungen",
+    "cancellation": "Stornierungs- und Erstattungsbedingungen",
+    "privacy": "Datenschutzerklärung",
+    "cardNote": "Die vollständige Kartennummer und der Sicherheitscode erreichen uns nicht und werden nicht bei uns gespeichert."
+  },
+  "renewal": {
+    "stop": "Automatische Verlängerung beenden",
+    "resume": "Automatische Verlängerung fortsetzen",
+    "resumeTitle": "Automatische Verlängerung fortsetzen",
+    "resumeText": "Das Paket verlängert sich am Ende des bezahlten Zeitraums erneut und wird Ihrem gespeicherten Zahlungsmittel belastet, bis Sie die Verlängerung beenden. Bitte bestätigen Sie die Einwilligung unten.",
+    "resumeConfirm": "Verlängerung fortsetzen"
+  },
+  "extra": {
+    "title": "Zusätzliche Kameras",
+    "perExtra": "{{price}} pro zusätzlicher Kamera, {{cycle}}",
+    "total": "Gesamt: {{price}} {{cycle}}",
+    "withCameras": "bis zu {{cameras}} Kameras",
+    "more": "Eine zusätzliche Kamera mehr",
+    "fewer": "Eine zusätzliche Kamera weniger",
+    "ceiling": "Bis zu {{max}} zusätzliche Kameras",
+    "trialNote": "Die kostenlose Testphase enthält die gewählten zusätzlichen Kameras ohne Kosten.",
+    "trialNoCeiling": "Die kostenlose Testphase kann für dieses Paket keine zusätzlichen Kameras enthalten. Stellen Sie die zusätzlichen Kameras auf 0, um die Testphase zu starten.",
+    "current": "Zusätzliche Kameras: {{count}}",
+    "scheduled": "Ab der nächsten Verlängerung: {{count}} zusätzliche Kameras",
+    "change": "Anzahl der zusätzlichen Kameras ändern"
   }
 }

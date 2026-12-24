@@ -3,7 +3,25 @@
     "brand": "{{brand}}",
     "persona": "{{persona}}"
   },
+  "pricing": {
+    "free": "Grátis",
+    "title": "Escolha um pacote",
+    "subtitle": "Com as câmeras que você já tem",
+    "upTo": "Até {{cameras}} câmeras",
+    "perMonth": "por mês",
+    "perYear": "por ano",
+    "recommended": "Recomendado",
+    "billingCountry": "País de faturação",
+    "chooseCountry": "Escolha o seu país",
+    "included": "Todos os pacotes incluem alertas no WhatsApp e no aplicativo",
+    "continue": "Continuar para o pagamento",
+    "account": "O pagamento é feito com a sua conta do aplicativo. Ainda não tem? Crie primeiro no aplicativo.",
+    "loading": "Carregando os pacotes…",
+    "loadFailed": "Não foi possível carregar os planos.",
+    "empty": "Os pacotes serão publicados aqui em breve."
+  },
   "nav": {
+    "pricing": "Planos",
     "who": "QUEM SOMOS",
     "problem": "O PROBLEMA",
     "solution": "A SOLUÇÃO",
@@ -256,7 +274,7 @@
   "terms": {
     "title": "Termos de Uso e Pagamento",
     "lastUpdated": "Última atualização: 9 de dezembro de 2026",
-    "intro": "Estes Termos regem o acesso ao site da {{brand}} ({{siteDomain}}), aplicativos e serviços de analítica de câmeras com IA, notificações opcionais, monitoramento humano opcional, assinaturas futuras e pagamentos feitos pelo site.",
+    "intro": "Estes Termos regem o acesso ao site da {{brand}} ({{siteDomain}}), aplicativos e serviços de analítica de câmeras com IA, notificações opcionais, monitoramento humano opcional, assinaturas e pagamentos feitos pelo site.",
     "sections": [
       {
         "id": "general",
@@ -312,20 +330,30 @@
         "id": "payment",
         "title": "7. Assinaturas e pagamentos",
         "paragraphs": [
-          "Planos pagos serão oferecidos aos preços exibidos na compra. Ao assinar, você autoriza cobranças recorrentes até o cancelamento. Podem incidir impostos. O cancelamento e os reembolsos estão descritos na seção 8."
+          "O preço, a moeda e o ciclo de cobrança de cada plano são exibidos antes do pagamento. O valor exibido na página de pagamento é o valor que será cobrado, e nenhum valor adicional será acrescentado. As condições da cobrança recorrente estão na página “Condições da cobrança recorrente”, e o cancelamento de transação e os reembolsos estão descritos na seção 8."
         ],
         "items": [
           "O valor e a moeda exibidos antes de você seguir para o pagamento são o valor e a moeda que serão cobrados.",
-          "Os pagamentos são processados na página de pagamento segura do processador de pagamentos {{paymentProcessor}}. Os dados do seu cartão não chegam até nós e não são armazenados por nós.",
+          "O pagamento é feito em campos de cartão seguros do processador de pagamentos {{paymentProcessor}}, incorporados à nossa página, ou na página de pagamento do processador. O número completo do cartão e o código de segurança (CVV) são digitados somente lá, não chegam até nós e não são armazenados por nós. Armazenamos um token do meio de pagamento, os quatro últimos dígitos, o tipo do cartão e a validade do cartão.",
+          "Para o pagamento, são enviados ao processador de pagamentos seu nome e sobrenome, o país de cobrança, o endereço de e-mail, o endereço IP, o valor e a moeda. Armazenamos os registros das transações, as respostas do processador de pagamentos, o endereço IP de quem paga e o registro do seu consentimento para a cobrança recorrente. Os dados pessoais relacionados ao pagamento são tratados conforme descrito na Política de Privacidade.",
+          "O banco pode exigir uma autenticação adicional do cartão, por exemplo no aplicativo do banco. A autenticação bem-sucedida no banco não é a aprovação final do pagamento. O pagamento só é considerado concluído depois que o processador de pagamentos o aprovar e verificarmos com ele o resultado final.",
           "Se o seu cartão for em outra moeda, seu banco ou emissor do cartão pode cobrar uma taxa de conversão ou de transação internacional. Essas taxas estão fora do nosso controle.",
           "Ao pagar, você confirma que está autorizado a usar o cartão e que os dados informados estão corretos.",
-          "Após um pagamento bem-sucedido, você receberá um e-mail de confirmação com os detalhes da transação e um número de referência. A fatura ou o recibo é emitido separadamente, conforme exigido por lei.",
-          "Um pagamento recusado ou não concluído não é cobrado. Dúvidas sobre uma cobrança? Fale conosco primeiro e verificaremos imediatamente."
+          "Cobrança recorrente. Um plano marcado como “renova automaticamente” é renovado ao final de cada período de cobrança e cobrado no meio de pagamento salvo, no valor, no ciclo e nas datas exibidos antes do pagamento e aprovados por você na caixa de consentimento, até que você interrompa a renovação. As condições completas da cobrança recorrente estão na página “Condições da cobrança recorrente”. Você pode interromper a renovação a qualquer momento (seção 8.5), sem precisar justificar.",
+          "Avisos antes da renovação. Um e-mail é enviado a você antes de cada cobrança de renovação, informando o valor, a data da cobrança e como cancelar, com pelo menos 7 dias de antecedência. Em um plano anual, é enviado também um aviso mais antecipado, antes do fim do período, informando a data de término do período e a possibilidade de cancelar.",
+          "Resultado do pagamento. Um pagamento recusado não é cobrado. Se o resultado de um pagamento for incerto, nós o verificamos com o processador de pagamentos, e a assinatura não é ativada até que o pagamento seja aprovado. Se você foi cobrado e a assinatura não foi ativada, fale conosco e resolveremos.",
+          "Confirmação de pagamento. Depois que o pagamento for aprovado em definitivo, uma confirmação de pagamento é enviada a você por e-mail, com os detalhes da transação, o nome do plano, o valor, a moeda, a data da cobrança e os quatro últimos dígitos do cartão e, na cobrança recorrente, também a indicação “cobrança recorrente”, o ciclo de cobrança, a data da próxima cobrança e como cancelar. A confirmação de pagamento não é uma nota fiscal. Para solicitar uma fatura ou um recibo, fale conosco conforme indicado na seção 16.",
+          "Cobrança recorrente que falhou. Se uma cobrança de renovação falhar, tentaremos cobrar novamente e avisaremos você por escrito, e você terá uma oportunidade razoável de pagar com outro meio de pagamento. O serviço pode ser limitado se o pagamento não for concluído.",
+          "Preço e condições da assinatura. O preço e as condições de cobrança do plano se aplicam à sua assinatura conforme apresentados e aprovados no momento da compra. Se oferecermos um novo preço ou novas condições, eles só se aplicarão a você se você mesmo os aprovar.",
+          "Upgrade e mudança para um plano inferior. O upgrade para um plano superior entra em vigor imediatamente após o pagamento, e é cobrada a diferença proporcional até o fim do período atual. A data de cobrança é mantida, e a próxima renovação é pelo preço do novo plano. A mudança para um plano inferior entra em vigor na próxima data de renovação, e até lá o plano atual continua em vigor. Uma mudança programada pode ser cancelada antes da data de renovação."
         ]
       },
       {
         "id": "cancellation",
-        "title": "8. Cancelamento e reembolsos",
+        "title": "8. Cancelamento, interrupção da renovação e reembolsos",
+        "paragraphs": [
+          "Você pode interromper a renovação automática a qualquer momento, por conta própria (seção 8.5). Isso é separado do cancelamento de transação e do reembolso previstos em lei (seções 8.1 a 8.4), que não ficam limitados pela interrupção da renovação. Se você pediu o cancelamento de uma transação e o reembolso, trataremos o pedido conforme a lei e interromperemos ao mesmo tempo a renovação futura."
+        ],
         "subsections": [
           {
             "title": "8.1 Clientes pessoas físicas (consumidores) em Israel",
@@ -333,10 +361,10 @@
               "Conforme a Lei de Proteção ao Consumidor de Israel de 1981 e o Regulamento de Cancelamento de Transações de 2010:"
             ],
             "items": [
-              "Você pode cancelar uma transação feita pelo site, por telefone ou por qualquer outro meio a distância em até 14 dias. O prazo começa no dia da transação ou no dia em que você recebeu a confirmação da transação com as informações obrigatórias, o que ocorrer por último.",
+              "Você pode cancelar uma transação feita pelo site ou por qualquer outro meio a distância em até 14 dias. O prazo começa no dia da transação ou no dia em que você recebeu a confirmação da transação com as informações obrigatórias, o que ocorrer por último.",
               "Para pessoas com deficiência, idosos (65 anos ou mais) e novos imigrantes (nos cinco anos seguintes à imigração), o prazo de cancelamento é de 4 meses, se a transação incluiu uma conversa com a Empresa, inclusive por comunicação eletrônica. Para esse pedido, solicitaremos um documento que comprove o direito.",
-              "O reembolso é feito em até 14 dias após o recebimento do aviso de cancelamento, no mesmo meio de pagamento. Do reembolso é descontada uma taxa de cancelamento de {{cancellationFeePercent}}% do preço da transação ou ₪{{cancellationFeeMaxIls}}, o que for menor. Na medida permitida por lei, também é descontado o pagamento pelo serviço efetivamente prestado até o cancelamento.",
-              "Em um serviço contínuo, você também pode cancelar a qualquer momento mediante aviso. O cancelamento entra em vigor em até 3 dias úteis, e você só é cobrado até lá."
+              "O reembolso é feito em até 14 dias após o recebimento do aviso de cancelamento, no mesmo meio de pagamento. Do reembolso é descontada uma taxa de cancelamento de {{cancellationFeePercent}}% do preço da transação ou ₪{{cancellationFeeMaxIls}}, o que for menor; e, em contrato de serviço contínuo cuja prestação já tenha começado, o consumidor paga a contraprestação proporcional pelo serviço prestado até o cancelamento. Não há taxa de cancelamento quando o cancelamento decorre de defeito no serviço, de sua não prestação ou de descumprimento de nossa parte.",
+              "Uma transação contínua (assinatura) pode ser cancelada a qualquer momento mediante aviso por qualquer das vias da seção 8.4. O vínculo contratual termina em até três dias úteis após a entrega do aviso de cancelamento (seis dias úteis se enviado por carta registrada). Você não será cobrado pelo serviço prestado após a data de término, e o saldo pago pelo período posterior será reembolsado a você."
             ]
           },
           {
@@ -345,6 +373,7 @@
               "Você pode desistir do contrato de serviço em até 14 dias a partir da sua celebração, sem precisar justificar.",
               "Se você pediu expressamente que começássemos a prestar o serviço antes do fim do prazo de desistência, pagará apenas a parte proporcional do serviço prestado até nos notificar do cancelamento. Se o serviço foi integralmente prestado a seu pedido expresso e você reconheceu que, nesse caso, perde o direito de desistência, não poderá mais cancelar.",
               "O reembolso é feito em até 14 dias após o recebimento da sua notificação, no mesmo meio de pagamento e sem taxa.",
+              "Você também pode desistir pelo botão “Desistir do contrato aqui” no site. O botão é exibido de forma destacada e acessível durante todo o prazo de desistência, sem necessidade de entrar em uma conta. No botão, você preenche ou confirma seu nome, a identificação do contrato e o e-mail para receber a confirmação, e depois clica em “Confirmar a desistência”. Sem demora, é enviada a você por e-mail uma confirmação de recebimento da desistência, com o conteúdo do aviso e a data e a hora.",
               "Você pode usar este texto (opcional): “Pela presente comunico que desisto do contrato de prestação do seguinte serviço: ___, contratado em ___. Nome: ___, Endereço: ___, Data: ___.”"
             ]
           },
@@ -357,16 +386,28 @@
           {
             "title": "8.4 Como cancelar",
             "paragraphs": [
-              "Você pode cancelar por qualquer uma destas vias. Informe seu nome, telefone e o número de referência da confirmação de pagamento, ou a data e o valor da transação."
+              "Você pode cancelar por qualquer uma destas vias. Informe seu nome, o e-mail ou o telefone com que se cadastrou, e a data e o valor da transação."
             ],
             "items": [
-              "Pelo formulário de cancelamento no site ({{siteDomain}}/cancel-transaction).",
+              "Pelo formulário de cancelamento de transação no site, que também aparece no rodapé de todas as páginas.",
               "Por e-mail: {{email}}",
               "Por telefone: {{phone}}",
               "Por carta registrada: {{officeAddress}}"
             ],
             "after": [
-              "Confirmamos o recebimento de cada pedido de cancelamento."
+              "Enviamos uma confirmação de recebimento para cada pedido de cancelamento."
+            ]
+          },
+          {
+            "title": "8.5 Interrupção da renovação automática",
+            "paragraphs": [
+              "Se o seu plano é renovado automaticamente, você pode interromper a renovação a qualquer momento, por conta própria, na página de planos do site após entrar na sua conta, sem justificar e sem falar conosco. Depois da interrupção, não serão feitas novas cobranças de renovação, e o plano continua em vigor até o fim do período pago. Você pode retomar a renovação automática antes do fim do período. Interromper a renovação não é cancelar uma transação e não exclui a conta nem os dados. Seus direitos de cancelamento da transação e de reembolso previstos em lei, conforme as seções 8.1 a 8.4, continuam em vigor. Enviaremos a você um e-mail de confirmação da interrupção da renovação."
+            ]
+          },
+          {
+            "title": "8.6 Como o reembolso é feito",
+            "paragraphs": [
+              "Os reembolsos são feitos no mesmo meio de pagamento com que o pagamento foi realizado, por meio do processador de pagamentos. O reembolso é registrado por nós, e o tempo até aparecer na conta do cartão depende do banco e do emissor do cartão. Para cada pedido de reembolso, enviamos a você uma confirmação do recebimento e da realização do reembolso."
             ]
           }
         ]
@@ -454,16 +495,246 @@
     "name": "Nome completo",
     "email": "E-mail",
     "phone": "Número de telefone",
-    "details": "Qual transação cancelar? (número de referência da confirmação de pagamento, data e valor)",
+    "details": "Qual contrato ou transação? (nome do plano, data e valor, ou o número de referência da confirmação de pagamento)",
     "privacyNote": "Os dados são usados apenas para tratar a solicitação de cancelamento, conforme descrito na <privacy>Política de Privacidade</privacy>.",
-    "send": "Enviar solicitação de cancelamento",
-    "sent": "Recebemos sua solicitação de cancelamento. Confirmaremos o recebimento em breve.",
+    "send": "Desistir do contrato aqui",
+    "sent": "Sua desistência foi recebida e registrada em {{time}}. Enviaremos uma confirmação por escrito.",
     "error": "Algo deu errado. Tente novamente ou fale conosco por e-mail ou telefone.",
     "nameRequired": "Informe seu nome completo.",
-    "detailsRequired": "Informe qual transação deseja cancelar."
+    "detailsRequired": "Informe qual transação deseja cancelar.",
+    "confirm": "Confirmar a desistência",
+    "reviewTitle": "Confira seus dados e confirme",
+    "edit": "Editar dados"
   },
   "accessibility": {
     "title": "Declaração de Acessibilidade",
     "body": "A {{brand}} busca tornar este site utilizável pelo maior número possível de pessoas. Priorizamos HTML semântico, navegação por teclado e contraste legível. Contate {{email}} se encontrar uma barreira de acessibilidade."
+  },
+  "trial": {
+    "offerTitle": "Experimente grátis por 14 dias",
+    "offerText": "Sem cartão e sem cobrança. Os 14 dias começam com o primeiro evento das suas câmeras. Ao fim do teste, a conta volta ao plano Basic: nada é apagado e você escolhe quais câmeras continuam ativas.",
+    "offerButton": "Começar o teste gratuito de {{name}}",
+    "startedTitle": "Seu teste gratuito está definido",
+    "startedText": "Os 14 dias começam com o primeiro evento das suas câmeras. Você acompanha os dias restantes no app.",
+    "usedTitle": "O teste gratuito já foi usado",
+    "usedText": "Esta conta já teve seu teste gratuito. Você pode continuar com um pacote pago."
+  },
+  "pay": {
+    "phone": "Número de telefone",
+    "sendCode": "Enviar um código",
+    "code": "Código da mensagem de texto",
+    "changePhone": "Alterar número",
+    "email": "E-mail para o recibo",
+    "billingTitle": "Dados de cobrança",
+    "billingNote": "Estes dados vão ao provedor de pagamento apenas com este pagamento e não são guardados por nós.",
+    "firstName": "Nome",
+    "lastName": "Sobrenome",
+    "mobile": "Celular",
+    "country": "País",
+    "countryChange": "Alterar",
+    "city": "Cidade",
+    "zip": "Código postal",
+    "address": "Endereço completo",
+    "toCard": "Continuar para o pagamento",
+    "cardNumber": "Número do cartão",
+    "expiry": "Validade",
+    "cvc": "Código de segurança",
+    "holder": "Nome no cartão",
+    "pay": "Pagar {{price}}",
+    "paying": "Pagando…",
+    "bankWaiting": "O seu banco pode pedir que aprove o pagamento na aplicação dele. Aprove lá e volte aqui. Não feche esta página nem pague novamente.",
+    "notStarted": "Não foi possível iniciar o pagamento e nada foi cobrado. Tente novamente.",
+    "secure": "Os dados do cartão vão direto para a empresa de pagamento. Nunca os guardamos.",
+    "confirmingTitle": "Confirmando o seu pagamento",
+    "confirmingText": "Um momento, não vai demorar.",
+    "reviewTitle": "Pagamento em análise",
+    "freeTitle": "O plano gratuito foi escolhido",
+    "freeText": "O plano gratuito está ativo na sua conta. Você pode voltar ao aplicativo e conectar uma câmera. Pode mudar para um plano maior a qualquer momento.",
+    "freeCancelsPending": "Escolher o pacote gratuito cancela a sua compra de {{name}} que não foi concluída.",
+    "reviewSlowText": "A confirmação está demorando mais que o normal. Nada se perde: se você foi cobrado, sua assinatura é ativada assim que o provedor confirmar. Você pode fechar esta janela, e o status é atualizado sem ela. Se continuar, entre em contato e vamos verificar.",
+    "reviewText": "Aguardamos a confirmação do provedor de pagamento. Esta página é atualizada automaticamente quando ela chegar.",
+    "contactSupport": "Falar com o suporte",
+    "successTitle": "Sua assinatura está ativa!",
+    "successText": "Pagamento recebido. Boas-vindas à Sentra AI.",
+    "manage": "Gerenciar sua assinatura",
+    "subscribedTitle": "Você já tem uma assinatura ativa",
+    "subscribedText": "Nenhuma cobrança adicional foi feita.",
+    "suspendedTitle": "Não podemos concluir esta compra",
+    "suspendedText": "Sua conta de cobrança está suspensa. Entre em contato e vamos ajudar.",
+    "authTitle": "Verificação não concluída",
+    "authText": "Não foi possível concluir a verificação do cartão. Você pode tentar novamente.",
+    "authAction": "Tentar novamente",
+    "declinedTitle": "Pagamento não aprovado",
+    "declinedText": "O emissor do cartão não aprovou a transação. Você pode tentar outra forma de pagamento.",
+    "declinedAction": "Atualizar forma de pagamento",
+    "openTitle": "O pagamento ainda não foi concluído",
+    "openText": "Não temos registo de nenhum pagamento. Se não pagou, pode abrir um novo a partir das {{time}}.",
+    "uncheckedTitle": "Não é possível verificar o estado do pagamento agora",
+    "uncheckedText": "Para evitar uma cobrança dupla, não é possível fazer outro pagamento nesta fase. Tente novamente mais tarde.",
+    "failedTitle": "O pagamento não foi efetuado",
+    "failedText": "Pode tentar novamente ou usar outro método de pagamento.",
+    "failedAction": "Tentar novamente",
+    "startTitle": "Não foi possível iniciar o pagamento",
+    "startText": "Ocorreu um problema temporário. Você pode tentar novamente em instantes.",
+    "startAction": "Tentar novamente",
+    "notCharged": "Você não foi cobrado",
+    "tryAgain": "Tentar novamente",
+    "backToApp": "Voltar ao aplicativo",
+    "active": "Você tem uma assinatura ativa",
+    "until": "Válido até {{date}}",
+    "nextBillingOn": "Próxima cobrança em {{date}}",
+    "payBy": "Pague até {{date}} para manter o serviço",
+    "pendingTitle": "Uma compra de {{name}} não foi concluída",
+    "pending": {
+      "NOT_STARTED": "Nenhum pagamento foi feito ainda. Nada foi cobrado.",
+      "AWAITING": "O pagamento está sendo verificado. Não é preciso pagar de novo.",
+      "FAILED": "O último pagamento não foi concluído. Nada foi cobrado."
+    },
+    "pendingContinue": "Continuar o pagamento",
+    "pendingRetry": "Tentar novamente",
+    "loadFailed": "O formulário do cartão não carregou. Atualize a página.",
+    "bySms": "Telefone",
+    "byEmail": "E-mail",
+    "emailAddress": "Endereço de e-mail",
+    "password": "Senha",
+    "signIn": "Entrar",
+    "usePassword": "Entrar com senha",
+    "useCode": "Enviar um código por e-mail",
+    "emailCode": "Código do e-mail",
+    "changeEmail": "Alterar e-mail",
+    "wrongDetails": "Não confere. Verifique e tente novamente.",
+    "useEmailAccount": "Este número pertence a uma conta que entra com e-mail. Entre com seu e-mail.",
+    "wrongPassword": "E-mail ou senha incorretos.",
+    "failed": "Algo deu errado. Tente novamente em instantes.",
+    "tooMany": "Muitas tentativas. Aguarde alguns minutos.",
+    "choose": "Escolher",
+    "signOut": "Sair",
+    "switchTitle": "Você já está conectado",
+    "switchText": "Este link vem do app e conecta outra conta. Mude para ela ou continue conectado como está.",
+    "switchConfirm": "Mudar para a conta do app",
+    "switchKeep": "Continuar conectado como estou",
+    "close": "Fechar",
+    "documentsOutdated": "Os termos foram atualizados enquanto esta página estava aberta. Recarregue a página, leia-os novamente e confirme.",
+    "reloadPage": "Recarregar a página",
+    "preparing": "Abrindo um pagamento seguro…",
+    "profile": "Minha conta",
+    "myPackage": "Meu plano",
+    "noPackage": "Ainda sem plano",
+    "payment": "Pagamento",
+    "toContinue": "Para continuar para o pagamento",
+    "cardDetails": "Dados do cartão",
+    "codeBySms": "Enviaremos um código de uso único por SMS",
+    "codeByEmail": "Enviaremos um código de uso único por e-mail",
+    "activeBadge": "Ativo",
+    "packages": "Planos",
+    "help": "Ajuda e suporte"
+  },
+  "plan": {
+    "title": "Mudar de plano",
+    "payNow": "Pagar agora",
+    "startsOn": "Começa em",
+    "newMonthly": "A cada mês seguinte",
+    "newYearly": "A cada ano seguinte",
+    "nextBilling": "Próxima data de cobrança",
+    "capacityNote": "Seu novo limite de câmeras vale a partir de agora. Nada é cobrado, e seu preço e data de cobrança não mudam.",
+    "upgradeNote": "Você paga a diferença de preço pelo restante deste período de cobrança. Seu novo limite de câmeras vale assim que o pagamento for confirmado. Sua data de cobrança não muda.",
+    "downgradeNote": "Seu plano atual continua até {{date}}. Nada é cobrado agora e o período atual não é reembolsado.",
+    "overLimit": "Você tem {{used}} câmeras, mais que as {{limit}} deste plano. Nenhuma câmera é removida, mas você não pode adicionar mais até ficar abaixo do limite.",
+    "confirmUpgrade": "Confirmar e pagar",
+    "confirmDowngrade": "Confirmar a mudança",
+    "scheduled": "Agendado: {{name}} a partir de {{date}}, {{price}}",
+    "cycleChangeNote": "Seu plano atual, seu preço e seu limite de câmeras continuam até {{date}}. Nada é cobrado agora. Nessa data o novo plano começa e seu preço é cobrado pelo próprio período de cobrança, se o pagamento for concluído. Você pode cancelar a mudança antes disso.",
+    "keepCurrent": "Manter meu plano atual",
+    "failed": "Não foi possível concluir. Nada foi alterado ou cobrado.",
+    "unavailable": "A mudança de plano não está disponível no momento.",
+    "inProgress": "Já há um pagamento aberto para esta mudança. Tente novamente em alguns minutos.",
+    "scheduledDone": "A mudança está agendada"
+  },
+  "recurringTerms": {
+    "title": "Condições da cobrança recorrente",
+    "lastUpdated": "Última atualização: 9 de dezembro de 2026",
+    "intro": "Estas condições se aplicam a um plano que é renovado automaticamente e são exibidas separadamente dos termos de uso gerais.",
+    "sections": [
+      {
+        "title": "1. O serviço e o preço",
+        "paragraphs": [
+          "A descrição do plano e do que ele inclui, o preço, a moeda e o ciclo de cobrança são exibidos na página de pagamento antes do pagamento."
+        ]
+      },
+      {
+        "title": "2. Datas de cobrança",
+        "paragraphs": [
+          "A primeira cobrança é feita na data do pagamento. Cada cobrança recorrente é feita na data em que começa o período seguinte, uma vez por mês ou uma vez por ano, conforme o plano, e a data da próxima cobrança é exibida na página de pagamento e na confirmação de pagamento."
+        ]
+      },
+      {
+        "title": "3. Como o meio de pagamento é usado",
+        "paragraphs": [
+          "O meio de pagamento é armazenado no processador de pagamentos como token, e nós o cobraremos somente no valor, no ciclo e nas datas que você aprovou, sem que você precise estar presente em cada cobrança."
+        ]
+      },
+      {
+        "title": "4. Duração do consentimento",
+        "paragraphs": [
+          "O consentimento vale até que você interrompa a renovação ou até que a assinatura termine."
+        ]
+      },
+      {
+        "title": "5. Cancelamento e reembolsos",
+        "paragraphs": [
+          "Você pode interromper a renovação a qualquer momento na página de planos. O cancelamento de transação e os reembolsos estão descritos na política de cancelamento e reembolsos."
+        ]
+      },
+      {
+        "title": "6. Avisos",
+        "paragraphs": [
+          "Enviaremos a você um e-mail antes de cada cobrança, com pelo menos 7 dias de antecedência, informando o valor, a data e como cancelar."
+        ]
+      },
+      {
+        "title": "7. Confirmação",
+        "paragraphs": [
+          "Após o pagamento, enviaremos a você um e-mail com uma cópia destas condições, a data de início da assinatura, o valor, o ciclo de cobrança, os quatro últimos dígitos do cartão e um link para interromper a renovação."
+        ]
+      },
+      {
+        "title": "8. Quem cobra",
+        "paragraphs": [
+          "O nome da empresa, o número da empresa, a sede registrada e o escritório efetivo constam na seção 1 dos termos de uso e no rodapé, e os dados de contato estão na página de suporte."
+        ]
+      }
+    ]
+  },
+  "consent": {
+    "text": "Autorizo uma cobrança recorrente no meu cartão de crédito no valor de {{amount}} {{cycle}}. A cobrança é renovada até que eu interrompa a renovação, o que posso fazer a qualquer momento na página de planos.",
+    "eachMonth": "a cada mês",
+    "eachYear": "a cada ano",
+    "read": "Li e concordo com:",
+    "terms": "Termos de Uso e Pagamento",
+    "recurring": "Condições da cobrança recorrente",
+    "cancellation": "Política de cancelamento e reembolsos",
+    "privacy": "Política de Privacidade",
+    "cardNote": "O número completo do cartão e o código de segurança não chegam até nós e não são armazenados por nós."
+  },
+  "renewal": {
+    "stop": "Interromper a renovação automática",
+    "resume": "Retomar a renovação automática",
+    "resumeTitle": "Retomar a renovação automática",
+    "resumeText": "O plano voltará a ser renovado ao final do período pago e será cobrado no seu meio de pagamento salvo, até que você o interrompa. Confirme o consentimento abaixo.",
+    "resumeConfirm": "Retomar a renovação"
+  },
+  "extra": {
+    "title": "Câmeras adicionais",
+    "perExtra": "{{price}} por câmera adicional, {{cycle}}",
+    "total": "Total: {{price}} {{cycle}}",
+    "withCameras": "até {{cameras}} câmeras",
+    "more": "Mais uma câmera adicional",
+    "fewer": "Uma câmera adicional a menos",
+    "ceiling": "Até {{max}} câmeras adicionais",
+    "trialNote": "O teste gratuito inclui as câmeras adicionais escolhidas, sem cobrança.",
+    "trialNoCeiling": "O teste gratuito não pode incluir câmeras adicionais neste pacote. Defina as câmeras adicionais como 0 para iniciar o teste.",
+    "current": "Câmeras adicionais: {{count}}",
+    "scheduled": "A partir da próxima renovação: {{count}} câmeras adicionais",
+    "change": "Alterar o número de câmeras adicionais"
   }
 }
