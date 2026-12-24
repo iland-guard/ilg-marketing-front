@@ -7,6 +7,33 @@ export type Profile = {
   phone?: string
 }
 
+/** What the header shows of who is signed in: the name and contact the server gave with the session, nothing secret. */
+const PROFILE_KEY = 'sentra_billing_profile'
+
+export const readBillingProfile = (): Profile | null => {
+  try {
+    return JSON.parse(localStorage.getItem(PROFILE_KEY) ?? 'null') as Profile | null
+  } catch {
+    return null
+  }
+}
+
+export const forgetBillingProfile = () => {
+  try {
+    localStorage.removeItem(PROFILE_KEY)
+  } catch {
+    // No storage: nothing was kept.
+  }
+}
+
+const rememberBillingProfile = (profile: Profile) => {
+  try {
+    localStorage.setItem(PROFILE_KEY, JSON.stringify(profile))
+  } catch {
+    // No storage: the header just shows no name.
+  }
+}
+
 export type BillingStatus = {
   suspendedByStaff: boolean
   billingCountry: string | null
@@ -173,10 +200,16 @@ export async function signInWithPassword(
 
 /** Signed in already in the app: its one-time code becomes a billing session. */
 export async function exchangeHandoff(code: string): Promise<string> {
-  const res = await request<{ sessionToken: string }>(
-    '/billing/handoff/exchange',
-    { body: { code } },
-  )
+  const res = await request<{
+    sessionToken: string
+    account?: { name?: string | null; email?: string | null; phone?: string | null }
+  }>('/billing/handoff/exchange', { body: { code } })
+  // The name and contact come with the session: the header shows them without any wider permission.
+  rememberBillingProfile({
+    displayName: res.account?.name ?? undefined,
+    email: res.account?.email ?? undefined,
+    phone: res.account?.phone ?? undefined,
+  })
   return `BillingSession ${res.sessionToken}`
 }
 

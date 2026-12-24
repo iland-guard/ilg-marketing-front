@@ -1,7 +1,7 @@
 // Run with: node --test src/api/billing.test.ts
 import assert from 'node:assert/strict'
 import { afterEach, describe, it } from 'node:test'
-import { endBillingSession, signInWithPassword } from './billing.ts'
+import { endBillingSession, exchangeHandoff, forgetBillingProfile, readBillingProfile, signInWithPassword } from './billing.ts'
 
 const realFetch = globalThis.fetch
 
@@ -18,6 +18,28 @@ function fakeBackend(answers: Record<string, unknown>) {
 
 afterEach(() => {
   globalThis.fetch = realFetch
+})
+
+describe('the name shown after a sign-in', () => {
+  it('comes with the session, holds no token, and is forgotten on sign-out', async () => {
+    const stored = new Map<string, string>()
+    ;(globalThis as { localStorage?: unknown }).localStorage = {
+      getItem: (key: string) => stored.get(key) ?? null,
+      setItem: (key: string, value: string) => void stored.set(key, value),
+      removeItem: (key: string) => void stored.delete(key),
+    }
+    fakeBackend({
+      '/billing/handoff/exchange': { sessionToken: 'limited-session', account: { name: 'Dana', email: null, phone: '+15551234' } },
+    })
+
+    await exchangeHandoff('one-time')
+
+    assert.deepEqual(readBillingProfile(), { displayName: 'Dana', phone: '+15551234' })
+    assert.ok(![...stored.values()].some((value) => value.includes('limited-session')))
+    forgetBillingProfile()
+    assert.equal(readBillingProfile(), null)
+    delete (globalThis as { localStorage?: unknown }).localStorage
+  })
 })
 
 describe('signing in on the website', () => {

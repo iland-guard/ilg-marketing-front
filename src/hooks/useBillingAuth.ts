@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import { forgetBillingProfile } from '../api/billing'
 
 const KEY = 'sentra_billing_auth'
 const CHANGED = 'sentra-billing-auth'
@@ -6,7 +7,10 @@ const CHANGED = 'sentra-billing-auth'
 /** Who is signed in for payments; the header and the packages page share it. */
 export function setBillingAuth(value: string | null) {
   if (value) localStorage.setItem(KEY, value)
-  else localStorage.removeItem(KEY)
+  else {
+    localStorage.removeItem(KEY)
+    forgetBillingProfile()
+  }
   window.dispatchEvent(new Event(CHANGED))
 }
 

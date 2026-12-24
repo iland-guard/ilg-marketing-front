@@ -6,6 +6,7 @@ import {
   fetchBillingStatus,
   endBillingSession,
   fetchProfile,
+  readBillingProfile,
   type BillingStatus,
   type Profile,
 } from '../api/billing'
@@ -89,7 +90,8 @@ function ProfileDetails({
   onSignOut: () => void
 }) {
   const { t, i18n } = useTranslation()
-  const [profile, setProfile] = useState<Profile | null>(null)
+  // The session brings the name and contact; a full sign-in's own profile read replaces them when it works.
+  const [profile, setProfile] = useState<Profile | null>(readBillingProfile)
   const [status, setStatus] = useState<BillingStatus | null>(null)
 
   useEffect(() => {
