@@ -114,6 +114,9 @@ export type CheckoutOpened =
   | { mode: 'HOSTED'; transactionId: string; paymentUrl: string }
   | (InPageCheckout & { mode: 'IN_PAGE' })
 
+/** The phone belongs to an account that signs in by email: the site does not open another one. */
+export const ACCOUNT_CHOICE_REQUIRED = 'ACCOUNT_CHOICE_REQUIRED'
+
 export class BillingError extends Error {
   status: number
   code?: string
@@ -154,10 +157,13 @@ export async function verifyPhoneCode(
   code: string,
   session: string,
 ): Promise<string> {
-  const res = await request<{ tokens: { accessToken: string } }>(
+  // With the flag the server answers "a choice is needed" for a phone that an email account also holds, instead of
+  // opening a second, empty account the customer would then pay on. The site has no such choice: it asks for email.
+  const res = await request<{ tokens: { accessToken: string }; accountChoiceRequired?: boolean }>(
     '/mobile-auth/verify-otp',
-    { body: { phone, code, session } },
+    { body: { phone, code, session, supportsAccountChoice: true } },
   )
+  if (res.accountChoiceRequired) throw new BillingError(409, ACCOUNT_CHOICE_REQUIRED)
   return billingSessionFrom(`Bearer ${res.tokens.accessToken}`)
 }
 

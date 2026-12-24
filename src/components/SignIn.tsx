@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import {
+  ACCOUNT_CHOICE_REQUIRED,
   BillingError,
   sendEmailCode,
   sendPhoneCode,
@@ -52,7 +53,9 @@ export function SignIn({ onSignedIn }: { onSignedIn: (auth: string) => void }) {
     } catch (cause) {
       const status = cause instanceof BillingError ? cause.status : 0
       setError(
-        status === 429
+        cause instanceof BillingError && cause.code === ACCOUNT_CHOICE_REQUIRED
+          ? t('pay.useEmailAccount')
+          : status === 429
           ? t('pay.tooMany')
           : status >= 400 && status < 500
             ? t(usesPassword ? 'pay.wrongPassword' : 'pay.wrongDetails')

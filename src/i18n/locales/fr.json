@@ -602,6 +602,7 @@
     "emailCode": "Code reçu par e-mail",
     "changeEmail": "Changer d'e-mail",
     "wrongDetails": "Cela ne correspond pas. Vérifiez et réessayez.",
+    "useEmailAccount": "Ce numéro appartient à un compte qui se connecte par e-mail. Connectez-vous par e-mail.",
     "wrongPassword": "E-mail ou mot de passe incorrect.",
     "failed": "Une erreur est survenue. Veuillez réessayer dans un instant.",
     "tooMany": "Trop de tentatives. Patientez quelques minutes.",

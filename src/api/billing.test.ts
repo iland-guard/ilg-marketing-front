@@ -1,7 +1,7 @@
 // Run with: node --test src/api/billing.test.ts
 import assert from 'node:assert/strict'
 import { afterEach, describe, it } from 'node:test'
-import { endBillingSession, exchangeHandoff, forgetBillingProfile, readBillingProfile, signInWithPassword } from './billing.ts'
+import { ACCOUNT_CHOICE_REQUIRED, BillingError, endBillingSession, exchangeHandoff, forgetBillingProfile, readBillingProfile, signInWithPassword, verifyPhoneCode } from './billing.ts'
 
 const realFetch = globalThis.fetch
 
@@ -67,5 +67,21 @@ describe('signing in on the website', () => {
       throw new Error('offline')
     }) as never
     await assert.doesNotReject(endBillingSession('BillingSession limited-session'))
+  })
+})
+
+describe('signing in on the website by phone', () => {
+  it('asks the server to offer the account choice, and opens no second account when it is needed', async () => {
+    let sent: Record<string, unknown> = {}
+    globalThis.fetch = (async (_url: string, init: { body?: string }) => {
+      sent = JSON.parse(init.body ?? '{}')
+      return { ok: true, status: 200, json: async () => ({ accountChoiceRequired: true, tokens: { accessToken: 'x' } }) }
+    }) as never
+
+    await assert.rejects(
+      () => verifyPhoneCode('+972501234567', '123456', 'session'),
+      (error: unknown) => error instanceof BillingError && error.code === ACCOUNT_CHOICE_REQUIRED,
+    )
+    assert.equal(sent.supportsAccountChoice, true)
   })
 })
