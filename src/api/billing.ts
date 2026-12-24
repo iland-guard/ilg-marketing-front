@@ -1,5 +1,5 @@
-import { BACKEND_URL } from '../constants/backend'
-import type { PackageList, PublicPackage } from './packages'
+import { BACKEND_URL } from '../constants/backend.ts'
+import type { PackageList, PublicPackage } from './packages.ts'
 
 export type Profile = {
   displayName?: string
@@ -131,7 +131,16 @@ export async function verifyPhoneCode(
     '/mobile-auth/verify-otp',
     { body: { phone, code, session } },
   )
-  return `Bearer ${res.tokens.accessToken}`
+  return billingSessionFrom(`Bearer ${res.tokens.accessToken}`)
+}
+
+/**
+ * The full sign-in token is only used here, once, and never kept: the server turns it into the same limited billing
+ * session the app hands over (it reaches the billing routes only), so the site holds nothing that opens the account.
+ */
+async function billingSessionFrom(fullAuth: string): Promise<string> {
+  const { code } = await request<{ code: string }>('/billing/me/web-handoff', { auth: fullAuth, body: {} })
+  return exchangeHandoff(code)
 }
 
 export const sendEmailCode = (email: string) =>
@@ -149,7 +158,7 @@ export async function verifyEmailCode(
   const res = await request<Tokens>('/mobile-auth/verify-email-otp', {
     body: { email, code, session },
   })
-  return `Bearer ${res.tokens.accessToken}`
+  return billingSessionFrom(`Bearer ${res.tokens.accessToken}`)
 }
 
 export async function signInWithPassword(
@@ -159,7 +168,7 @@ export async function signInWithPassword(
   const res = await request<Tokens>('/mobile-auth/login', {
     body: { email, password },
   })
-  return `Bearer ${res.tokens.accessToken}`
+  return billingSessionFrom(`Bearer ${res.tokens.accessToken}`)
 }
 
 /** Signed in already in the app: its one-time code becomes a billing session. */
@@ -170,6 +179,10 @@ export async function exchangeHandoff(code: string): Promise<string> {
   )
   return `BillingSession ${res.sessionToken}`
 }
+
+/** Signing out ends the session on the server too, so a copy of the token stops working. Best effort: the page signs out anyway. */
+export const endBillingSession = (auth: string) =>
+  request<unknown>('/billing/handoff/end', { auth, body: {} }).catch(() => undefined)
 
 export const fetchProfile = (auth: string) =>
   request<Profile>('/customers/me', { auth })

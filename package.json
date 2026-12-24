@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build && node scripts/generate-app-links.mjs",
     "lint": "oxlint",
-    "test": "node --test src/utils/paymentRecovery.test.ts src/i18n/locales.test.ts",
+    "test": "node --test src/utils/paymentRecovery.test.ts src/i18n/locales.test.ts src/api/billing.test.ts",
     "test:browser": "node --test --test-concurrency=1 scripts/payment-recovery.browser.test.mjs scripts/payment-consent.browser.test.mjs",
     "preview": "vite preview"
   },

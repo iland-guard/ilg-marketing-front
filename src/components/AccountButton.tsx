@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight, User } from 'lucide-react'
 import {
   BillingError,
   fetchBillingStatus,
+  endBillingSession,
   fetchProfile,
   type BillingStatus,
   type Profile,
@@ -59,6 +60,7 @@ export function AccountButton({ lang }: { lang: string }) {
               auth={auth}
               lang={lang}
               onSignOut={() => {
+                void endBillingSession(auth)
                 setBillingAuth(null)
                 setOpen(false)
               }}
