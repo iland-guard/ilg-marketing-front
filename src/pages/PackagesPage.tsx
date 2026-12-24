@@ -251,7 +251,15 @@ export function PackagesPage() {
   const upgradeShown = upgrading && checkout && upgradeTerms?.transactionId === checkout.transactionId ? upgradeTerms : null
   // A purchase waiting for its payment keeps its quantity on the server: after a refresh or a return from the
   // payment page the page starts from that, never from nothing (a retry would buy too few cameras).
-  const pendingExtra = (packageId: string) => (status?.pending?.package.id === packageId ? (status.pending.extraCameras ?? 0) : 0)
+  // A lapsed subscription is paid again with the extra cameras it is due at: the page starts from them and sends them
+  // always (also 0), so what is shown, consented to and charged is the same.
+  const lapsedSubscription = status?.current?.canRenew ? status.current : null
+  const pendingExtra = (packageId: string) =>
+    status?.pending?.package.id === packageId
+      ? (status.pending.extraCameras ?? 0)
+      : lapsedSubscription?.package.id === packageId
+        ? (lapsedSubscription.extraCameras ?? 0)
+        : 0
   const pending = status?.pending
   useEffect(() => {
     if (!pending || chosenId !== pending.package.id || extraChosen.current) return
@@ -301,7 +309,7 @@ export function PackagesPage() {
       opening.current = packageId
       openCheckout(auth, {
         packageId,
-        ...(extra > 0 ? { extraCameras: extra } : {}),
+        ...(extra > 0 || lapsedSubscription?.package.id === packageId ? { extraCameras: extra } : {}),
         // The language the consent and the documents were shown in: kept with the consent record.
         language: lang ?? 'en',
         recurringConsent: agreed,
@@ -318,7 +326,7 @@ export function PackagesPage() {
         },
       )
     },
-    [auth, agreed, documentsVersion, extra, fail, lang, startCheckout],
+    [auth, agreed, documentsVersion, extra, fail, lang, lapsedSubscription?.package.id, startCheckout],
   )
 
   /** The free package: no card, one request, only after the customer pressed the button (it replaces an unpaid purchase). */
