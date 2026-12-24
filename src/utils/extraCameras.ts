@@ -15,3 +15,15 @@ export const termsWithExtra = (pkg: PublicPackage, extra: number) => {
     priceCents: pkg.priceCents + n * (pkg.extraCameraPriceCents ?? 0),
   }
 }
+
+/**
+ * What a lapsed subscription is paid with: the package its renewal is due at (a scheduled change counts) and the extra
+ * cameras it is due at, as the server reports them. Anything else chosen is shown as it is.
+ */
+export const dueRenewalTerms = (
+  chosen: PublicPackage,
+  lapsed: { package: { id: string }; nextRenewal?: { package: PublicPackage; extraCameras: number } } | null | undefined,
+): { shown: PublicPackage; extraCameras: number | null } =>
+  lapsed && lapsed.package.id === chosen.id && lapsed.nextRenewal
+    ? { shown: { ...chosen, ...lapsed.nextRenewal.package, id: chosen.id }, extraCameras: lapsed.nextRenewal.extraCameras }
+    : { shown: chosen, extraCameras: null }

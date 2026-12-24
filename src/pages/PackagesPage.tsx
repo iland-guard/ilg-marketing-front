@@ -30,7 +30,7 @@ import { RecurringConsent } from '../components/RecurringConsent'
 import { PayStatus } from '../components/PayStatus'
 import { PlanChange } from '../components/PlanChange'
 import { ExtraCamerasPicker } from '../components/ExtraCamerasPicker'
-import { allowsExtraCameras, termsWithExtra } from '../utils/extraCameras'
+import { allowsExtraCameras, dueRenewalTerms, termsWithExtra } from '../utils/extraCameras'
 import { Sheet } from '../components/Sheet'
 import { SignIn } from '../components/SignIn'
 import { setBillingAuth, useBillingAuth } from '../hooks/useBillingAuth'
@@ -246,7 +246,9 @@ export function PackagesPage() {
   const hasFeatured = list.some((p) => p.isHighlighted === true)
   const chosen = list.find((p) => p.id === chosenId) ?? null
   // What the chosen package comes to with the cameras added (a preview; the server prices the payment).
-  const chosenTerms = chosen ? termsWithExtra(chosen, extra) : null
+  // A lapsed subscription pays what its renewal is due at (a scheduled package or cycle included): that is what is shown.
+  const shown = chosen ? dueRenewalTerms(chosen, status?.current?.canRenew ? status.current : null).shown : null
+  const chosenTerms = shown ? termsWithExtra(shown, extra) : null
   // Paying an upgrade: the sheet shows the new plan's real price and quota, and what is due now apart from them.
   const upgradeShown = upgrading && checkout && upgradeTerms?.transactionId === checkout.transactionId ? upgradeTerms : null
   // A purchase waiting for its payment keeps its quantity on the server: after a refresh or a return from the
@@ -258,7 +260,7 @@ export function PackagesPage() {
     status?.pending?.package.id === packageId
       ? (status.pending.extraCameras ?? 0)
       : lapsedSubscription?.package.id === packageId
-        ? (lapsedSubscription.extraCameras ?? 0)
+        ? (lapsedSubscription.nextRenewal?.extraCameras ?? lapsedSubscription.extraCameras ?? 0)
         : 0
   const pending = status?.pending
   useEffect(() => {
@@ -917,11 +919,11 @@ export function PackagesPage() {
             <>
               <div className="mb-4 flex items-center justify-between gap-3 rounded-2xl bg-[#151f35] p-3.5">
                 <span>
-                  <span className="block font-semibold">{chosen.name}</span>
+                  <span className="block font-semibold">{(shown ?? chosen).name}</span>
                   <span className="block text-xs text-sentra-muted">
-                    {t(chosen.billingCycle === 'YEARLY' ? 'pricing.perYear' : 'pricing.perMonth')}
+                    {t((shown ?? chosen).billingCycle === 'YEARLY' ? 'pricing.perYear' : 'pricing.perMonth')}
                     {' · '}
-                    {t('pricing.upTo', { cameras: upgradeShown?.maxCameras ?? chosenTerms?.maxCameras ?? chosen.maxCameras })}
+                    {t('pricing.upTo', { cameras: upgradeShown?.maxCameras ?? chosenTerms?.maxCameras ?? (shown ?? chosen).maxCameras })}
                   </span>
                   {upgradeShown && checkout && (
                     <span className="block text-xs text-sentra-muted">
@@ -932,12 +934,12 @@ export function PackagesPage() {
                 <span className="text-2xl font-bold whitespace-nowrap">
                   {chosen.priceCents === 0
                     ? t('pricing.free')
-                    : price(upgradeShown?.priceCents ?? chosenTerms?.priceCents ?? chosen.priceCents, chosen.currency)}
+                    : price(upgradeShown?.priceCents ?? chosenTerms?.priceCents ?? (shown ?? chosen).priceCents, (shown ?? chosen).currency)}
                 </span>
               </div>
-              {allowsExtraCameras(chosen) && !checkout && (
+              {allowsExtraCameras(shown ?? chosen) && !checkout && (
                 <ExtraCamerasPicker
-                  pkg={chosen}
+                  pkg={shown ?? chosen}
                   value={extra}
                   onChange={(value) => ((extraChosen.current = true), setExtra(value))}
                   price={price}
@@ -1012,8 +1014,8 @@ export function PackagesPage() {
                       <RecurringConsent
                         checked={agreed}
                         onChange={setAgreed}
-                        amount={price(chosenTerms?.priceCents ?? chosen.priceCents, chosen.currency)}
-                        cycle={chosen.billingCycle}
+                        amount={price(chosenTerms?.priceCents ?? (shown ?? chosen).priceCents, (shown ?? chosen).currency)}
+                        cycle={(shown ?? chosen).billingCycle}
                       />
                     ) : undefined
                   }
