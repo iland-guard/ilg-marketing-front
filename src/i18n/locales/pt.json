@@ -531,6 +531,7 @@
     "lastName": "Sobrenome",
     "mobile": "Celular",
     "country": "País",
+    "countryChange": "Alterar",
     "city": "Cidade",
     "zip": "Código postal",
     "address": "Endereço completo",

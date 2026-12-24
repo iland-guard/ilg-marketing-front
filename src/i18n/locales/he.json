@@ -532,6 +532,7 @@
     "lastName": "שם משפחה",
     "mobile": "נייד",
     "country": "מדינה",
+    "countryChange": "שינוי",
     "city": "עיר",
     "zip": "מיקוד",
     "address": "כתובת מלאה",

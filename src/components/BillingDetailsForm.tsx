@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { CountrySelect } from './CountrySelect'
+import { countryFromTimeZone } from '../utils/countryFromTimeZone'
 import type { BillingDetails } from '../api/billing'
 
 export type BillingDetailsValues = Required<Pick<BillingDetails, 'firstName' | 'lastName'>> & {
@@ -37,12 +38,14 @@ export function BillingDetailsForm({
   consentMissing,
   onSubmit,
 }: Props) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const [changingCountry, setChangingCountry] = useState(false)
   const [values, setValues] = useState<BillingDetailsValues>(() => ({
     firstName: prefill?.firstName ?? '',
     lastName: prefill?.lastName ?? '',
-    // Never guessed: the one the customer chose, or the one on record.
-    country: fallbackCountry,
+    // The one the customer chose or the account holds; otherwise a suggestion from the time zone, shown
+    // to the customer, who can change it.
+    country: fallbackCountry || countryFromTimeZone() || '',
     email: needsEmail ? '' : undefined,
   }))
 
@@ -84,19 +87,38 @@ export function BillingDetailsForm({
       </div>
       {needsEmail &&
         field('email', t('pay.email'), { type: 'email', dir: 'ltr', autoComplete: 'email', maxLength: 254 })}
-      <label className="block">
-        <span className="sentra-label">{t('pay.country')}</span>
-        <CountrySelect
-          value={values.country}
-          onChange={(country) => {
-            setValues((current) => ({ ...current, country }))
-            onCountryChange?.(country)
-          }}
-          label={t('pay.country')}
-          placeholder={t('pricing.chooseCountry')}
-          disabled={countryLocked}
-        />
-      </label>
+      {values.country && !changingCountry ? (
+        <div className="flex items-center justify-between gap-3 text-sm">
+          <span>
+            <span className="text-sentra-muted">{t('pay.country')}: </span>
+            {new Intl.DisplayNames([i18n.language], { type: 'region' }).of(values.country) ?? values.country}
+          </span>
+          {!countryLocked && (
+            <button
+              type="button"
+              onClick={() => setChangingCountry(true)}
+              className="cursor-pointer text-sentra-blue-2 underline underline-offset-4"
+            >
+              {t('pay.countryChange')}
+            </button>
+          )}
+        </div>
+      ) : (
+        <label className="block">
+          <span className="sentra-label">{t('pay.country')}</span>
+          <CountrySelect
+            value={values.country}
+            onChange={(country) => {
+              setValues((current) => ({ ...current, country }))
+              onCountryChange?.(country)
+              setChangingCountry(false)
+            }}
+            label={t('pay.country')}
+            placeholder={t('pricing.chooseCountry')}
+            disabled={countryLocked}
+          />
+        </label>
+      )}
       <p className="text-xs text-sentra-muted">{t('pay.billingNote')}</p>
       {consent}
       <button type="submit" disabled={busy || consentMissing} className="sentra-btn-primary h-12 w-full disabled:opacity-60">

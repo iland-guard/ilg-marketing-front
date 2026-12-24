@@ -532,6 +532,7 @@
     "lastName": "Last name",
     "mobile": "Mobile",
     "country": "Country",
+    "countryChange": "Change",
     "city": "City",
     "zip": "Postal code",
     "address": "Full address",

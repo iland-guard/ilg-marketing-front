@@ -531,6 +531,7 @@
     "lastName": "Nachname",
     "mobile": "Mobilnummer",
     "country": "Land",
+    "countryChange": "Ändern",
     "city": "Stadt",
     "zip": "Postleitzahl",
     "address": "Vollständige Adresse",
