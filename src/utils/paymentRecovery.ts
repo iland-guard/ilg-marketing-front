@@ -4,7 +4,14 @@
  * always asked from the server, never taken from the browser, and no card-script session is stored.
  */
 
-export type OpenPayment = { transactionId: string; packageId: string; upgrading: boolean; maxCameras: number | null }
+/** `renewsAfter`: for a renewal, the end of the period that was running; success needs a later one (the period bought). */
+export type OpenPayment = {
+  transactionId: string
+  packageId: string
+  upgrading: boolean
+  maxCameras: number | null
+  renewsAfter?: string
+}
 /** `EXPIRED`: the payment's window closed with no answer (nothing is said about a charge); `NOT_PAID`: a verified refusal or failure. */
 export type PaymentState = 'PAID' | 'PENDING' | 'NOT_PAID' | 'EXPIRED'
 
@@ -20,6 +27,7 @@ export const rememberOpenPayment = (store: Store, payment: OpenPayment) =>
       packageId: payment.packageId,
       upgrading: payment.upgrading,
       maxCameras: payment.maxCameras,
+      renewsAfter: payment.renewsAfter,
     }),
   )
 
@@ -34,6 +42,7 @@ export const readOpenPayment = (store: Store): OpenPayment | null => {
           packageId: value.packageId,
           upgrading: value.upgrading === true,
           maxCameras: typeof value.maxCameras === 'number' ? value.maxCameras : null,
+          renewsAfter: typeof value.renewsAfter === 'string' ? value.renewsAfter : undefined,
         }
       : null
   } catch {

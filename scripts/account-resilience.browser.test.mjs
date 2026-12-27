@@ -56,6 +56,23 @@ describe('the packages page when things go wrong (real Chrome, mocked backend)',
     assert.ok(await page.waitText('Your subscription is active'))
   })
 
+  scenario('a renewal is "active" only when the period moved on: a renewed-looking account with the same period end is not enough', async (page) => {
+    page.server.me = { suspendedByStaff: false, billingCountry: 'IL', needsEmail: false, current: lapsed() }
+    await page.goto(`${ctx.site}/en/packages`)
+    assert.ok(await page.waitText('Cameras 4'))
+    await remember(page, { renewsAfter: '2026-12-01T00:00:00.000Z' })
+    page.server.status = 'PAID'
+    // The subscription looks in force, but its period is still the old one: the paid period is not applied.
+    page.server.me = { ...page.server.me, current: lapsed({ status: 'ACTIVE', canRenew: false, currentPeriodEnd: '2026-12-01T00:00:00.000Z' }) }
+    await page.reload()
+    await sleep(1500)
+    assert.ok(!(await page.text()).includes('Your subscription is active'), 'success shown without the paid period')
+    page.server.me = { ...page.server.me, current: lapsed({ status: 'ACTIVE', canRenew: false, currentPeriodEnd: '2027-01-01T00:00:00.000Z' }) }
+    await page.visibility('hidden')
+    await page.visibility('visible')
+    assert.ok(await page.waitText('Your subscription is active'))
+  })
+
   scenario('more cameras paid for on the same package: success only with the new quota', async (page) => {
     page.server.me = {
       suspendedByStaff: false,

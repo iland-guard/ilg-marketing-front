@@ -53,7 +53,7 @@ const startedInApp = () => safeSessionStorage.getItem(FROM_APP_KEY) === '1'
 const openPayments = safeLocalStorage
 
 /** What a payment buys: the package, whether it upgrades the running one, and the quota it should end with (null when unknown). */
-type PayingFor = { packageId: string | null; upgrading: boolean; maxCameras: number | null }
+type PayingFor = { packageId: string | null; upgrading: boolean; maxCameras: number | null; renewsAfter?: string }
 
 /** `start`: no payment could be opened. The others: a payment was opened and Nuvei says nothing was charged. */
 type Why = 'auth' | 'declined' | 'failed' | 'start'
@@ -332,12 +332,16 @@ export function PackagesPage() {
   /** A payment opened: only its id is remembered, so a refresh or a return can find it again. */
   const startCheckout = useCallback((opened: CheckoutOpened, packageId: string, upgrade: boolean) => {
     settled.current = false
-    payingFor.current = { packageId, upgrading: upgrade, maxCameras: paying.current.maxCameras }
+    // A renewal buys the next period of the running package: success needs a period that ends later than this one.
+    const running = runningPeriod.current
+    const renewsAfter = !upgrade && running && running.packageId === packageId ? running.end : undefined
+    payingFor.current = { packageId, upgrading: upgrade, maxCameras: paying.current.maxCameras, renewsAfter }
     rememberOpenPayment(openPayments, {
       transactionId: opened.transactionId,
       packageId,
       upgrading: upgrade,
       maxCameras: paying.current.maxCameras,
+      renewsAfter,
     })
     // Nuvei's page sends the browser back here, where the remembered payment is asked about.
     if (opened.mode === 'HOSTED') window.location.assign(opened.paymentUrl)
@@ -428,6 +432,12 @@ export function PackagesPage() {
   const paying = useRef<PayingFor>({ packageId: chosenId, upgrading, maxCameras: payingCameras })
   // What the payment that is open buys, fixed when it was opened or found again: the sheet may close or change meanwhile.
   const payingFor = useRef<PayingFor | null>(null)
+  // The period of a subscription that is due for renewal, read when a payment opens (a callback may run before the latest render).
+  const runningPeriod = useRef<{ packageId: string; end: string } | null>(null)
+  runningPeriod.current =
+    status?.current?.canRenew && status.current.currentPeriodEnd
+      ? { packageId: status.current.package.id, end: status.current.currentPeriodEnd }
+      : null
   paying.current = { packageId: chosenId, upgrading, maxCameras: payingCameras }
 
   /**
@@ -449,7 +459,8 @@ export function PackagesPage() {
             (!now.status || now.status === 'ACTIVE') &&
             !now.canRenew &&
             (!now.upgradePayment || now.upgradePayment === 'FAILED') &&
-            (target.maxCameras === null || now.maxCameras === undefined || now.maxCameras === target.maxCameras)
+            (target.maxCameras === null || now.maxCameras === undefined || now.maxCameras === target.maxCameras) &&
+            (!target.renewsAfter || (!!now.currentPeriodEnd && Date.parse(now.currentPeriodEnd) > Date.parse(target.renewsAfter)))
         } catch {
           applied = false
         }
@@ -467,7 +478,7 @@ export function PackagesPage() {
   /** Nuvei approved on the page; our server asks Nuvei itself before activating. */
   const waitForPayment = async () => {
     if (!auth || !checkout) return
-    const target = { ...paying.current }
+    const target = { ...(payingFor.current ?? paying.current) }
     setOutcome({ kind: 'confirming' })
     for (let attempt = 0; attempt < 8; attempt += 1) {
       try {
@@ -484,7 +495,7 @@ export function PackagesPage() {
   const ended = (end: PaymentEnd) => {
     if (!auth || !checkout || settled.current) return
     if (end.kind === 'approved') return void waitForPayment()
-    const target = { ...paying.current }
+    const target = { ...(payingFor.current ?? paying.current) }
     setOutcome({ kind: 'confirming' })
     confirmCheckout(auth, checkout.transactionId, {
       sessionToken: checkout.sessionToken,
@@ -560,12 +571,12 @@ export function PackagesPage() {
     if (found.kind === 'paid') {
       // Kept as the open payment, so that "being checked" keeps asking by its id until the purchase is applied.
       setResumedId(found.payment.transactionId)
-      payingFor.current = { packageId: found.payment.packageId, upgrading: found.payment.upgrading, maxCameras: found.payment.maxCameras }
-      return succeeded({ packageId: found.payment.packageId, upgrading: found.payment.upgrading, maxCameras: found.payment.maxCameras })
+      payingFor.current = { packageId: found.payment.packageId, upgrading: found.payment.upgrading, maxCameras: found.payment.maxCameras, renewsAfter: found.payment.renewsAfter }
+      return succeeded(payingFor.current)
     }
     if (found.kind === 'notPaid') return setOutcome({ kind: 'failed', why: 'failed', verified: found.verified })
     setResumedId(found.payment.transactionId)
-    payingFor.current = { packageId: found.payment.packageId, upgrading: found.payment.upgrading, maxCameras: found.payment.maxCameras }
+    payingFor.current = { packageId: found.payment.packageId, upgrading: found.payment.upgrading, maxCameras: found.payment.maxCameras, renewsAfter: found.payment.renewsAfter }
     setOutcome(found.pageOpenUntil ? { kind: 'open', until: found.pageOpenUntil } : { kind: 'review' })
   }, [auth, succeeded])
 
