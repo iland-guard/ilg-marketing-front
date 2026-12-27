@@ -565,6 +565,8 @@
     "subscribedText": "No additional charge was made.",
     "suspendedTitle": "We cannot complete this purchase",
     "suspendedText": "Your billing account is on hold. Contact us and we will help.",
+    "overCamerasTitle": "This package is too small for your cameras",
+    "overCamerasText": "You have {{connected}} cameras connected and this package allows {{limit}}. Nothing was changed and no camera was switched off. Choose a larger package, or add cameras to the package if it allows.",
     "authTitle": "Verification not completed",
     "authText": "We could not complete the card verification. You can try again.",
     "authAction": "Try again",

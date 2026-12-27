@@ -134,12 +134,15 @@ export class BillingError extends Error {
   code?: string
   /** A payment page is still open: until when it blocks another one. */
   pageOpenUntil?: string
+  /** The package is too small for the cameras the account has: how many are connected and how many the package allows. */
+  cameras?: { connected: number; limit: number }
 
-  constructor(status: number, code?: string, pageOpenUntil?: string) {
+  constructor(status: number, code?: string, pageOpenUntil?: string, cameras?: { connected: number; limit: number }) {
     super(`Billing request failed: ${status}`)
     this.status = status
     this.code = code
     this.pageOpenUntil = pageOpenUntil
+    this.cameras = cameras
   }
 }
 
@@ -156,7 +159,13 @@ async function request<T>(
     body: body === undefined ? undefined : JSON.stringify(body),
   })
   const data = await res.json().catch(() => ({}))
-  if (!res.ok) throw new BillingError(res.status, data?.errorCode, data?.pageOpenUntil)
+  if (!res.ok) {
+    const cameras =
+      typeof data?.connected === 'number' && typeof data?.limit === 'number'
+        ? { connected: data.connected, limit: data.limit }
+        : undefined
+    throw new BillingError(res.status, data?.errorCode, data?.pageOpenUntil, cameras)
+  }
   return data as T
 }
 

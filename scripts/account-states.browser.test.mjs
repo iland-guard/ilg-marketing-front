@@ -55,6 +55,21 @@ describe('the packages page in every account state (real Chrome, mocked backend)
     assert.equal(await page.click('Start free'), false, 'the trial button stayed after choosing to pay')
   })
 
+  scenario('a package too small for the connected cameras: said with both numbers, nothing started, the packages stay to choose from', async (page) => {
+    page.server.extra = (route, _r, answer) =>
+      route === '/billing/me/trial' &&
+      (answer(409, { statusCode: 409, errorCode: 'PLAN_CAMERAS_OVER_PACKAGE', connected: 6, limit: 4, over: 2 }), true)
+    await go(page, open({ plan: plan({ trialEligible: true }) }), '?package=pkg-1')
+    assert.ok(await page.click('Start free'))
+    assert.ok(await page.waitText('This package is too small for your cameras'))
+    const text = await page.text()
+    assert.ok(text.includes('6 cameras connected') && text.includes('allows 4'), text)
+    assert.ok(/No card|nothing was changed/i.test(text) || text.includes('Nothing was changed'), text)
+    assert.ok(!page.server.calls.some((c) => c.includes('/checkout')), 'a payment was opened')
+    assert.ok(await page.click('Close'))
+    assert.ok(await page.waitText('Cameras 4'), 'the packages are not shown again')
+  })
+
   scenario('a not eligible customer sees only the payment form', async (page) => {
     await go(page, open({ plan: plan({ trialEligible: false }) }), '?package=pkg-1')
     assert.ok(await page.waitFor(`document.querySelectorAll('form').length === 1`))

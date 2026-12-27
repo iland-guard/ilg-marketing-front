@@ -73,6 +73,8 @@ type Outcome =
   | { kind: 'free' }
   | { kind: 'trial' }
   | { kind: 'trialUsed' }
+  /** The package would switch off cameras the account already has: nothing was changed, the customer chooses again. */
+  | { kind: 'overCameras'; connected: number; limit: number }
   | { kind: 'success' }
   | { kind: 'failed'; why: Why; verified: boolean }
   | { kind: 'suspended' }
@@ -187,6 +189,7 @@ export function PackagesPage() {
       if (known?.status === 401) return signIn(null)
       const code = known?.code
       if (code === 'PLAN_TRIAL_ALREADY_USED') return setOutcome({ kind: 'trialUsed' })
+      if (code === 'PLAN_CAMERAS_OVER_PACKAGE' && known?.cameras) return setOutcome({ kind: 'overCameras', ...known.cameras })
       if (code === 'BILLING_ALREADY_SUBSCRIBED') return setOutcome({ kind: 'subscribed' })
       if (code === 'BILLING_ACCOUNT_SUSPENDED') return setOutcome({ kind: 'suspended' })
       if (known?.pageOpenUntil) return setOutcome({ kind: 'open', until: known.pageOpenUntil })
@@ -664,6 +667,15 @@ export function PackagesPage() {
             action={{ label: t('pay.close'), onClick: close }}
           />
         )
+      case 'overCameras':
+        return (
+          <PayStatus
+            tone="warning"
+            title={t('pay.overCamerasTitle')}
+            text={t('pay.overCamerasText', { connected: o.connected, limit: o.limit })}
+            action={{ label: t('pay.close'), onClick: close }}
+          />
+        )
       case 'free':
         return (
           <PayStatus
@@ -1051,7 +1063,14 @@ export function PackagesPage() {
                   key={checkout.transactionId}
                   checkout={checkout}
                   price={price(checkout.amountCents, checkout.currency)}
-                  onStart={() => markCheckoutSubmitted(auth, checkout.transactionId)}
+                  onStart={() =>
+                    markCheckoutSubmitted(auth, checkout.transactionId).catch((cause) => {
+                      // The cameras changed since the page was opened and the package is now too small: said clearly,
+                      // and the payment does not start (the card form shows its own "not started" for any other failure).
+                      if (cause instanceof BillingError && cause.code === 'PLAN_CAMERAS_OVER_PACKAGE') fail(cause)
+                      throw cause
+                    })
+                  }
                   onEnded={ended}
                 />
               ) : chosen.priceCents === 0 ? (

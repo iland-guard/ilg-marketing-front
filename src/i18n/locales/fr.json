@@ -564,6 +564,8 @@
     "subscribedText": "Aucun débit supplémentaire n'a été effectué.",
     "suspendedTitle": "Nous ne pouvons pas finaliser cet achat",
     "suspendedText": "Votre compte de facturation est suspendu. Contactez-nous, nous vous aiderons.",
+    "overCamerasTitle": "Ce forfait est trop petit pour vos caméras",
+    "overCamerasText": "Vous avez {{connected}} caméras connectées et ce forfait en autorise {{limit}}. Rien n'a été modifié et aucune caméra n'a été désactivée. Choisissez un forfait plus grand ou ajoutez des caméras au forfait s'il le permet.",
     "authTitle": "Vérification non terminée",
     "authText": "Nous n'avons pas pu terminer la vérification de la carte. Vous pouvez réessayer.",
     "authAction": "Réessayer",

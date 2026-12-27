@@ -564,6 +564,8 @@
     "subscribedText": "Nenhuma cobrança adicional foi feita.",
     "suspendedTitle": "Não podemos concluir esta compra",
     "suspendedText": "Sua conta de cobrança está suspensa. Entre em contato e vamos ajudar.",
+    "overCamerasTitle": "Este pacote é pequeno demais para as suas câmeras",
+    "overCamerasText": "Você tem {{connected}} câmeras conectadas e este pacote permite {{limit}}. Nada foi alterado e nenhuma câmera foi desligada. Escolha um pacote maior ou adicione câmeras ao pacote, se ele permitir.",
     "authTitle": "Verificação não concluída",
     "authText": "Não foi possível concluir a verificação do cartão. Você pode tentar novamente.",
     "authAction": "Tentar novamente",

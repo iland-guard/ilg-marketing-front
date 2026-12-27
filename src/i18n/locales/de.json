@@ -564,6 +564,8 @@
     "subscribedText": "Es wurde nichts zusätzlich berechnet.",
     "suspendedTitle": "Wir können diesen Kauf nicht abschließen",
     "suspendedText": "Ihr Abrechnungskonto ist gesperrt. Kontaktieren Sie uns, wir helfen Ihnen.",
+    "overCamerasTitle": "Dieses Paket ist für Ihre Kameras zu klein",
+    "overCamerasText": "Sie haben {{connected}} Kameras verbunden, dieses Paket erlaubt {{limit}}. Es wurde nichts geändert und keine Kamera abgeschaltet. Wählen Sie ein größeres Paket oder fügen Sie Kameras hinzu, wenn das Paket es erlaubt.",
     "authTitle": "Verifizierung nicht abgeschlossen",
     "authText": "Wir konnten die Kartenverifizierung nicht abschließen. Sie können es erneut versuchen.",
     "authAction": "Erneut versuchen",
