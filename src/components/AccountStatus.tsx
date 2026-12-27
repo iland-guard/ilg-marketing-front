@@ -89,8 +89,15 @@ export function AccountStatus({ status, statusFailed, onRetry, fromApp }: Props)
   }
   const shown = notices.slice(0, 2)
   const trial = status?.plan?.trial && status.plan.trial.status !== 'ENDED' ? status.plan.trial : null
+  // Basic is shown only to an account that chose a package (even the free one), had a trial that ended, or had a
+  // package that ended. A new account that has not chosen yet is not on Basic; it sees the choice instead.
+  const hasChosen = !!status && (!!status.current || !!status.plan?.trial || !!status.lastEnded)
   const showBasic =
-    !!status && !trial && !(status.current && status.current.package.priceCents > 0) && planLimitsApply(status)
+    !!status &&
+    hasChosen &&
+    !trial &&
+    !(status.current && status.current.package.priceCents > 0) &&
+    planLimitsApply(status)
 
   return (
     <>

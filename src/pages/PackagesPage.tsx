@@ -411,12 +411,39 @@ export function PackagesPage() {
     setOutcome(null)
   }, [])
 
-  const succeeded = useCallback(() => {
-    settled.current = true
-    forgetOpenPayment(openPayments)
-    setOutcome({ kind: 'success' })
-    setReload((n) => n + 1)
-  }, [])
+  // What is being paid for now, read by the success check (a callback may run before the latest render).
+  const paying = useRef({ packageId: chosenId, upgrading, maxCameras: upgradeTerms?.maxCameras ?? null })
+  paying.current = { packageId: chosenId, upgrading, maxCameras: upgradeTerms?.maxCameras ?? null }
+
+  /**
+   * Success is shown only when the server says the payment is paid AND the account now holds what was paid for: the
+   * purchase is in force, or the upgrade's package (and cameras) are the running ones. A paid payment that is not
+   * applied yet (or was not applied) stays "being checked": never "payment received" without the package.
+   */
+  const succeeded = useCallback(
+    async (target?: { packageId: string; upgrading: boolean }) => {
+      const wanted = target ? { ...target, maxCameras: null } : paying.current
+      let applied = false
+      if (auth) {
+        try {
+          const now = (await fetchBillingStatus(auth)).current
+          applied =
+            !!now &&
+            (wanted.upgrading
+              ? now.package.id === wanted.packageId && (wanted.maxCameras === null || now.maxCameras === wanted.maxCameras)
+              : !wanted.packageId || now.package.id === wanted.packageId)
+        } catch {
+          applied = false
+        }
+      }
+      if (!applied) return setOutcome({ kind: 'review' })
+      settled.current = true
+      forgetOpenPayment(openPayments)
+      setOutcome({ kind: 'success' })
+      setReload((n) => n + 1)
+    },
+    [auth],
+  )
 
   /** Nuvei approved on the page; our server asks Nuvei itself before activating. */
   const waitForPayment = async () => {
@@ -474,14 +501,11 @@ export function PackagesPage() {
           forgetOpenPayment(openPayments)
           return setOutcome({ kind: 'failed', why: 'failed', verified: true })
         }
-        // An upgrade is already subscribed: only its own payment settles it.
-        const billing = state ? null : await fetchBillingStatus(auth)
-        if (!upgrading && billing?.current && !billing.current.canRenew) succeeded()
       } catch {
         // Asked again on the next round.
       }
     },
-    [auth, paymentId, upgrading, succeeded],
+    [auth, paymentId, succeeded],
   )
 
   // A payment whose result is not known: ask again, until it is, with no second payment.
@@ -512,7 +536,7 @@ export function PackagesPage() {
     // The sheet of the package that was being bought is opened again, with what became of it.
     setChosenId(found.payment.packageId)
     setUpgrading(found.payment.upgrading)
-    if (found.kind === 'paid') return succeeded()
+    if (found.kind === 'paid') return succeeded({ packageId: found.payment.packageId, upgrading: found.payment.upgrading })
     if (found.kind === 'notPaid') return setOutcome({ kind: 'failed', why: 'failed', verified: true })
     setResumedId(found.payment.transactionId)
     setOutcome(found.pageOpenUntil ? { kind: 'open', until: found.pageOpenUntil } : { kind: 'review' })
