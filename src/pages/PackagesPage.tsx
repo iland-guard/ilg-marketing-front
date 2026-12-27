@@ -291,7 +291,9 @@ export function PackagesPage() {
         ? 'account.centerText'
         : paymentUndecided || status?.current?.upgradePayment === 'UNDECIDED'
           ? 'account.paymentUndecidedText'
-          : null
+          : status?.current?.upgradePayment === 'NOT_APPLIED'
+            ? 'account.upgradeNotAppliedText'
+            : null
   useEffect(() => setPayStep(false), [chosenId])
   useEffect(() => {
     if (!pending || chosenId !== pending.package.id || extraChosen.current) return

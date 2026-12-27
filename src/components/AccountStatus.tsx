@@ -56,6 +56,9 @@ export function AccountStatus({ status, statusFailed, onRetry, fromApp }: Props)
     if (upgrade === 'UNDECIDED') {
       notices.push({ key: 'upAwait', tone: 'info', title: t('account.upgradeAwaitingTitle'), text: t('account.upgradeAwaitingText') })
     }
+    if (upgrade === 'NOT_APPLIED') {
+      notices.push({ key: 'upNot', tone: 'danger', title: t('account.upgradeNotAppliedTitle'), text: t('account.upgradeNotAppliedText') })
+    }
     if (upgrade === 'FAILED') {
       notices.push({ key: 'upFail', tone: 'danger', title: t('account.upgradeFailedTitle'), text: t('account.upgradeFailedText') })
     }

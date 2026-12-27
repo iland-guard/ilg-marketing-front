@@ -747,6 +747,8 @@
     "upgradeAwaitingText": "O pagamento ainda pode ser confirmado. Não é preciso pagar de novo e, por enquanto, não é possível abrir outro pagamento.",
     "upgradeFailedTitle": "O pagamento do upgrade não foi concluído",
     "upgradeFailedText": "O seu pacote atual continua normalmente. Você pode tentar o upgrade de novo.",
+    "upgradeNotAppliedTitle": "O pagamento da sua melhoria foi recebido, mas a melhoria ainda não está ativa",
+    "upgradeNotAppliedText": "Estamos verificando e vamos resolver com você. Não pague novamente; seu pacote atual continua normalmente.",
     "pastDueTitle": "O último pagamento não foi concluído",
     "pastDueText": "Para que o serviço não seja interrompido, atualize o pagamento antes da data indicada no cartão do pacote.",
     "suspendedTitle": "O serviço foi interrompido por falta de pagamento",

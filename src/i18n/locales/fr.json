@@ -747,6 +747,8 @@
     "upgradeAwaitingText": "Le paiement peut encore s'avérer réglé. Inutile de payer de nouveau, et aucun autre paiement ne peut être ouvert pour l'instant.",
     "upgradeFailedTitle": "Le paiement de la mise à niveau n'a pas abouti",
     "upgradeFailedText": "Votre forfait actuel continue normalement. Vous pouvez réessayer la mise à niveau.",
+    "upgradeNotAppliedTitle": "Le paiement de votre mise à niveau est reçu, mais elle n'est pas encore active",
+    "upgradeNotAppliedText": "Nous vérifions et réglerons cela avec vous. Ne payez pas de nouveau ; votre forfait actuel continue normalement.",
     "pastDueTitle": "Le dernier paiement n'a pas abouti",
     "pastDueText": "Pour éviter l'arrêt du service, mettez à jour le paiement avant la date indiquée sur la carte du forfait.",
     "suspendedTitle": "Le service a été arrêté pour défaut de paiement",

@@ -747,6 +747,8 @@
     "upgradeAwaitingText": "El pago aún puede resultar pagado. No hace falta pagar de nuevo y por ahora no se puede abrir otro pago.",
     "upgradeFailedTitle": "El pago de la mejora no se realizó",
     "upgradeFailedText": "Su paquete actual sigue como siempre. Puede intentar la mejora de nuevo.",
+    "upgradeNotAppliedTitle": "Recibimos el pago de su mejora, pero la mejora aún no está activa",
+    "upgradeNotAppliedText": "Lo estamos revisando y lo resolveremos con usted. No vuelva a pagar; su paquete actual sigue como siempre.",
     "pastDueTitle": "El último pago no se realizó",
     "pastDueText": "Para que el servicio no se detenga, actualice el pago antes de la fecha que figura en la tarjeta del paquete.",
     "suspendedTitle": "El servicio se detuvo por falta de pago",

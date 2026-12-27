@@ -747,6 +747,8 @@
     "upgradeAwaitingText": "Die Zahlung kann sich noch als bezahlt herausstellen. Sie müssen nicht erneut zahlen, und derzeit kann keine weitere Zahlung gestartet werden.",
     "upgradeFailedTitle": "Die Upgrade-Zahlung ist fehlgeschlagen",
     "upgradeFailedText": "Ihr aktuelles Paket läuft wie gewohnt weiter. Sie können das Upgrade erneut versuchen.",
+    "upgradeNotAppliedTitle": "Ihre Zahlung für das Upgrade ist eingegangen, das Upgrade ist aber noch nicht aktiv",
+    "upgradeNotAppliedText": "Wir prüfen das und klären es mit Ihnen. Bitte zahlen Sie nicht erneut; Ihr aktuelles Paket läuft wie gewohnt weiter.",
     "pastDueTitle": "Die letzte Zahlung ist fehlgeschlagen",
     "pastDueText": "Damit der Dienst nicht eingestellt wird, aktualisieren Sie die Zahlung vor dem Datum auf der Paketkarte.",
     "suspendedTitle": "Der Dienst wurde wegen ausbleibender Zahlung eingestellt",

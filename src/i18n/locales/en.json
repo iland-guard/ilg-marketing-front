@@ -748,6 +748,8 @@
     "upgradeAwaitingText": "The payment may still turn out paid. There is no need to pay again, and no other payment can be opened for now.",
     "upgradeFailedTitle": "The upgrade payment did not go through",
     "upgradeFailedText": "Your current package continues as usual. You can try to upgrade again.",
+    "upgradeNotAppliedTitle": "Your upgrade payment was received, but the upgrade is not active yet",
+    "upgradeNotAppliedText": "We are checking it and will settle it with you. Please do not pay again; your current package continues as usual.",
     "pastDueTitle": "The last payment did not go through",
     "pastDueText": "To keep the service from stopping, update the payment before the date shown on the package card.",
     "suspendedTitle": "The service was stopped for non-payment",

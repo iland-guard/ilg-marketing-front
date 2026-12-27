@@ -58,7 +58,7 @@ export type BillingStatus = {
     gracePeriodEndsAt?: string | null
     canRenew: boolean
     /** The latest upgrade payment when it is undecided (may still turn out paid) or failed; absent from an older server. */
-    upgradePayment?: 'UNDECIDED' | 'FAILED' | null
+    upgradePayment?: 'UNDECIDED' | 'FAILED' | 'NOT_APPLIED' | null
     /** A package that starts at the next renewal (a lower one, or one of the other billing cycle). */
     scheduledPackage: PublicPackage | null
     /**
