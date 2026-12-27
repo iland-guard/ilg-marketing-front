@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { parsePhoneNumberFromString, type CountryCode } from 'libphonenumber-js'
+import { countryFromTimeZone } from '../utils/countryFromTimeZone'
 import {
   ACCOUNT_CHOICE_REQUIRED,
   BillingError,
@@ -15,18 +16,27 @@ const CODE_LENGTH = 8
 
 const INPUT = 'sentra-field'
 
-/** "050-123-4567" is an Israeli number; "+..." is taken as written. */
-function toE164(value: string, lang?: string): string {
-  const digits = value.replace(/\D/g, '')
-  if (value.trim().startsWith('+')) return `+${digits}`
-  if (digits.startsWith('0')) return `+972${digits.slice(1)}`
-  return `${lang === 'he' ? '+972' : '+1'}${digits}`
+/**
+ * The number as the text-message service needs it (E.164), by the international rules and not by a guess: "+..." and
+ * "00..." are taken as written, and a national number is read in the country the browser's time zone suggests (the same
+ * suggestion the billing form makes). When there is none, or the number is not valid there, it is refused, so no code is
+ * ever sent to a number the customer did not mean.
+ */
+function toE164(value: string): string {
+  const text = value.trim()
+  const international = text.startsWith('+') || text.startsWith('00')
+  const parsed = parsePhoneNumberFromString(
+    text.startsWith('00') ? `+${text.slice(2)}` : text,
+    international ? undefined : (countryFromTimeZone() as CountryCode | undefined),
+  )
+  // Not a number we can read: shown as wrong details, with nothing sent.
+  if (!parsed?.isValid()) throw new BillingError(400)
+  return parsed.number
 }
 
 /** The same ways in as the app: a text message, or email with a code or a password. */
 export function SignIn({ onSignedIn }: { onSignedIn: (auth: string) => void }) {
   const { t } = useTranslation()
-  const { lang } = useParams()
   const [method, setMethod] = useState<'sms' | 'email'>('sms')
   const [withPassword, setWithPassword] = useState(false)
   const [phone, setPhone] = useState('')
@@ -75,7 +85,7 @@ export function SignIn({ onSignedIn }: { onSignedIn: (auth: string) => void }) {
       }
       const sent =
         method === 'sms'
-          ? await sendPhoneCode(toE164(phone, lang))
+          ? await sendPhoneCode(toE164(phone))
           : await sendEmailCode(email.trim())
       setSession(sent.session)
     })
@@ -86,7 +96,7 @@ export function SignIn({ onSignedIn }: { onSignedIn: (auth: string) => void }) {
     void run(async () => {
       onSignedIn(
         method === 'sms'
-          ? await verifyPhoneCode(toE164(phone, lang), value, session)
+          ? await verifyPhoneCode(toE164(phone), value, session)
           : await verifyEmailCode(email.trim(), value, session),
       )
     })

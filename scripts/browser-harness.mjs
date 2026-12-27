@@ -250,6 +250,13 @@ export async function open() {
       run(`(() => { const b = [...document.querySelectorAll('button')].find((x) => x.innerText.includes(${JSON.stringify(label)})); return b ? b.disabled : null })()`),
     creates: () => run('window.__creates || 0'),
     storage: () => run('JSON.stringify(localStorage)'),
+    /** The browser keeps nothing: reading localStorage / sessionStorage throws, as in a strict privacy mode. */
+    blockStorage: () =>
+      to('Page.addScriptToEvaluateOnNewDocument', {
+        source: `for (const key of ['localStorage', 'sessionStorage']) Object.defineProperty(window, key, { configurable: true, get() { throw new DOMException('denied', 'SecurityError') } })`,
+      }),
+    /** The browser's time zone (the billing form and the sign-in read it for a suggestion). */
+    timezone: (timezoneId) => to('Emulation.setTimezoneOverride', { timezoneId }),
     close: () => send('Target.disposeBrowserContext', { browserContextId }),
   }
   return page

@@ -1,3 +1,4 @@
+import { safeLocalStorage } from '../utils/safeStorage.ts'
 import { BACKEND_URL } from '../constants/backend.ts'
 import type { PackageList, PublicPackage } from './packages.ts'
 
@@ -12,7 +13,7 @@ const PROFILE_KEY = 'sentra_billing_profile'
 
 export const readBillingProfile = (): Profile | null => {
   try {
-    return JSON.parse(localStorage.getItem(PROFILE_KEY) ?? 'null') as Profile | null
+    return JSON.parse(safeLocalStorage.getItem(PROFILE_KEY) ?? 'null') as Profile | null
   } catch {
     return null
   }
@@ -20,7 +21,7 @@ export const readBillingProfile = (): Profile | null => {
 
 export const forgetBillingProfile = () => {
   try {
-    localStorage.removeItem(PROFILE_KEY)
+    safeLocalStorage.removeItem(PROFILE_KEY)
   } catch {
     // No storage: nothing was kept.
   }
@@ -28,7 +29,7 @@ export const forgetBillingProfile = () => {
 
 const rememberBillingProfile = (profile: Profile) => {
   try {
-    localStorage.setItem(PROFILE_KEY, JSON.stringify(profile))
+    safeLocalStorage.setItem(PROFILE_KEY, JSON.stringify(profile))
   } catch {
     // No storage: the header just shows no name.
   }
@@ -289,7 +290,7 @@ export type SdkReport = {
 
 /**
  * PAID: confirmed. NOT_PAID: Nuvei itself says nothing was charged. PENDING: not
- * known yet. Only NOT_PAID may be shown as "not charged".
+ * known yet. EXPIRED: the window closed with no answer, nothing is said about a charge. Only NOT_PAID may be shown as "not charged".
  */
 export const confirmCheckout = (
   auth: string,
@@ -306,7 +307,7 @@ export const confirmCheckout = (
  * back from the bank's app. PENDING for as long as a second payment would still be refused.
  */
 export const fetchCheckoutStatus = (auth: string, transactionId: string) =>
-  request<{ status: 'PAID' | 'PENDING' | 'NOT_PAID'; pageOpenUntil?: string }>(
+  request<{ status: 'PAID' | 'PENDING' | 'NOT_PAID' | 'EXPIRED'; pageOpenUntil?: string }>(
     `/billing/me/checkout/${encodeURIComponent(transactionId)}/status`,
     { auth },
   )

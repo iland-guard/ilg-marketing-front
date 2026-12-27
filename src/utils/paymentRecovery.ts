@@ -4,8 +4,9 @@
  * always asked from the server, never taken from the browser, and no card-script session is stored.
  */
 
-export type OpenPayment = { transactionId: string; packageId: string; upgrading: boolean }
-export type PaymentState = 'PAID' | 'PENDING' | 'NOT_PAID'
+export type OpenPayment = { transactionId: string; packageId: string; upgrading: boolean; maxCameras: number | null }
+/** `EXPIRED`: the payment's window closed with no answer (nothing is said about a charge); `NOT_PAID`: a verified refusal or failure. */
+export type PaymentState = 'PAID' | 'PENDING' | 'NOT_PAID' | 'EXPIRED'
 
 type Store = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>
 
@@ -18,6 +19,7 @@ export const rememberOpenPayment = (store: Store, payment: OpenPayment) =>
       transactionId: payment.transactionId,
       packageId: payment.packageId,
       upgrading: payment.upgrading,
+      maxCameras: payment.maxCameras,
     }),
   )
 
@@ -27,7 +29,12 @@ export const readOpenPayment = (store: Store): OpenPayment | null => {
   try {
     const value = JSON.parse(store.getItem(KEY) ?? 'null')
     return typeof value?.transactionId === 'string' && value.transactionId && typeof value.packageId === 'string'
-      ? { transactionId: value.transactionId, packageId: value.packageId, upgrading: value.upgrading === true }
+      ? {
+          transactionId: value.transactionId,
+          packageId: value.packageId,
+          upgrading: value.upgrading === true,
+          maxCameras: typeof value.maxCameras === 'number' ? value.maxCameras : null,
+        }
       : null
   } catch {
     return null
@@ -37,7 +44,7 @@ export const readOpenPayment = (store: Store): OpenPayment | null => {
 export type Recovery =
   | { kind: 'none' }
   | { kind: 'paid'; payment: OpenPayment }
-  | { kind: 'notPaid'; payment: OpenPayment }
+  | { kind: 'notPaid'; payment: OpenPayment; verified: boolean }
   /** `pageOpenUntil`: nothing is known to be paid, only the open payment page still blocks. */
   | { kind: 'review'; payment: OpenPayment; pageOpenUntil?: string }
 
@@ -56,8 +63,11 @@ export async function recoverOpenPayment(
   try {
     const { status, pageOpenUntil } = await ask(payment.transactionId)
     if (status === 'PENDING') return { kind: 'review', payment, ...(pageOpenUntil ? { pageOpenUntil } : {}) }
+    // A paid payment is kept until the purchase is seen applied (the caller forgets it then): a paid payment the account
+    // does not hold yet must still be found again after a refresh.
+    if (status === 'PAID') return { kind: 'paid', payment }
     forgetOpenPayment(store)
-    return { kind: status === 'PAID' ? 'paid' : 'notPaid', payment }
+    return { kind: 'notPaid', payment, verified: status === 'NOT_PAID' }
   } catch (cause) {
     if (!isGone(cause)) return { kind: 'review', payment }
     forgetOpenPayment(store)
