@@ -517,7 +517,10 @@
     "startedTitle": "Ihre kostenlose Testphase ist eingerichtet",
     "startedText": "Die 14 Tage beginnen mit dem ersten Ereignis Ihrer Kameras. Die verbleibenden Tage sehen Sie in der App.",
     "usedTitle": "Die kostenlose Testphase wurde bereits genutzt",
-    "usedText": "Dieses Konto hatte bereits seine kostenlose Testphase. Sie können mit einem bezahlten Paket fortfahren."
+    "usedText": "Dieses Konto hatte bereits seine kostenlose Testphase. Sie können mit einem bezahlten Paket fortfahren.",
+    "startButton": "Kostenlos starten",
+    "payButton": "Weiter zur Zahlung",
+    "offerSmall": "Nach der Testphase kehrt das Konto zu Basic zurück. Sie können wählen, welche Kamera aktiv bleibt, oder upgraden."
   },
   "pay": {
     "phone": "Telefonnummer",
@@ -736,5 +739,30 @@
     "current": "Zusätzliche Kameras: {{count}}",
     "scheduled": "Ab der nächsten Verlängerung: {{count}} zusätzliche Kameras",
     "change": "Anzahl der zusätzlichen Kameras ändern"
+  },
+  "account": {
+    "centerTitle": "Dieses Konto wird von einer Leitstelle betreut",
+    "centerText": "Ein von einer Leitstelle überwachtes Konto wird hier nicht gekauft. Für Änderungen wenden Sie sich an den Support.",
+    "upgradeAwaitingTitle": "Die Upgrade-Zahlung wird geprüft",
+    "upgradeAwaitingText": "Die Zahlung kann sich noch als bezahlt herausstellen. Sie müssen nicht erneut zahlen, und derzeit kann keine weitere Zahlung gestartet werden.",
+    "upgradeFailedTitle": "Die Upgrade-Zahlung ist fehlgeschlagen",
+    "upgradeFailedText": "Ihr aktuelles Paket läuft wie gewohnt weiter. Sie können das Upgrade erneut versuchen.",
+    "pastDueTitle": "Die letzte Zahlung ist fehlgeschlagen",
+    "pastDueText": "Damit der Dienst nicht eingestellt wird, aktualisieren Sie die Zahlung vor dem Datum auf der Paketkarte.",
+    "suspendedTitle": "Der Dienst wurde wegen ausbleibender Zahlung eingestellt",
+    "suspendedText": "Sie können das Abonnement erneuern und wie gewohnt weitermachen.",
+    "trialEndedTitle": "Die Testphase ist beendet",
+    "trialEndedBasic": "Das Konto ist wieder auf Basic. Sie können wählen, welche Kamera aktiv bleibt, oder auf ein Paket upgraden.",
+    "trialEndedOpen": "Sie können wie gewohnt weitermachen oder ein Paket wählen.",
+    "endedTitle": "Das Abonnement {{name}} ist beendet",
+    "endedText": "Es endete am {{date}}. Sie können ein Paket wählen und weitermachen.",
+    "statusFailedTitle": "Der Kontostatus konnte nicht gelesen werden",
+    "statusFailedText": "Sie können die Pakete sehen, aber nichts kaufen oder starten, bis der Kontostatus bekannt ist.",
+    "paymentUndecidedText": "Eine Zahlung wird noch geprüft. Bis sie geklärt ist, kann keine weitere Zahlung gestartet werden, und Sie müssen nicht erneut zahlen.",
+    "trialBadge": "Test",
+    "trialWaiting": "Die 14 Tage beginnen mit dem ersten Ereignis Ihrer Kameras.",
+    "trialActive": "Noch {{days}} Tage · bis {{date}}",
+    "trialAfter": "Nach der Testphase kehrt das Konto zu Basic zurück.",
+    "currentPackage": "Aktuelles Paket"
   }
 }

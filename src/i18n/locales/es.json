@@ -517,7 +517,10 @@
     "startedTitle": "Tu prueba gratuita está lista",
     "startedText": "Los 14 días empiezan con el primer evento de tus cámaras. Puedes ver los días restantes en la app.",
     "usedTitle": "La prueba gratuita ya se usó",
-    "usedText": "Esta cuenta ya tuvo su prueba gratuita. Puedes continuar con un paquete de pago."
+    "usedText": "Esta cuenta ya tuvo su prueba gratuita. Puedes continuar con un paquete de pago.",
+    "startButton": "Empezar gratis",
+    "payButton": "Continuar al pago",
+    "offerSmall": "Al terminar la prueba la cuenta vuelve a Basic. Puede elegir qué cámara sigue activa, o mejorar el plan."
   },
   "pay": {
     "phone": "Número de teléfono",
@@ -736,5 +739,30 @@
     "current": "Cámaras adicionales: {{count}}",
     "scheduled": "Desde la próxima renovación: {{count}} cámaras adicionales",
     "change": "Cambiar el número de cámaras adicionales"
+  },
+  "account": {
+    "centerTitle": "Esta cuenta la gestiona una central de monitoreo",
+    "centerText": "Una cuenta vigilada por una central no se compra aquí. Para cambiarla, contacte con soporte.",
+    "upgradeAwaitingTitle": "Se está comprobando el pago de la mejora",
+    "upgradeAwaitingText": "El pago aún puede resultar pagado. No hace falta pagar de nuevo y por ahora no se puede abrir otro pago.",
+    "upgradeFailedTitle": "El pago de la mejora no se realizó",
+    "upgradeFailedText": "Su paquete actual sigue como siempre. Puede intentar la mejora de nuevo.",
+    "pastDueTitle": "El último pago no se realizó",
+    "pastDueText": "Para que el servicio no se detenga, actualice el pago antes de la fecha que figura en la tarjeta del paquete.",
+    "suspendedTitle": "El servicio se detuvo por falta de pago",
+    "suspendedText": "Puede renovar la suscripción y continuar como siempre.",
+    "trialEndedTitle": "La prueba gratuita terminó",
+    "trialEndedBasic": "La cuenta volvió a Basic. Puede elegir qué cámara sigue activa, o mejorar a un paquete.",
+    "trialEndedOpen": "Puede continuar como siempre o elegir un paquete.",
+    "endedTitle": "La suscripción a {{name}} terminó",
+    "endedText": "Terminó el {{date}}. Puede elegir un paquete y continuar.",
+    "statusFailedTitle": "No pudimos leer el estado de la cuenta",
+    "statusFailedText": "Puede ver los paquetes, pero no se puede comprar ni empezar nada hasta conocer el estado de la cuenta.",
+    "paymentUndecidedText": "Hay un pago que aún se está comprobando. No se puede abrir otro hasta que se aclare, y no hace falta pagar de nuevo.",
+    "trialBadge": "Prueba",
+    "trialWaiting": "Los 14 días empiezan con el primer evento de sus cámaras.",
+    "trialActive": "Quedan {{days}} días · hasta el {{date}}",
+    "trialAfter": "Al terminar la prueba la cuenta vuelve a Basic.",
+    "currentPackage": "Paquete actual"
   }
 }

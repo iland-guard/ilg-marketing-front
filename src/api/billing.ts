@@ -57,6 +57,8 @@ export type BillingStatus = {
     /** While PAST_DUE: the last day to pay before the service is suspended. */
     gracePeriodEndsAt?: string | null
     canRenew: boolean
+    /** The latest upgrade payment when it is undecided (may still turn out paid) or failed; absent from an older server. */
+    upgradePayment?: 'UNDECIDED' | 'FAILED' | null
     /** A package that starts at the next renewal (a lower one, or one of the other billing cycle). */
     scheduledPackage: PublicPackage | null
     /**
@@ -72,13 +74,22 @@ export type BillingStatus = {
     tier: 'BASIC' | 'TRIAL' | 'PREMIUM'
     trialEligible: boolean
     trial: { status: 'WAITING' | 'ACTIVE' | 'ENDED'; packageName: string; endsAt: string | null; daysLeft: number | null; extraCameras?: number } | null
+    /** What the plan really limits; open (all null and on) for a veteran account without a package. */
+    limits?: { notificationDevices: number | null; historyDays: number | null; features: Record<string, boolean> }
   }
+  /** The latest subscription that really ran and was cancelled; null when there is none. */
+  lastEnded?: { packageName: string; endedAt: string | null } | null
   /** A purchase waiting for its first payment; shown apart from the current package. */
   pending?: {
     package: PublicPackage
     extraCameras?: number
     priceCents?: number
     paymentStatus: 'NOT_STARTED' | 'AWAITING' | 'FAILED'
+    /**
+     * The first payment may still turn out paid (the server's own test): no second payment may be opened and nothing
+     * is said about a charge. Absent from an older server: an AWAITING status counts as undecided.
+     */
+    paymentUndecided?: boolean
   } | null
 }
 

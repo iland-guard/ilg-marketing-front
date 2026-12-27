@@ -517,7 +517,10 @@
     "startedTitle": "Votre essai gratuit est prêt",
     "startedText": "Les 14 jours commencent avec le premier événement de vos caméras. Vous suivez les jours restants dans l'application.",
     "usedTitle": "L'essai gratuit a déjà été utilisé",
-    "usedText": "Ce compte a déjà eu son essai gratuit. Vous pouvez continuer avec une offre payante."
+    "usedText": "Ce compte a déjà eu son essai gratuit. Vous pouvez continuer avec une offre payante.",
+    "startButton": "Commencer gratuitement",
+    "payButton": "Continuer vers le paiement",
+    "offerSmall": "À la fin de l'essai, le compte revient à Basic. Vous choisissez quelle caméra reste active, ou vous passez à un forfait supérieur."
   },
   "pay": {
     "phone": "Numéro de téléphone",
@@ -736,5 +739,30 @@
     "current": "Caméras supplémentaires : {{count}}",
     "scheduled": "À partir du prochain renouvellement : {{count}} caméras supplémentaires",
     "change": "Modifier le nombre de caméras supplémentaires"
+  },
+  "account": {
+    "centerTitle": "Ce compte est géré par un centre de télésurveillance",
+    "centerText": "Un compte surveillé par un centre ne s'achète pas ici. Pour le modifier, contactez le support.",
+    "upgradeAwaitingTitle": "Le paiement de la mise à niveau est en cours de vérification",
+    "upgradeAwaitingText": "Le paiement peut encore s'avérer réglé. Inutile de payer de nouveau, et aucun autre paiement ne peut être ouvert pour l'instant.",
+    "upgradeFailedTitle": "Le paiement de la mise à niveau n'a pas abouti",
+    "upgradeFailedText": "Votre forfait actuel continue normalement. Vous pouvez réessayer la mise à niveau.",
+    "pastDueTitle": "Le dernier paiement n'a pas abouti",
+    "pastDueText": "Pour éviter l'arrêt du service, mettez à jour le paiement avant la date indiquée sur la carte du forfait.",
+    "suspendedTitle": "Le service a été arrêté pour défaut de paiement",
+    "suspendedText": "Vous pouvez renouveler l'abonnement et continuer normalement.",
+    "trialEndedTitle": "L'essai gratuit est terminé",
+    "trialEndedBasic": "Le compte est revenu à Basic. Vous choisissez quelle caméra reste active, ou vous passez à un forfait.",
+    "trialEndedOpen": "Vous pouvez continuer normalement ou choisir un forfait.",
+    "endedTitle": "L'abonnement {{name}} est terminé",
+    "endedText": "Il s'est terminé le {{date}}. Vous pouvez choisir un forfait et continuer.",
+    "statusFailedTitle": "Impossible de lire l'état du compte",
+    "statusFailedText": "Vous pouvez voir les forfaits, mais rien ne peut être acheté ni démarré tant que l'état du compte n'est pas connu.",
+    "paymentUndecidedText": "Un paiement est encore en cours de vérification. Aucun autre ne peut être ouvert tant qu'il n'est pas réglé, et il est inutile de payer de nouveau.",
+    "trialBadge": "Essai",
+    "trialWaiting": "Les 14 jours commencent au premier événement de vos caméras.",
+    "trialActive": "{{days}} jours restants · jusqu'au {{date}}",
+    "trialAfter": "À la fin de l'essai, le compte revient à Basic.",
+    "currentPackage": "Forfait actuel"
   }
 }

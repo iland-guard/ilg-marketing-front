@@ -518,7 +518,10 @@
     "startedTitle": "Your free trial is set",
     "startedText": "The 14 days start with the first event from your cameras. You can follow the days left in the app.",
     "usedTitle": "The free trial was already used",
-    "usedText": "This account already had its free trial. You can continue with a paid package."
+    "usedText": "This account already had its free trial. You can continue with a paid package.",
+    "startButton": "Start free",
+    "payButton": "Continue to payment",
+    "offerSmall": "When the trial ends the account goes back to Basic. You can choose which camera stays active, or upgrade."
   },
   "pay": {
     "phone": "Phone number",
@@ -737,5 +740,30 @@
     "current": "Extra cameras: {{count}}",
     "scheduled": "From the next renewal: {{count}} extra cameras",
     "change": "Change the number of extra cameras"
+  },
+  "account": {
+    "centerTitle": "This account is run by a monitoring center",
+    "centerText": "An account watched by a monitoring center is not bought here. Contact support to change it.",
+    "upgradeAwaitingTitle": "The upgrade payment is being checked",
+    "upgradeAwaitingText": "The payment may still turn out paid. There is no need to pay again, and no other payment can be opened for now.",
+    "upgradeFailedTitle": "The upgrade payment did not go through",
+    "upgradeFailedText": "Your current package continues as usual. You can try to upgrade again.",
+    "pastDueTitle": "The last payment did not go through",
+    "pastDueText": "To keep the service from stopping, update the payment before the date shown on the package card.",
+    "suspendedTitle": "The service was stopped for non-payment",
+    "suspendedText": "You can renew the subscription and carry on as usual.",
+    "trialEndedTitle": "The free trial has ended",
+    "trialEndedBasic": "The account is back on Basic. You can choose which camera stays active, or upgrade to a package.",
+    "trialEndedOpen": "You can carry on as usual or choose a package.",
+    "endedTitle": "The {{name}} subscription ended",
+    "endedText": "It ended on {{date}}. You can choose a package and carry on.",
+    "statusFailedTitle": "We could not read the account status",
+    "statusFailedText": "You can see the packages, but nothing can be bought or started until the account status is known.",
+    "paymentUndecidedText": "A payment is still being checked. No other payment can be opened until it is settled, and there is no need to pay again.",
+    "trialBadge": "Trial",
+    "trialWaiting": "The 14 days start with the first event from your cameras.",
+    "trialActive": "{{days}} days left · until {{date}}",
+    "trialAfter": "When the trial ends the account goes back to Basic.",
+    "currentPackage": "Current package"
   }
 }

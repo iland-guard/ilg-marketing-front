@@ -32,6 +32,7 @@ import { PlanChange } from '../components/PlanChange'
 import { ExtraCamerasPicker } from '../components/ExtraCamerasPicker'
 import { allowsExtraCameras, dueRenewalTerms, termsWithExtra } from '../utils/extraCameras'
 import { Sheet } from '../components/Sheet'
+import { AccountStatus } from '../components/AccountStatus'
 import { SignIn } from '../components/SignIn'
 import { setBillingAuth, useBillingAuth } from '../hooks/useBillingAuth'
 import { useScrollOnEnter } from '../hooks/useScrollOnEnter'
@@ -125,6 +126,10 @@ export function PackagesPage() {
   const [outcome, setOutcome] = useState<Outcome | null>(null)
   const [slow, setSlow] = useState(false)
   const [loadError, setLoadError] = useState(false)
+  // The account's status could not be read: packages are shown, but nothing is bought or started until it is.
+  const [statusFailed, setStatusFailed] = useState(false)
+  // The customer chose to pay (not to start the free trial) for the chosen package.
+  const [payStep, setPayStep] = useState(false)
   // One checkout is opened per chosen package, also when effects run twice.
   const opening = useRef<string | null>(null)
   // A payment found again after a refresh: it is asked about by its id, without the card fields.
@@ -214,11 +219,22 @@ export function PackagesPage() {
 
   useEffect(() => {
     let cancelled = false
+    // A status that cannot be read must not hide the packages: it is told apart and blocks buying instead.
+    const readStatus = (a: string) =>
+      fetchBillingStatus(a).then(
+        (s): [BillingStatus | null, boolean] => [s, false],
+        (cause): [BillingStatus | null, boolean] => {
+          if (cause instanceof BillingError && cause.status === 401) throw cause
+          return [null, true]
+        },
+      )
     const load = auth
-      ? Promise.all([fetchMyPackages(auth, chosenCountry || undefined), fetchBillingStatus(auth)])
-      : fetchPublicPackages(chosenCountry || undefined).then((list): [PackageList, null] => [list, null])
+      ? Promise.all([fetchMyPackages(auth, chosenCountry || undefined), readStatus(auth)]).then(
+          ([list, [billing, failed]]): [PackageList, BillingStatus | null, boolean] => [list, billing, failed],
+        )
+      : fetchPublicPackages(chosenCountry || undefined).then((list): [PackageList, null, boolean] => [list, null, false])
     load.then(
-      ([{ packages: list, singleMarketCurrency, recurringConsentRequired, legalDocumentsVersion }, billing]) => {
+      ([{ packages: list, singleMarketCurrency, recurringConsentRequired, legalDocumentsVersion }, billing, failed]) => {
         if (cancelled) return
         setLoadError(false)
         setPackages(list)
@@ -226,6 +242,7 @@ export function PackagesPage() {
         setConsentRequired(!!recurringConsentRequired)
         setDocumentsVersion(legalDocumentsVersion)
         setStatus(billing)
+        setStatusFailed(failed)
       },
       (cause) => {
         if (cancelled) return
@@ -263,6 +280,19 @@ export function PackagesPage() {
         ? (lapsedSubscription.nextRenewal?.extraCameras ?? lapsedSubscription.extraCameras ?? 0)
         : 0
   const pending = status?.pending
+  // A first payment that may still turn out paid (an older server: an awaited one): no second payment is opened.
+  const paymentUndecided = pending ? (pending.paymentUndecided ?? pending.paymentStatus === 'AWAITING') : false
+  // Nothing is bought or started while the account's state and eligibility are unknown or forbid it.
+  const blockedKey = statusFailed
+    ? 'account.statusFailedText'
+    : status?.suspendedByStaff
+      ? 'pay.suspendedText'
+      : status?.serviceType === 'MONITORING_CENTER'
+        ? 'account.centerText'
+        : paymentUndecided || status?.current?.upgradePayment === 'UNDECIDED'
+          ? 'account.paymentUndecidedText'
+          : null
+  useEffect(() => setPayStep(false), [chosenId])
   useEffect(() => {
     if (!pending || chosenId !== pending.package.id || extraChosen.current) return
     setExtra(pending.extraCameras ?? 0)
@@ -700,6 +730,13 @@ export function PackagesPage() {
         {t('pricing.subtitle')}
       </p>
 
+      <AccountStatus
+        status={status}
+        statusFailed={statusFailed}
+        onRetry={() => setReload((n) => n + 1)}
+        fromApp={startedInApp()}
+      />
+
       {current && (
         <div className="mx-auto mt-8 flex max-w-md flex-wrap items-center gap-4 rounded-3xl border border-green-400/30 bg-gradient-to-b from-green-400/10 to-transparent p-5">
           <CheckCircle2 className="size-9 shrink-0 text-green-400" aria-hidden />
@@ -753,11 +790,6 @@ export function PackagesPage() {
           )}
           {renewalControls}
           {actionNotice}
-          {startedInApp() && (
-            <a href={APP_LINK} className="sentra-btn-primary shrink-0 !px-4 !py-2.5 text-sm">
-              {t('pay.backToApp')}
-            </a>
-          )}
         </div>
       )}
 
@@ -768,10 +800,10 @@ export function PackagesPage() {
               {t('pay.pendingTitle', { name: status.pending.package.name })}
             </p>
             <p className="text-xs text-sentra-muted">
-              {t(`pay.pending.${status.pending.paymentStatus}`)}
+              {t(`pay.pending.${paymentUndecided ? 'AWAITING' : status.pending.paymentStatus}`)}
             </p>
           </div>
-          {status.pending.paymentStatus !== 'AWAITING' && (
+          {!paymentUndecided && status.pending.paymentStatus !== 'AWAITING' && !blockedKey && (
             <button
               type="button"
               onClick={() => (
@@ -825,6 +857,7 @@ export function PackagesPage() {
               key={p.id}
               type="button"
               disabled={
+                !!blockedKey ||
                 // The running package can be opened again only to change its extra cameras.
                 (!!current && !(canChange && (p.id !== current.package.id || allowsExtraCameras(p)))) ||
                 (p.priceCents === 0 && status?.current?.package.priceCents === 0 && !status.current.canRenew)
@@ -896,6 +929,10 @@ export function PackagesPage() {
         >
           {outcome ? (
             finished(outcome)
+          ) : blockedKey && !checkout && auth ? (
+            <p role="alert" className="rounded-xl bg-amber-300/10 p-4 text-sm leading-relaxed text-amber-300">
+              {t(blockedKey)}
+            </p>
           ) : current && !checkout && auth ? (
             <PlanChange
               key={chosen.id}
@@ -976,32 +1013,37 @@ export function PackagesPage() {
                 </div>
               ) : prefill && status ? (
                 <>
-                  {status.plan?.trialEligible && chosen.priceCents > 0 && !current ? (
-                    <div className="mb-5 rounded-2xl border border-sentra-line p-4">
+                  {status.plan?.trialEligible && chosen.priceCents > 0 && !current && !payStep ? (
+                    <div>
                       <p className="font-semibold">{t('trial.offerTitle')}</p>
-                      <p className="mt-1 text-sm leading-relaxed text-sentra-muted">{t('trial.offerText')}</p>
                       {extra > 0 && (
                         <p className="mt-2 text-xs text-sentra-muted">
                           {chosen.maxExtraCameras ? t('extra.trialNote') : t('extra.trialNoCeiling')}
                         </p>
                       )}
-                      <button
-                        type="button"
-                        disabled={trialBusy || (extra > 0 && !chosen.maxExtraCameras)}
-                        onClick={() => {
-                          if (!auth || trialBusy || (extra > 0 && !chosen.maxExtraCameras)) return
-                          setTrialBusy(true)
-                          startPlanTrial(auth, chosen.id, extra).then(
-                            () => (setTrialBusy(false), setOutcome({ kind: 'trial' }), setReload((n) => n + 1)),
-                            (cause) => (setTrialBusy(false), fail(cause)),
-                          )
-                        }}
-                        className="sentra-btn-primary mt-3 h-11 w-full disabled:opacity-60"
-                      >
-                        {t('trial.offerButton', { name: chosen.name })}
-                      </button>
+                      <div className="mt-4 grid grid-cols-2 gap-3">
+                        <button
+                          type="button"
+                          disabled={trialBusy || (extra > 0 && !chosen.maxExtraCameras)}
+                          onClick={() => {
+                            if (!auth || trialBusy || (extra > 0 && !chosen.maxExtraCameras)) return
+                            setTrialBusy(true)
+                            startPlanTrial(auth, chosen.id, extra).then(
+                              () => (setTrialBusy(false), setOutcome({ kind: 'trial' }), setReload((n) => n + 1)),
+                              (cause) => (setTrialBusy(false), fail(cause)),
+                            )
+                          }}
+                          className="sentra-btn-primary h-12 disabled:opacity-60"
+                        >
+                          {t('trial.startButton')}
+                        </button>
+                        <button type="button" onClick={() => setPayStep(true)} className="sentra-btn-primary h-12">
+                          {t('trial.payButton')}
+                        </button>
+                      </div>
+                      <p className="mt-3 text-xs leading-relaxed text-sentra-muted">{t('trial.offerSmall')}</p>
                     </div>
-                  ) : null}
+                  ) : (
                 <BillingDetailsForm
                   prefill={prefill}
                   needsEmail={status.needsEmail}
@@ -1022,6 +1064,7 @@ export function PackagesPage() {
                   consentMissing={consentRequired && chosen.priceCents > 0 && !agreed}
                   onSubmit={(details) => toCard(chosen.id, details)}
                 />
+                  )}
                 </>
               ) : (
                 <p className="py-6 text-center text-sm text-sentra-muted">
