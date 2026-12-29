@@ -229,6 +229,7 @@
     "phoneCamerasAlt": "Tela de câmeras da {{brand}}"
   },
   "footer": {
+    "partners": "Programa de parceiros",
     "privacy": "Política de Privacidade",
     "terms": "Termos de Uso e Pagamento",
     "cancel": "Cancelar transação",
@@ -465,5 +466,40 @@
   "accessibility": {
     "title": "Declaração de Acessibilidade",
     "body": "A {{brand}} busca tornar este site utilizável pelo maior número possível de pessoas. Priorizamos HTML semântico, navegação por teclado e contraste legível. Contate {{email}} se encontrar uma barreira de acessibilidade."
+  },
+  "partners": {
+    "title": "Transforme os seus clientes de câmaras em receita mensal recorrente.",
+    "commission": "COMISSÃO RECORRENTE",
+    "cta": "SEJA PARCEIRO – GRÁTIS",
+    "noFees": "Sem taxas de adesão. Sem mínimo de vendas.",
+    "calculatorTitle": "Calcule os seus ganhos",
+    "customers": "Clientes pagantes ativos",
+    "monthly": "Ganha todos os meses",
+    "upTo": "Até",
+    "perYear": "por ano",
+    "disclaimer": "Estimativa baseada em 20% de comissão sobre subscrições ativas e pagas, do plano mais pequeno ao maior.",
+    "rangeTo": "a",
+    "formTitle": "Pronto para aumentar a sua receita?",
+    "fullName": "Nome completo",
+    "phone": "Número de telefone",
+    "email": "Endereço de e-mail",
+    "submit": "ADERIR AO PROGRAMA",
+    "consent": "Ao aderir, aceita a",
+    "aboutTitle": "Melhore as câmaras dos seus clientes com IA.",
+    "aboutText": "Deteção por IA em tempo real e alertas de segurança instantâneos em câmaras existentes compatíveis.",
+    "steps": [
+      {
+        "title": "Adira",
+        "text": "registe-se gratuitamente."
+      },
+      {
+        "title": "Recomende",
+        "text": "apresente a {{brand}} aos seus clientes."
+      },
+      {
+        "title": "Ganhe",
+        "text": "receba comissões recorrentes sobre subscrições pagas elegíveis."
+      }
+    ]
   }
 }

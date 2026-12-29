@@ -9,6 +9,7 @@ import {
 import { LangLayout } from './components/LangLayout'
 import { HomePage } from './pages/HomePage'
 import { PaymentsPage } from './pages/PaymentsPage'
+import { PartnersPage } from './pages/PartnersPage'
 import { AccessibilityPage, TermsPage } from './pages/LegalPages'
 import { CancelTransactionPage } from './pages/CancelTransactionPage'
 import {
@@ -18,6 +19,7 @@ import {
 } from './pages/AppLegalPages'
 import { DEFAULT_LANG, isLang, type Lang } from './i18n/languages'
 import { LANG_STORAGE_KEY } from './i18n'
+import { langRedirectTarget } from './utils/langRedirect'
 
 function detectBrowserLang(): Lang {
   try {
@@ -55,7 +57,8 @@ function RootRedirect() {
  * language instead of falling through to the `/:lang` route as an invalid lang.
  */
 function LangRedirect({ path }: { path: string }) {
-  return <Navigate to={`/${resolveInitialLang()}${path}`} replace />
+  const { search, hash } = useLocation()
+  return <Navigate to={langRedirectTarget(resolveInitialLang(), path, search, hash)} replace />
 }
 
 /** Retired pages (merged into others) keep working for existing links. */
@@ -94,6 +97,11 @@ export default function App() {
               path="/cancel-transaction"
               element={<LangRedirect path="/cancel-transaction" />}
             />
+            <Route path="/partners" element={<LangRedirect path="/partners" />} />
+            {/* Campaign landing page: no site menu, only its own logo bar. */}
+            <Route path="/:lang/partners" element={<LangLayout header={null} />}>
+              <Route index element={<PartnersPage />} />
+            </Route>
             <Route path="/:lang" element={<LangLayout />}>
               <Route index element={<HomePage />} />
               <Route path="payments" element={<PaymentsPage />} />
