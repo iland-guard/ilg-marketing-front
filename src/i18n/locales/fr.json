@@ -229,6 +229,7 @@
     "phoneCamerasAlt": "Écran caméras {{brand}}"
   },
   "footer": {
+    "partners": "Programme partenaires",
     "privacy": "Politique de confidentialité",
     "terms": "Conditions d’utilisation et de paiement",
     "cancel": "Annuler une transaction",
@@ -465,5 +466,40 @@
   "accessibility": {
     "title": "Déclaration d’accessibilité",
     "body": "{{brand}} vise à rendre ce site utilisable par le plus grand nombre. Nous privilégions un HTML sémantique, la navigation clavier et un contraste lisible. Contactez {{email}} en cas d’obstacle d’accessibilité."
+  },
+  "partners": {
+    "title": "Transformez vos clients caméras en revenus mensuels récurrents.",
+    "commission": "COMMISSION RÉCURRENTE",
+    "cta": "DEVENIR PARTENAIRE – GRATUIT",
+    "noFees": "Aucuns frais d’adhésion. Aucun minimum de ventes.",
+    "calculatorTitle": "Calculez vos gains",
+    "customers": "Clients payants actifs",
+    "monthly": "Vos gains chaque mois",
+    "upTo": "Jusqu’à",
+    "perYear": "par an",
+    "disclaimer": "Estimation basée sur une commission de 20 % sur les abonnements actifs et payés, de la plus petite à la plus grande formule.",
+    "rangeTo": "à",
+    "formTitle": "Prêt à augmenter vos revenus ?",
+    "fullName": "Nom complet",
+    "phone": "Numéro de téléphone",
+    "email": "Adresse e-mail",
+    "submit": "REJOINDRE LE PROGRAMME",
+    "consent": "En vous inscrivant, vous acceptez la",
+    "aboutTitle": "Ajoutez l’IA aux caméras de vos clients.",
+    "aboutText": "Détection par IA en temps réel et alertes de sécurité instantanées sur les caméras existantes compatibles.",
+    "steps": [
+      {
+        "title": "Inscrivez-vous",
+        "text": "l’inscription est gratuite."
+      },
+      {
+        "title": "Recommandez",
+        "text": "présentez {{brand}} à vos clients."
+      },
+      {
+        "title": "Gagnez",
+        "text": "recevez des commissions récurrentes sur les abonnements payés éligibles."
+      }
+    ]
   }
 }

@@ -229,6 +229,7 @@
     "phoneCamerasAlt": "Pantalla de cámaras de {{brand}}"
   },
   "footer": {
+    "partners": "Programa de socios",
     "privacy": "Política de privacidad",
     "terms": "Términos de uso y pago",
     "cancel": "Cancelar una transacción",
@@ -465,5 +466,40 @@
   "accessibility": {
     "title": "Declaración de accesibilidad",
     "body": "{{brand}} busca que este sitio sea usable para el mayor número posible de personas. Priorizamos HTML semántico, navegación por teclado y contraste legible. Contacta {{email}} si encuentras una barrera de accesibilidad."
+  },
+  "partners": {
+    "title": "Convierta a sus clientes de cámaras en ingresos mensuales recurrentes.",
+    "commission": "COMISIÓN RECURRENTE",
+    "cta": "HÁGASE SOCIO – GRATIS",
+    "noFees": "Sin cuotas de inscripción. Sin mínimo de ventas.",
+    "calculatorTitle": "Calcule sus ganancias",
+    "customers": "Clientes de pago activos",
+    "monthly": "Usted gana cada mes",
+    "upTo": "Hasta",
+    "perYear": "al año",
+    "disclaimer": "Estimación basada en una comisión del 20 % sobre suscripciones activas y pagadas, desde el plan más pequeño hasta el más grande.",
+    "rangeTo": "a",
+    "formTitle": "¿Listo para aumentar sus ingresos?",
+    "fullName": "Nombre completo",
+    "phone": "Número de teléfono",
+    "email": "Correo electrónico",
+    "submit": "UNIRSE AL PROGRAMA",
+    "consent": "Al unirse, acepta la",
+    "aboutTitle": "Mejore las cámaras de sus clientes con IA.",
+    "aboutText": "Detección con IA en tiempo real y alertas de seguridad instantáneas en cámaras existentes compatibles.",
+    "steps": [
+      {
+        "title": "Únase",
+        "text": "regístrese gratis."
+      },
+      {
+        "title": "Recomiende",
+        "text": "presente {{brand}} a sus clientes."
+      },
+      {
+        "title": "Gane",
+        "text": "reciba comisiones recurrentes por las suscripciones pagadas que cumplan los requisitos."
+      }
+    ]
   }
 }

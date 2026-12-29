@@ -20,10 +20,12 @@ export function Footer() {
   const terms = useLangPath('/terms')
   const cancelTransaction = useLangPath('/cancel-transaction')
   const accessibility = useLangPath('/accessibility')
+  const partners = useLangPath('/partners')
 
   // Account deletion (/delete-account) is linked from the privacy policy and
   // the app, not the footer; site rules are part of the terms.
   const links = [
+    { to: partners, label: t('footer.partners') },
     { to: privacy, label: t('footer.privacy') },
     { to: terms, label: t('footer.terms') },
     { to: cancelTransaction, label: t('footer.cancel') },

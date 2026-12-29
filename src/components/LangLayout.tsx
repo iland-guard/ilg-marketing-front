@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import { Navigate, Outlet, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Header } from './Header'
@@ -6,7 +6,7 @@ import { Footer } from './Footer'
 import { DEFAULT_LANG, isLang, RTL_LANGS, type Lang } from '../i18n/languages'
 import { LANG_STORAGE_KEY } from '../i18n'
 
-export function LangLayout() {
+export function LangLayout({ header = <Header /> }: { header?: ReactNode }) {
   const { lang } = useParams()
   const { i18n } = useTranslation()
   const valid = isLang(lang)
@@ -31,7 +31,7 @@ export function LangLayout() {
 
   return (
     <>
-      <Header />
+      {header}
       <Outlet />
       <Footer />
     </>

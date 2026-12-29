@@ -229,6 +229,7 @@
     "phoneCamerasAlt": "{{brand}} cameras screen"
   },
   "footer": {
+    "partners": "Partner Program",
     "privacy": "Privacy Policy",
     "terms": "Terms of Use and Payment",
     "cancel": "Cancel transaction",
@@ -466,5 +467,40 @@
   "accessibility": {
     "title": "Accessibility Statement",
     "body": "{{brand}} aims to make this marketing site usable for as many people as possible. We strive for semantic HTML, keyboard-friendly navigation, readable contrast and responsive layouts. If you encounter an accessibility barrier, contact {{email}} and we will work to address it."
+  },
+  "partners": {
+    "title": "Turn Your Camera Customers Into Recurring Monthly Revenue.",
+    "commission": "RECURRING COMMISSION",
+    "cta": "BECOME A PARTNER – FREE",
+    "noFees": "No joining fees. No minimum sales requirements.",
+    "calculatorTitle": "Calculate Your Earnings",
+    "customers": "Active paying customers",
+    "monthly": "You earn every month",
+    "upTo": "Up to",
+    "perYear": "a year",
+    "disclaimer": "Estimate based on 20% commission on active, paid subscriptions, from the smallest plan to the largest.",
+    "rangeTo": "to",
+    "formTitle": "Ready to Grow Your Revenue?",
+    "fullName": "Full Name",
+    "phone": "Phone Number",
+    "email": "Email Address",
+    "submit": "JOIN THE PARTNER PROGRAM",
+    "consent": "By joining you agree to the",
+    "aboutTitle": "Upgrade Your Customers' Cameras With AI.",
+    "aboutText": "Real-time AI detection and instant security alerts on compatible existing cameras.",
+    "steps": [
+      {
+        "title": "Join",
+        "text": "Sign up for free."
+      },
+      {
+        "title": "Refer",
+        "text": "Introduce {{brand}} to your customers."
+      },
+      {
+        "title": "Earn",
+        "text": "Receive recurring commissions on qualifying paid subscriptions."
+      }
+    ]
   }
 }
