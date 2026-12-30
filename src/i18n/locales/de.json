@@ -247,6 +247,7 @@
     "phoneCamerasAlt": "{{brand}}‑Kamerabildschirm"
   },
   "footer": {
+    "partners": "Partnerprogramm",
     "privacy": "Datenschutzerklärung",
     "terms": "Nutzungs- und Zahlungsbedingungen",
     "cancel": "Transaktion stornieren",
@@ -768,5 +769,40 @@
     "trialActive": "Noch {{days}} Tage · bis {{date}}",
     "trialAfter": "Nach der Testphase kehrt das Konto zu Basic zurück.",
     "currentPackage": "Aktuelles Paket"
+  },
+  "partners": {
+    "title": "Machen Sie aus Ihren Kamerakunden wiederkehrende monatliche Einnahmen.",
+    "commission": "WIEDERKEHRENDE PROVISION",
+    "cta": "PARTNER WERDEN – KOSTENLOS",
+    "noFees": "Keine Beitrittsgebühren. Kein Mindestumsatz.",
+    "calculatorTitle": "Berechnen Sie Ihren Verdienst",
+    "customers": "Aktive zahlende Kunden",
+    "monthly": "Sie verdienen jeden Monat",
+    "upTo": "Bis zu",
+    "perYear": "pro Jahr",
+    "disclaimer": "Schätzung auf Basis von 20 % Provision auf aktive, bezahlte Abonnements, vom kleinsten bis zum größten Tarif.",
+    "rangeTo": "bis",
+    "formTitle": "Bereit, Ihren Umsatz zu steigern?",
+    "fullName": "Vollständiger Name",
+    "phone": "Telefonnummer",
+    "email": "E-Mail-Adresse",
+    "submit": "AM PARTNERPROGRAMM TEILNEHMEN",
+    "consent": "Mit der Anmeldung akzeptieren Sie die",
+    "aboutTitle": "Rüsten Sie die Kameras Ihrer Kunden mit KI auf.",
+    "aboutText": "KI-Erkennung in Echtzeit und sofortige Sicherheitsalarme auf kompatiblen vorhandenen Kameras.",
+    "steps": [
+      {
+        "title": "Beitreten",
+        "text": "kostenlos registrieren."
+      },
+      {
+        "title": "Empfehlen",
+        "text": "stellen Sie Ihren Kunden {{brand}} vor."
+      },
+      {
+        "title": "Verdienen",
+        "text": "erhalten Sie wiederkehrende Provisionen auf berechtigte bezahlte Abonnements."
+      }
+    ]
   }
 }

@@ -40,7 +40,7 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
     setOpen(false)
     if (next === current) return
     const nextPath = swapLangInPath(location.pathname, next)
-    navigate(`${nextPath}${location.hash}${location.search}`)
+    navigate(`${nextPath}${location.search}${location.hash}`)
   }
 
   return (
