@@ -9,8 +9,9 @@ import {
 import { LangLayout } from './components/LangLayout'
 import { HomePage } from './pages/HomePage'
 import { PaymentsPage } from './pages/PaymentsPage'
+import { PackagesPage } from './pages/PackagesPage'
 import { PartnersPage } from './pages/PartnersPage'
-import { AccessibilityPage, TermsPage } from './pages/LegalPages'
+import { AccessibilityPage, RecurringTermsPage, TermsPage } from './pages/LegalPages'
 import { CancelTransactionPage } from './pages/CancelTransactionPage'
 import {
   DeleteAccountPage,
@@ -81,6 +82,10 @@ export default function App() {
             />
             <Route path="/terms" element={<LangRedirect path="/terms" />} />
             <Route
+              path="/recurring-terms"
+              element={<LangRedirect path="/recurring-terms" />}
+            />
+            <Route
               path="/app-privacy-policy"
               element={<LangRedirect path="/privacy-policy" />}
             />
@@ -97,6 +102,8 @@ export default function App() {
               path="/cancel-transaction"
               element={<LangRedirect path="/cancel-transaction" />}
             />
+            <Route path="/pricing" element={<LangRedirect path="/packages" />} />
+            <Route path="/packages" element={<LangRedirect path="/packages" />} />
             <Route path="/partners" element={<LangRedirect path="/partners" />} />
             {/* Campaign landing page: no site menu, only its own logo bar. */}
             <Route path="/:lang/partners" element={<LangLayout header={null} />}>
@@ -105,8 +112,11 @@ export default function App() {
             <Route path="/:lang" element={<LangLayout />}>
               <Route index element={<HomePage />} />
               <Route path="payments" element={<PaymentsPage />} />
+              <Route path="packages" element={<PackagesPage />} />
+              <Route path="pricing" element={<MovedPage to="/packages" />} />
               <Route path="privacy-policy" element={<PrivacyPage />} />
               <Route path="terms" element={<TermsPage />} />
+              <Route path="recurring-terms" element={<RecurringTermsPage />} />
               <Route path="accessibility" element={<AccessibilityPage />} />
               <Route path="delete-account" element={<DeleteAccountPage />} />
               <Route path="support" element={<SupportPage />} />

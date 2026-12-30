@@ -111,6 +111,31 @@ img {
   }
 }
 
+/* The fields of the popups: small, labelled, 16px so a phone does not zoom. */
+.sentra-label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.8125rem;
+  color: var(--color-sentra-muted);
+}
+
+.sentra-field {
+  height: 3rem;
+  width: 100%;
+  border: 1px solid var(--color-sentra-line);
+  border-radius: 10px;
+  background: #0a101d;
+  padding-inline: 0.875rem;
+  font-size: 1rem;
+  text-align: start;
+}
+
+.sentra-field:focus,
+.sentra-field:focus-within {
+  border-color: var(--color-sentra-blue);
+  outline: none;
+}
+
 .sentra-btn-ghost {
   display: inline-flex;
   align-items: center;

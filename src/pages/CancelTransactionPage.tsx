@@ -45,7 +45,10 @@ export function CancelTransactionPage() {
   const home = useLangPath('/')
   const termsCancellation = `${useLangPath('/terms')}#cancellation`
   const privacyPath = useLangPath('/privacy-policy')
-  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
+  const [status, setStatus] = useState<'idle' | 'review' | 'sending' | 'sent' | 'error'>('idle')
+  const [draft, setDraft] = useState<{ name: string; email: string; details: string } | null>(null)
+  const [receivedAt, setReceivedAt] = useState('')
+  const [sendFailed, setSendFailed] = useState(false)
   const [phone, setPhone] = useState('')
   const [errors, setErrors] = useState<FieldErrors>({})
   useScrollOnEnter(true)
@@ -74,22 +77,31 @@ export function CancelTransactionPage() {
       return
     }
 
+    // Two steps, as the withdrawal rules ask: the request first, then the separate confirmation.
+    setDraft({ name, email, details })
+    setStatus('review')
+  }
+
+  async function confirmWithdrawal() {
+    if (!draft || status === 'sending') return
     setStatus('sending')
     try {
       await submitMarketingLead({
-        name,
-        email,
+        name: draft.name,
+        email: draft.email,
         phone: phoneToWhatsAppDigits(phone),
-        message: `${CANCELLATION_MESSAGE_PREFIX}\n${details}`,
+        message: `${CANCELLATION_MESSAGE_PREFIX}\n${draft.details}`,
         language: (i18n.language || 'en').slice(0, 2),
         subject: CANCELLATION_SUBJECT,
       })
+      setReceivedAt(new Date().toLocaleString(i18n.language))
       setStatus('sent')
       setPhone('')
       setErrors({})
-      form.reset()
+      setDraft(null)
     } catch {
-      setStatus('error')
+      setStatus('review')
+      setSendFailed(true)
     }
   }
 
@@ -199,21 +211,46 @@ export function CancelTransactionPage() {
           />
         </p>
 
-        <button
-          type="submit"
-          disabled={status === 'sending'}
-          className="sentra-btn-primary w-full transition hover:scale-[1.01] disabled:opacity-60"
-        >
-          {status === 'sending' ? t('contact.sending') : t('cancel.send')}
-        </button>
+        {(status === 'review' || status === 'sending') && draft ? (
+          <div className="space-y-3 rounded-2xl border border-white/10 p-4" aria-live="polite">
+            <p className="font-semibold text-white">{t('cancel.reviewTitle')}</p>
+            <p className="text-sm text-sentra-muted">
+              {draft.name} · {draft.email} · {phone}
+            </p>
+            <p className="whitespace-pre-line text-sm text-sentra-muted">{draft.details}</p>
+            <button
+              type="button"
+              onClick={confirmWithdrawal}
+              disabled={status === 'sending'}
+              className="sentra-btn-primary w-full transition hover:scale-[1.01] disabled:opacity-60"
+            >
+              {status === 'sending' ? t('contact.sending') : t('cancel.confirm')}
+            </button>
+            <button
+              type="button"
+              onClick={() => (setStatus('idle'), setSendFailed(false))}
+              disabled={status === 'sending'}
+              className="w-full text-sm text-sentra-blue-2 underline underline-offset-4"
+            >
+              {t('cancel.edit')}
+            </button>
+            {sendFailed && (
+              <p className="text-center text-sm text-red-400" role="alert">
+                {t('cancel.error')}
+              </p>
+            )}
+          </div>
+        ) : (
+          <button
+            type="submit"
+            className="sentra-btn-primary w-full transition hover:scale-[1.01] disabled:opacity-60"
+          >
+            {t('cancel.send')}
+          </button>
+        )}
         {status === 'sent' && (
           <p className="text-center text-sm text-[#42e6ad]" role="status">
-            {t('cancel.sent')}
-          </p>
-        )}
-        {status === 'error' && (
-          <p className="text-center text-sm text-red-400" role="alert">
-            {t('cancel.error')}
+            {t('cancel.sent', { time: receivedAt })}
           </p>
         )}
       </form>

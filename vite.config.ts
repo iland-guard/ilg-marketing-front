@@ -3,6 +3,7 @@ import { join, resolve } from 'node:path'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
+import { BACKEND_URL } from './src/constants/backend.ts'
 import { BRAND_NAME, PERSONA_NAME } from './src/constants/brand.ts'
 
 /** Static app-link fallback pages in public/ that use the placeholders below. */
@@ -56,6 +57,38 @@ function brandName(): Plugin {
   }
 }
 
+/**
+ * Content Security Policy for the built site, which embeds the card payment fields (PCI DSS 6.4.3).
+ * Only our own scripts plus the Nuvei SDK may run, so an injected script cannot read the card page.
+ * Build only: the dev server needs inline scripts. Challenge pages of card issuers are arbitrary
+ * https origins, so frames stay open to https while scripts and connections are limited.
+ */
+function contentSecurityPolicy(): Plugin {
+  const nuvei = 'https://*.safecharge.com https://*.nuvei.com'
+  const policy = [
+    "default-src 'self'",
+    `script-src 'self' ${nuvei}`,
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "font-src 'self' https://fonts.gstatic.com data:",
+    "img-src 'self' data: blob: https:",
+    `connect-src 'self' ${BACKEND_URL} ${nuvei}`,
+    'frame-src https:',
+    "object-src 'none'",
+    "base-uri 'self'",
+  ].join('; ')
+  return {
+    name: 'content-security-policy',
+    apply: 'build',
+    transformIndexHtml: () => [
+      {
+        tag: 'meta',
+        attrs: { 'http-equiv': 'Content-Security-Policy', content: policy },
+        injectTo: 'head-prepend',
+      },
+    ],
+  }
+}
+
 export default defineConfig({
-  plugins: [react(), tailwindcss(), brandName()],
+  plugins: [react(), tailwindcss(), brandName(), contentSecurityPolicy()],
 })

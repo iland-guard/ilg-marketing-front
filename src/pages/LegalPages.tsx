@@ -130,7 +130,7 @@ function LegalShell({
   )
 }
 
-function useLegalSections(key: 'terms') {
+function useLegalSections(key: 'terms' | 'recurringTerms') {
   const { t, i18n } = useTranslation()
   const raw = i18n.t(`${key}.sections`, { returnObjects: true }) as
     | Section[]
@@ -145,6 +145,12 @@ function useLegalSections(key: 'terms') {
 
 export function TermsPage() {
   const data = useLegalSections('terms')
+  return <LegalShell {...data} />
+}
+
+/** The terms of the recurring charge: a page apart from the general terms, linked from the payment page. */
+export function RecurringTermsPage() {
+  const data = useLegalSections('recurringTerms')
   return <LegalShell {...data} />
 }
 
